@@ -3,12 +3,12 @@
 <title>Overbrew</title>
 <meta name="claude:search" content="Overbrew is a pixel art roguelike deckbuilder about alchemy. The player builds a loop of cards, sticks runes on them and collects trinkets, then lights the fire and watches a spark run round the loop. Cards set each other off and drip into the cauldron, where the mix brews potions that feed back into the loop. Turn based, plays on a phone, with a guided hands-on tutorial, in a candlelit potion shop. For people who like Balatro or The Loopler.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.2-4cdea18"><meta name="description" content="Build a loop of cards, brew potions and set off huge chain reactions. A pixel art roguelike deckbuilder.">
+<meta name="app-version" content="2.0-2936b7c"><meta name="description" content="Build a loop of cards, brew potions and set off huge chain reactions. A pixel art roguelike deckbuilder.">
 <meta name="theme-color" content="#4d2816"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Overbrew">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>body{padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);overscroll-behavior:none}.appchip{position:absolute!important;top:10px;right:12px;z-index:40;min-height:40px!important;padding:4px 14px 9px!important;font-size:16px!important}body.t #app>.appchip{visibility:visible!important}body:not(.t) #install{display:none}</style>
 <style>
-:root{color-scheme:dark;--wall:#3d1b2b;--deep:#210e19;--wood:#8c4f2b;--wood2:#5d3020;--paper:#f5e2b8;--ink:#2a1320;--gold:#ffd257;--ess:#f0a030;--pot:#d8437c;--e:#dd4a2f;--t:#2f86c9;--r:#5a9a36;--m:#8f74d6;--w:#d9a514}
+:root{color-scheme:dark;--wall:#3d1b2b;--deep:#210e19;--wood:#8c4f2b;--wood2:#5d3020;--paper:#f5e2b8;--ink:#2a1320;--gold:#ffd257;--ess:#f0a030;--pot:#d8437c;--e:#dd4a2f;--t:#2f86c9;--r:#5a9a36;--m:#8f74d6;--v:#c0409a;--i:#46b9c9;--w:#d9a514}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--deep);color:var(--paper);font:400 16px/1.25 "Jersey 15","Courier New",monospace;overflow:hidden;font-variant-ligatures:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -214,7 +214,7 @@ button.tile,button.slot,.btn,#shelf button,#bag button{transition:filter .1s}
 .bub.say{font-size:18px;text-align:center;margin:0 4px 14px;padding:13px 14px 16px}.bub.say::before{left:calc(50% - 11px);bottom:auto;top:-17px;border:11px solid transparent;border-bottom:14px solid var(--ink);border-top:0}.bub.say::after{left:calc(50% - 7px);bottom:auto;top:-9px;border:7px solid transparent;border-bottom:10px solid #fff6e0;border-top:0}
 .opts{display:grid;gap:12px}.opts .tile{display:flex;align-items:center;gap:11px;text-align:left;padding:10px 14px 15px 13px;font-size:15px;line-height:1.12;min-height:60px}.opts .tile img{width:44px;height:44px;flex:none}.opts b{font-weight:400;font-size:18px;display:block;margin-bottom:2px}.opts em{font-style:normal}.opts .tile:disabled{opacity:.5}
 @media(max-height:700px){.door{height:124px;width:150px}.door img{width:104px;height:104px}#visit h2{margin:8px 0 7px;font-size:22px}.bub.say{font-size:16px;padding:10px 12px 13px;margin-bottom:11px}.opts{gap:10px}.opts .tile{min-height:52px;padding:6px 12px 11px;font-size:14px}.opts b{font-size:16.5px}}
-@media(min-width:900px) and (min-height:520px){#visit .body{display:grid;align-content:center}.opts .tile{font-size:18px}.opts b{font-size:22px}.bub.say{font-size:22px}.door{width:230px;height:200px}.door img{width:176px;height:176px}}
+@media(min-width:900px) and (min-height:520px){#visit .body{display:grid;align-content:safe center}.opts .tile{font-size:18px}.opts b{font-size:22px}.bub.say{font-size:22px}.door{width:230px;height:200px}.door img{width:176px;height:176px}}
 #visit h2{margin-bottom:15px}
 @media(min-width:900px) and (min-height:520px){.over>.body>.door{width:230px;margin-inline:auto}.over>.body>.bub.say{margin:0 auto 18px}}
 /* ---------- Rarity: bronze, silver, gold. The number of gems says it too. ---------- */
@@ -239,6 +239,20 @@ button.tile,button.slot,.btn,#shelf button,#bag button{transition:filter .1s}
 .mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:3px}.mini .card{position:relative;height:66px}.minit{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}.minit span{display:flex;align-items:center;gap:5px}.minit img{width:28px;height:28px}
 .topb{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:center;margin:0 3px 9px 0;font-size:19px}.topb b{font-weight:400;display:block;line-height:1.05}.topb small{font-size:14px;color:#d9b592}.topb .btn{min-height:44px;font-size:16px;padding-left:13px;padding-right:13px}
 .brow.hist{grid-template-columns:minmax(0,1fr) auto;padding-left:11px}
+
+.gd{color:#a9e06a}.tw{color:#ffab6b}.mapb{display:flex;flex-direction:column;padding-bottom:6px}.mt{display:flex;justify-content:space-between;align-items:center}.mt h2{margin:0}.mt .num{font-size:25px;color:var(--gold)}
+.map{position:relative;flex:1 1 auto;min-height:330px;max-height:560px;max-width:430px;width:100%;margin:2px auto 6px}.map svg{position:absolute;inset:0;width:100%;height:100%}.map line{stroke:#76503f;stroke-width:3;stroke-dasharray:2 6;vector-effect:non-scaling-stroke}.map line.on{stroke:#d8a765;stroke-width:4;stroke-dasharray:7 5}.map line.done{stroke:#7fb84e;stroke-width:5;stroke-dasharray:none}
+.nd{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 2px 5px;color:#f6e6c8;background:linear-gradient(#5b3120,#47251a);box-shadow:inset 0 2px 0 #83492e,inset 0 -4px 0 #2f150b,0 0 0 2px var(--ink)}.nd img{width:32px;height:32px}.nd b{font-weight:400;font-size:15px;line-height:1}
+.nd.bw{background:linear-gradient(#4c3a72,#352650);box-shadow:inset 0 2px 0 #7c63b0,inset 0 -4px 0 #21163a,0 0 0 2px var(--ink)}.nd.bt::after,.nd.gt::after{content:'!';position:absolute;right:-6px;top:-7px;width:18px;height:19px;font:17px/17px 'Jersey 15',monospace;text-align:center;background:#e8663a;color:#fff;box-shadow:0 0 0 2px var(--ink)}.nd.gt::after{content:'+';background:#5a9a36}
+.nd.bs{background:linear-gradient(#7a2438,#571627);width:34%;height:52px}.nd.bs img{width:28px;height:28px}.nd.no{opacity:.42}.nd.been{background:linear-gradient(#3f5a2a,#2f441f);opacity:1}.nd.can{outline:3px solid var(--gold);outline-offset:2px}.nd.on{outline:4px solid #fff;outline-offset:2px;z-index:2}
+.said{position:absolute;left:12px;right:12px;bottom:196px;z-index:58;padding:10px 13px 12px;background:#1a0a14f2;color:#ffe9a8;font-size:17px;box-shadow:0 0 0 3px var(--gold);pointer-events:none;text-align:center}
+.mi{background:#1a0a14cc;padding:9px 11px;min-height:72px;font-size:16px;line-height:1.25}.mi b{font-weight:400;color:var(--gold)}
+.wy{position:relative;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);aspect-ratio:1/.92;gap:9px;margin:4px 3px 8px}.wy>div{position:relative}.wy button{position:absolute;inset:0;padding:0;background:none}.wy .card{position:absolute;inset:0}.wy .on .card{outline:4px solid #fff}.wy .rr{display:none}.wy svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.wy path{filter:drop-shadow(0 .4px 0 #1a0a14)}.wy text{font:5.4px 'Jersey 15',monospace;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#1a0a14;stroke-width:1.6px}.wc{position:absolute;right:-3px;top:-5px;z-index:2;background:var(--gold);color:var(--ink);font-size:15px;line-height:1;padding:2px 5px 3px;box-shadow:0 0 0 2px var(--ink)}
+.wr{display:grid;grid-template-columns:28px minmax(0,1fr) 27% 50px;gap:8px;align-items:center;font-size:16px;margin-bottom:5px}.wr img{width:28px;height:28px}.wr i{height:12px;background:linear-gradient(90deg,var(--gold) var(--p),#1a0a14cc var(--p))}.wr b{font-weight:400;text-align:right;color:var(--gold)}
+.ft{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;margin-bottom:6px;background:linear-gradient(#5b3120,#47251a);box-shadow:inset 0 2px 0 #83492e,0 0 0 2px var(--ink)}.ft img{width:44px;height:44px}.ft b{font-weight:400;font-size:18px;line-height:1.05;color:var(--gold)}.ft p{margin:2px 0 0;font-size:15px;line-height:1.2}.ft small{font-size:14px;color:#d9b592}.ft.no img{filter:grayscale(1) brightness(.6)}.ft.no b{color:#f6e6c8}.fb{height:6px;background:#1a0a14cc;margin:5px 0 2px}.fb i{display:block;height:100%;background:var(--gold)}
+.toast{position:absolute;left:12px;right:12px;top:10px;z-index:60;display:flex;gap:11px;align-items:center;padding:9px 13px 12px;background:linear-gradient(#ffe48a,#f0b52f);color:var(--ink);box-shadow:0 0 0 3px var(--ink),0 7px 0 2px #1a0a14aa;pointer-events:none;animation:tst .25s steps(5)}.toast img{width:40px;height:40px}.toast small{display:block;font-size:14px}.toast b{font-weight:400;font-size:20px;line-height:1.05}@keyframes tst{from{transform:translateY(-90px)}}
+@media(max-width:340px){#mkt .tile>span{font-size:13px}}
+#visit .mapb{display:flex}@media(min-width:900px){.map{max-height:520px}}
 </style>
 <div id="tut"><div id="ring"></div><div id="say" role="dialog" aria-label="Tutorial" aria-live="polite"></div></div>
 </div>
@@ -247,7 +261,7 @@ button.tile,button.slot,.btn,#shelf button,#bag button{transition:filter .1s}
 /* ---------- Rules. No page code in here. ----------
    A spark runs round the loop. Every card it passes goes off, and cards can set each other off.
    Points and mult build up all brew long. At the end of each lap, points x mult is added to the score. */
-const FAM={e:'Ember',t:'Tide',r:'Root',m:'Moon',w:'Wild'},SLOTS=12,CAP=30;
+const FAM={e:'Ember',t:'Tide',r:'Root',m:'Moon',v:'Venom',i:'Frost',w:'Wild'},FAMS='etrmvi'.split(''),SLOTS=12,CAP=30;
 const s_=(n,w)=>n+' '+w+(n===1?'':'s'),times=n=>n===1?'':n===2?' twice':` ${n} times`;
 // Copying skips over other copying cards, so two of them can't chase each other
 const COPIES=['petal','dream','homun'];
@@ -260,13 +274,13 @@ const CARD={
  firesalt:{n:'Fire salt',f:'e',c:1,d:L=>`+${L} mult for each Ember card in your loop`,fx:(x,i,L)=>x.mu(L*x.all('e').length)},
  keg:{n:'Powder keg',f:'e',c:1,d:L=>`+${10*L} points. Every 3rd time, it blows: sets off the cards on both sides${times(L)}`,fx:(x,i,L,c)=>{x.pt(10*L);if(x.cnt[c.k]%3===0)for(let k=0;k<L;k++){x.go(x.prev(i));x.go(x.next(i))}}},
  scale:{n:'Dragon scale',f:'e',c:2,d:L=>`×${+(1+.15*L).toFixed(2)} mult`,fx:(x,i,L)=>x.tm(1+.15*L)},
- phoenix:{n:'Phoenix',f:'e',c:2,d:L=>`Sets off every other Ember card${times(L)}`,fx:(x,i,L)=>{for(let k=0;k<L;k++)x.all('e').forEach(j=>j!==i&&x.go(j))}},
+ phoenix:{n:'Phoenix',f:'e',c:2,d:L=>`+${5*L} mult. The first ${L===1?'time':L+' times'} each lap, sets off every other Ember card`,fx:(x,i,L,c)=>{x.mu(5*L);if(x.lapCnt[c.k]<=L)x.all('e').forEach(j=>j!==i&&x.go(j))}},
  dew:{n:'Dew',f:'t',c:0,d:L=>`+${6*L} points, and ${4*L} more each time it goes off this brew`,fx:(x,i,L,c)=>x.pt(6*L+4*L*(x.cnt[c.k]-1))},
  brine:{n:'Brine',f:'t',c:0,d:L=>`+${4*L} points for each card in your loop`,fx:(x,i,L)=>x.pt(4*L*x.ring.length)},
  frog:{n:'Frog leg',f:'t',c:0,d:L=>`Sets off the next card${times(L)}`,fx:(x,i,L)=>{for(let k=0;k<L;k++)x.go(x.next(i))}},
  pearl:{n:'Pearl',f:'t',c:1,d:L=>`+${8*L} points. Also earns a coin, up to ${2*L} each brew`,fx:(x,i,L,c)=>{x.pt(8*L);if(x.cnt[c.k]<=2*L){x.coin++;x.say('coin')}}},
  ink:{n:'Squid ink',f:'t',c:1,d:L=>`+${3*L} points for each reaction so far this lap`,fx:(x,i,L)=>x.pt(3*L*x.lapN)},
- eye:{n:'Kraken eye',f:'t',c:2,d:L=>`Sets off every other Tide card${times(L)}`,fx:(x,i,L)=>{for(let k=0;k<L;k++)x.all('t').forEach(j=>j!==i&&x.go(j))}},
+ eye:{n:'Kraken eye',f:'t',c:2,d:L=>`+${5*L} mult. The first ${L===1?'time':L+' times'} each lap, sets off every other Tide card`,fx:(x,i,L,c)=>{x.mu(5*L);if(x.lapCnt[c.k]<=L)x.all('t').forEach(j=>j!==i&&x.go(j))}},
  mandrake:{n:'Mandrake',f:'r',c:0,d:L=>`+${20*L} points`,fx:(x,i,L)=>x.pt(20*L)},
  toadstool:{n:'Toadstool',f:'r',c:0,d:L=>`+${6*L} points and +${L} mult`,fx:(x,i,L)=>{x.pt(6*L);x.mu(L)}},
  moss:{n:'Moss',f:'r',c:1,d:(L,c)=>`+${(8+(c?.b||0))*L} points. Grows by 1 for good each time it goes off`,fx:(x,i,L,c)=>{x.pt((8+(c.b||0)+(x.grow[c.k]||0))*L);x.grow[c.k]=(x.grow[c.k]||0)+1}},
@@ -307,9 +321,37 @@ const CARD={
  wish:{n:'Wishbone',f:'m',c:1,d:L=>`+${2*L} mult. 35% chance to set off the cards on both sides${times(L)}`,fx:(x,i,L)=>{x.mu(2*L);if(x.roll(.35)){x.say('Wish!');for(let k=0;k<L;k++){x.go(x.prev(i));x.go(x.next(i))}}}},
  rabbit:{n:'Rabbit',f:'r',c:1,d:L=>`+${12*L} points. While it's in your loop, every chance is ${15*L}% better`,fx:(x,i,L)=>x.pt(12*L)},
  flask:{n:'Leaky flask',f:'w',c:1,d:L=>`+${10*L} points, and drips ${s_(2*L,'extra drop')} into the pot. Counts as every family`,fx:(x,i,L)=>{x.pt(10*L);x.more+=2*L}},
- slime:{n:'Slime',f:'w',c:1,d:L=>`+${5*L} points and +${L} mult for each family in your loop. Counts as every family`,fx:(x,i,L)=>{const n='etrm'.split('').filter(f=>x.ring.some(j=>j!==i&&x.is(j,f))).length;x.pt(5*L*n);x.mu(L*n)}},
+ slime:{n:'Slime',f:'w',c:1,d:L=>`+${5*L} points and +${L} mult for each family in your loop. Counts as every family`,fx:(x,i,L)=>{const n=FAMS.filter(f=>x.ring.some(j=>j!==i&&x.is(j,f))).length;x.pt(5*L*n);x.mu(L*n)}},
  homun:{n:'Homunculus',f:'w',c:2,d:L=>`Copies the card before it and the card after it${times(L)}. Counts as every family`,fx:(x,i,L,c)=>{copy(x,i,L,c,'prev');copy(x,i,L,c,'next')}},
- eclipse:{n:'Eclipse',f:'m',c:2,d:L=>`Sets off every other Moon card${times(L)}`,fx:(x,i,L)=>{for(let k=0;k<L;k++)x.all('m').forEach(j=>j!==i&&x.go(j))}},
+ // Venom builds poison. At the end of every lap, poison gives that much mult, and it stays for the next lap.
+ shade:{n:'Nightshade',f:'v',c:0,d:L=>`+${3*L} poison`,fx:(x,i,L)=>x.po(3*L)},
+ viper:{n:'Viper',f:'v',c:0,d:L=>`+${5*L} poison when the spark lights it, but only +${L} when another card does`,fx:(x,i,L)=>x.po((x.dep?1:5)*L)},
+ puffer:{n:'Pufferfish',f:'v',c:1,d:L=>`+${L} poison, then +${3*L} points for each poison you have`,fx:(x,i,L)=>{x.po(L);x.pt(3*L*x.v)}},
+ leech:{n:'Leech',f:'v',c:1,d:L=>`Drinks a tenth of your points, and turns it into +${4*L} poison`,fx:(x,i,L)=>{x.tp(.9);x.po(4*L)}},
+ scorpion:{n:'Scorpion',f:'v',c:1,d:L=>`Stings with a third of your poison, for +${3*L} mult each. That poison is used up`,fx:(x,i,L)=>{const u=Math.floor(x.v/3);x.v-=u;x.mu(3*L*u)}},
+ stink:{n:'Stink bomb',f:'v',c:1,d:L=>`+${L} poison. At the very end of the brew it bursts: +${L}% mult for each poison you have`,fx:(x,i,L)=>x.po(L),end:(x,me,L)=>{if(x.lap===x.laps&&x.v)x.tm(1+.01*L*x.v)}},
+ cobra:{n:'King cobra',f:'v',c:2,d:L=>`The first time each lap, ×${+(1+.5*L).toFixed(1)} poison. After that, +${2*L}`,fx:(x,i,L,c)=>{if(x.lapCnt[c.k]===1){const a=Math.ceil(x.v*.5*L);x.po(Math.max(2*L,a))}else x.po(2*L)}},
+ widow:{n:'Black widow',f:'v',c:2,d:L=>`+${3*L} poison. Poison bites ${s_(L,'extra time')} at the end of every lap`,fx:(x,i,L)=>x.po(3*L),bite:1},
+ // Frost likes it quiet. A quiet turn is when the spark lights a card and nothing else goes off.
+ snow:{n:'Snowflake',f:'i',c:0,d:L=>`+${28*L} points when the spark lights it, but only +${8*L} when another card does`,fx:(x,i,L)=>x.pt((x.dep?8:28)*L)},
+ frostb:{n:'Frostbite',f:'i',c:0,d:L=>`+${L} mult for each card that hasn't gone off yet this lap`,fx:(x,i,L,c)=>x.mu(L*x.ring.filter(j=>!x.lapCnt[x.G.loop[j].k]).length)},
+ hail:{n:'Hailstone',f:'i',c:0,d:L=>`+${9*L} points for every lap still to go, counting this one`,fx:(x,i,L)=>x.pt(9*L*(x.laps-x.lap+1))},
+ glacier:{n:'Glacier',f:'i',c:1,d:L=>`+${12*L} points, and +${7*L} more for each quiet turn so far`,fx:(x,i,L)=>x.pt(12*L+7*L*x.qt)},
+ snowman:{n:'Snowman',f:'i',c:1,d:L=>`+${7*L} mult, but it melts: ${2*L} less each time it goes off in the same lap`,fx:(x,i,L,c)=>x.mu(Math.max(0,9-2*x.lapCnt[c.k])*L)},
+ penguin:{n:'Penguin',f:'i',c:1,d:L=>`Huddles up: +${2*L} mult for each Frost card in an unbroken row with it`,fx:(x,i,L)=>{const r=x.ring,at=r.indexOf(i);let n=1;for(const s of[1,-1])for(let k=1;k<r.length&&n<r.length&&x.is(r[(at+s*k+r.length*2)%r.length],'i');k++)n++;x.mu(2*L*n)}},
+ sled:{n:'Sled',f:'i',c:1,d:L=>`+${6*L} points. The next card the spark lights is ${L===1?'twice':L+1+' times'} as strong`,fx:(x,i,L)=>{x.pt(6*L);x.boost=Math.max(x.boost,L)}},
+ aurora:{n:'Aurora',f:'i',c:2,d:L=>`×${+(1+.05*L).toFixed(2)} mult after every quiet turn`,fx:(x,i,L)=>x.say('Glows'),quiet:(x,me,L)=>x.tm(1+.05*L)},
+ yeti:{n:'Yeti',f:'i',c:2,d:L=>`+${4*L} mult. If no card set off another all lap, ×${+(1+.5*L).toFixed(1)} mult at the end of it`,fx:(x,i,L)=>x.mu(4*L),end:(x,me,L)=>!x.lapDep&&x.tm(1+.5*L)},
+ toast:{n:'Burnt toast',f:'e',c:0,d:L=>`+${4*L} mult, but it burns up a twentieth of your points`,fx:(x,i,L)=>{x.tp(.95);x.mu(4*L)}},
+ volcano:{n:'Volcano',f:'e',c:2,d:L=>`+${3*L} mult. Erupts once, on the last lap: +${L} mult for every 50 points you have`,fx:(x,i,L,c)=>{if(x.lap===x.laps&&!x.once[c.k]){x.once[c.k]=1;x.say('Eruption!');x.mu(Math.floor(L*x.P/50))}else x.mu(3*L)}},
+ jelly:{n:'Jellyfish',f:'t',c:1,d:L=>`+${7*L} points for each different card that has gone off this lap`,fx:(x,i,L)=>x.pt(7*L*Object.keys(x.lapCnt).length)},
+ crab:{n:'Crab',f:'t',c:1,d:L=>`+${8*L} points. Shuffles sideways and sets off whichever card beside it has gone off less this lap`,fx:(x,i,L)=>{x.pt(8*L);const a=x.prev(i),b=x.next(i),n=j=>x.lapCnt[x.G.loop[j].k]||0;if(a!=null)x.go(n(b)<=n(a)?b:a)}},
+ turnip:{n:'Turnip',f:'r',c:0,d:L=>`+${8*L} points for its place in the loop. In the 5th space, that is +${40*L}`,fx:(x,i,L)=>x.pt(8*L*(i+1))},
+ fairy:{n:'Fairy ring',f:'r',c:2,d:L=>`+${15*L} points, or ×${+(1+.2*L).toFixed(1)} points if the cards on both sides share a family`,fx:(x,i,L)=>{const a=x.prev(i),b=x.next(i);if(a!=null&&a!==b&&FAMS.some(f=>x.is(a,f)&&x.is(b,f)))x.tp(1+.2*L);else x.pt(15*L)}},
+ tarot:{n:'Tarot card',f:'m',c:1,d:L=>`Draws one of three each time: +${45*L} points, +${6*L} mult, or +${3*L} poison`,fx:(x,i,L)=>{const k=x.draw(3);k?k===1?x.mu(6*L):x.po(3*L):x.pt(45*L)}},
+ grave:{n:'Gravestone',f:'m',c:1,d:L=>`+${2*L} mult, and +${2*L} more for each card you have sold or replaced this run, up to 8`,fx:(x,i,L)=>x.mu(2*L*(1+Math.min(8,x.G.sold||0)))},
+ duck:{n:'Rubber duck',f:'w',c:0,d:L=>`+${7*L} points. Every 5th squeak gives +${12*L} mult. Counts as every family`,fx:(x,i,L,c)=>{x.pt(7*L);if(x.cnt[c.k]%5===0){x.say('Squeak!');x.mu(12*L)}}},
+ eclipse:{n:'Eclipse',f:'m',c:2,d:L=>`+${5*L} mult. The first ${L===1?'time':L+' times'} each lap, sets off every other Moon card`,fx:(x,i,L,c)=>{x.mu(5*L);if(x.lapCnt[c.k]<=L)x.all('m').forEach(j=>j!==i&&x.go(j))}},
 };
 // Runes go on a card, up to 3, and the same rune can stack
 const RUNE={
@@ -337,6 +379,15 @@ const RUNE={
  sprout:{n:'Sprout rune',c:1,d:'Gains +1 point for good every time this card goes off'},
  kin:{n:'Kin rune',c:2,d:'The first time each lap, sets off every other card of its family'},
  sol:{n:'Sun rune',c:2,d:'×1.08 points every time this card goes off'},
+ venomr:{n:'Venom rune',c:0,d:'+1 poison every time this card goes off'},
+ late:{n:'Night rune',c:0,d:'+7 points times the lap you are on, every time this card goes off'},
+ tag:{n:'Price tag',c:0,d:'This card sells for 6 more coins. The tag comes off for good when you sell it'},
+ chill:{n:'Chill rune',c:0,d:'+5 mult whenever the spark lights this card and nothing else goes off'},
+ greed:{n:'Greed rune',c:1,d:'+1 mult for every 4 coins you hold, every time this card goes off'},
+ lone:{n:'Lone rune',c:1,d:'Twice as strong if no other card in your loop is from its family'},
+ heavy:{n:'Lead rune',c:1,d:'Twice as strong, but other cards can\'t set it off'},
+ magnet:{n:'Magnet rune',c:1,d:'If no other card set this one off by the end of a lap, it goes off once more'},
+ shatter:{n:'Glass rune',c:2,d:'Three times as strong, but it has a 1 in 6 chance to break after every brew'},
  amp:{n:'Giant rune',c:2,d:'Doubles everything written on this card'},
 };
 // Trinkets work on everything. The same one can stack: N is how many you have.
@@ -359,7 +410,7 @@ const TRK={
  vials:{n:'Twin vials',c:1,d:N=>`Cards with a rune give +${N} mult and +${6*N} points when they go off`,on:(x,N,i)=>{if(x.G.loop[i].rn.length){x.mu(N);x.pt(6*N)}}},
  thin:{n:'Plain flask',c:0,d:N=>`Cards with no rune give +${10*N} points when they go off`,on:(x,N,i)=>{if(!x.G.loop[i].rn.length)x.pt(10*N)}},
  broom:{n:'Old broom',c:1,d:N=>`Each lap gives +${6*N} mult for every empty space in your loop`,lap:(x,N)=>x.mu(6*N*(x.G.open-x.ring.length))},
- prism:{n:'Prism',c:1,d:N=>`Every lap, ×${+(1+.25*N).toFixed(2)} mult if you have all four families`,lap:(x,N)=>'etrm'.split('').every(f=>x.all(f).length)&&x.tm(1+.25*N)},
+ prism:{n:'Prism',c:1,d:N=>`Every lap, ×${+(1+.25*N).toFixed(2)} mult if you have four or more families`,lap:(x,N)=>FAMS.filter(f=>x.all(f).length).length>3&&x.tm(1+.25*N)},
  spoon:{n:'Gold spoon',c:2,d:N=>`Overbrewing gives ×${2+N} mult, and happens every ${Math.max(12,CAP-6*N)} reactions in a chain`},
  compass:{n:'Compass',c:0,d:N=>`Every lap starts with +${3*N} mult`,lap:(x,N)=>x.mu(3*N)},
  lantern:{n:'Lantern',c:0,d:N=>`Every lap starts with +${35*N} points`,lap:(x,N)=>x.pt(35*N)},
@@ -396,6 +447,22 @@ const TRK={
  cracker:{n:'Firecracker',c:2,d:N=>`At the start of the last lap, every card goes off${N>1?` ${N} times`:''}`,lap:(x,N)=>{if(x.lap===x.laps)for(let k=0;k<N;k++)x.ring.forEach(j=>x.go(j))}},
  chalice:{n:'Chalice',c:2,d:N=>`×${+(1+.2*N).toFixed(1)} points at the end of every lap`,end:(x,N)=>x.tp(1+.2*N)},
  doll:{n:'Rag doll',c:2,d:N=>`When your last candle would go out, this burns up instead${N>1?` (${N} left)`:''}`},
+ fang:{n:'Snake fang',c:0,d:N=>`Every brew starts with +${3*N} poison`,start:(x,N)=>x.po(3*N)},
+ icecube:{n:'Ice cube',c:0,d:(N,t)=>`Every brew starts with +${N*(20-2*(t?.v||0))} mult. It melts a little after every brew, and is gone after ten`,start:(x,N,t)=>x.mu(N*(20-2*(t.v||0)))},
+ chicken:{n:'Rubber chicken',c:0,d:N=>`Every lap, a 50% chance of +${12*N} mult. It honks`,lap:(x,N)=>{if(x.roll(.5)){x.say('Honk!');x.mu(12*N)}}},
+ postcard:{n:'Postcards',c:0,d:N=>`Every brew starts with +${3*N} mult for each kind of stop you have made this run`,start:(x,N)=>x.mu(3*N*(x.G.been||[]).length)},
+ tipjar:{n:'Tip jar',c:0,d:N=>`Beating a brew with a twist pays ${3*N} more coins`},
+ antidote:{n:'Antidote',c:1,d:N=>`Poison also gives +${6*N} points each when it bites`,bite:(x,N)=>x.pt(6*N*x.v)},
+ globe:{n:'Snow globe',c:1,d:N=>`Every quiet turn gives +${2*N} mult and +${12*N} points. That's when the spark lights a card and nothing else goes off`,quiet:(x,N)=>{x.mu(2*N);x.pt(12*N)}},
+ metro:{n:'Metronome',c:1,d:N=>`If every card goes off exactly once in a lap, ×${+(1+.3*N).toFixed(1)} mult at the end of it`,end:(x,N)=>x.ring.length>2&&x.ring.every(j=>x.lapCnt[x.G.loop[j].k]===1)&&x.tm(1+.3*N)},
+ umbrella:{n:'Umbrella',c:1,d:N=>`Cards that a boss is blocking still give +${3*N} mult`},
+ spyglass:{n:'Spyglass',c:1,max:1,d:()=>'From the next night, you pick from three bosses, not two'},
+ boots:{n:'Hiking boots',c:1,max:1,d:()=>'On the map, you can go to any stop in the next row'},
+ calendar:{n:'Calendar',c:1,d:N=>`Every 3rd brew starts with ×${1+N} mult`,late:1,start:(x,N)=>(x.G.tries||0)%3===2&&x.tm(1+N)},
+ plate:{n:'Small plate',c:1,d:N=>`If your loop has six cards or fewer, every lap starts with ×${+(1+.3*N).toFixed(1)} mult`,lap:(x,N)=>x.ring.length<7&&x.tm(1+.3*N)},
+ vane:{n:'Weather vane',c:1,d:N=>`Brews with a twist start with ×${1+N} mult`,late:1,start:(x,N)=>x.G.tw&&x.G.rd<2&&x.tm(1+N)},
+ opal:{n:'Opal',c:2,d:N=>`The first card the spark lights each lap is ${2*N+1} times as strong`,lap:(x,N)=>{x.boost=Math.max(x.boost,2*N);x.say('Shines')}},
+ egg:{n:'Dragon egg',c:2,d:(N,t)=>(t?.v||0)>=5?`Hatched! Every lap starts with ×${+(1+.6*N).toFixed(1)} mult`:`Hatches after you beat ${s_(5-(t?.v||0),'more brew')}. Then every lap starts with ×${+(1+.6*N).toFixed(1)} mult`,lap:(x,N,t)=>(t.v||0)>=5&&x.tm(1+.6*N)},
  mirror:{n:'Mirror',c:2,d:N=>`At the start of each lap, your last card goes off ${s_(2*N,'time')}`,lap:(x,N)=>{for(let k=0;k<2*N;k++)x.go(x.ring.at(-1))}},
 };
 // Every card that goes off drips into the pot in its family's colour. A full pot makes a potion.
@@ -406,6 +473,8 @@ const POT={
  t:{n:'Deep tonic',pic:'pt',when:'Half or more Tide',d:K=>`+${40*K} points`,up:'+40 points more each time you make it in one brew',fx:(x,K)=>x.pt(40*K)},
  r:{n:'Wildgrowth',pic:'pr',when:'Half or more Root',d:K=>`+${20*K} points, and once a lap it sets off your first card`,up:'+20 points more each time you make it in one brew',fx:(x,K)=>{x.pt(20*K);if(!x.wild&&x.ring.length){x.wild=1;x.say('Sets off your first card');x.go(x.ring[0])}}},
  m:{n:'Moonshine',pic:'pm',when:'Half or more Moon',d:()=>'×1.08 mult',up:'Always the same, but it multiplies',fx:x=>x.tm(1.08)},
+ v:{n:'Witch\'s bane',pic:'pv',when:'Half or more Venom',d:K=>`+${3*K} poison`,up:'+3 poison more each time you make it in one brew',fx:(x,K)=>x.po(3*K)},
+ i:{n:'Frostwine',pic:'pi',when:'Half or more Frost',d:K=>`+${25*K} points, and the next card the spark lights is twice as strong`,up:'+25 points more each time you make it in one brew',fx:(x,K)=>{x.pt(25*K);x.boost=Math.max(x.boost,1)}},
  w:{n:'Strange brew',pic:'pw',when:'A real mix, with no family at half',d:K=>`+${2*K} mult and +${25*K} points`,up:'Stronger each time you make it in one brew',fx:(x,K)=>{x.mu(2*K);x.pt(25*K)}},
 };
 const BOSS={
@@ -414,16 +483,19 @@ const BOSS={
  hasty:{n:'The Hasty Duke',d:'One lap fewer',laps:-1},deaf:{n:'The Echo Eater',d:'Chains stop after 4 cards',cap:4},
  blank:{n:'The Rubbing Monk',d:'Runes do nothing',norune:1},thief:{n:'The Pickpocket',d:'Trinkets do nothing',notrk:1},
  weak:{n:'The Teetotaller',d:'Added mult is halved',half:1},clog:{n:'The Plumber',d:'Your first card does nothing',clog:1},
+ apoth:{n:'The Apothecary',d:'Venom cards do nothing',no:'v'},stove:{n:'The Stove Queen',d:'Frost cards do nothing',no:'i'},
+ libr:{n:'The Librarian',d:'Only the first 15 reactions of each lap count',lapcap:15},contra:{n:'The Contrarian',d:'The spark runs backwards, and the last lap pays half',rev:1,lasthalf:1},
+ miser:{n:'The Miser',d:'Added points are halved',halfp:1},well:{n:'The Dry Well',d:'The pot makes no potions',nopot:1},
 };
 const FINAL={n:'The Moon King',d:'One lap fewer, and your first card does nothing',laps:-1,clog:1};
 /* ---------- Progress that lasts between runs: levels, pots and pot parts ---------- */
 // What each level adds to the pool. Anything not listed is there from the start.
-const PACKS=[,,'rabbit fate cork','raven drum feather','fuse boil silk','ghost wake ball','flip gild blackcat','rain battery ticket','ivy tower anvil','clover dice purse','eel bridge funnel','coral sprout teeth','web fork omap','pumpkin dusk skull','phoenix kin quill','ice sock recipe','wish shoe cookie','slime wild prism','firefly mask net','bubble beacon cup','eye kite scales','bone cracker broom','dream deep mirror','ginseng sol chalice','flask comet label','lava amp slots','moonstone tiara spoon','whirl apple homun'].map(p=>p?p.split(' '):[]);
+const PACKS=[,,'rabbit fate cork puffer glacier','raven drum feather chill volcano','fuse boil silk scorpion snowman','ghost wake ball jelly antidote','flip gild blackcat greed penguin','rain battery ticket leech globe','ivy tower anvil crab tag','clover dice purse boots grave','eel bridge funnel lone stink','coral sprout teeth aurora tipjar','web fork omap heavy tarot','pumpkin dusk skull calendar','phoenix kin quill widow','ice sock recipe magnet','wish shoe cookie metro','slime wild prism yeti','firefly mask net spyglass','bubble beacon cup fairy','eye kite scales plate','bone cracker broom vane','dream deep mirror cobra','ginseng sol chalice umbrella','flask comet label shatter','lava amp slots opal','moonstone tiara spoon egg','whirl apple homun'].map(p=>p?p.split(' '):[]);
 const UNLOCK={};PACKS.forEach((p,l)=>p&&p.forEach(id=>UNLOCK[id]=l));
 const open_=(G,id)=>G.lvl==null||(UNLOCK[id]||1)<=G.lvl;
 const xpFor=l=>Math.min(160,74+6*l); // to get from level l to l+1
 function levelOf(xp){let l=1;while(xp>=xpFor(l)){xp-=xpFor(l);l++}return{l,into:xp,need:xpFor(l)}}
-const runXp=G=>{const d=G.done||0;return G.last==null?0:Math.max(20,10*d+15*Math.floor(d/3)+(d>=24?60:0))},runGl=G=>{const d=G.done||0;return G.last==null?0:5+3*d+5*Math.floor(d/3)};
+const runXp=G=>{const d=G.done||0;return G.last==null?0:Math.max(20,10*d+15*Math.floor(d/3)+(d>=24?60:0))},runGl=G=>{const d=G.done||0;return G.last==null?0:Math.round((5+3*d+5*Math.floor(d/3))*(1+.2*(G.heat||0)))};
 const POTS_={
  iron:{n:'Old iron pot',l:1,d:'Every brew starts with +3 mult'},
  copper:{n:'Copper kettle',l:3,d:'Potions need one drop fewer'},
@@ -432,6 +504,70 @@ const POTS_={
  gold:{n:'Golden cauldron',l:18,d:'Start with 8 more coins, and savings pay up to 10'},
  moon:{n:'Moon bowl',l:24,d:'One extra lap every brew, but targets are 3 times higher'},
 };
+/* ---------- The map. A night is a road of seven steps: stop, stop, brew, stop, brew, stop, boss. Roads are fixed, so where you turn matters. ---------- */
+const ROAD=['stop','stop','brew','stop','brew','stop','boss'];
+// What can be waiting at a stop. go() may leave a choice of gifts in G.gift.
+const STOP={
+ road:{n:'Open road',pic:'boots',d:'Nothing here but a nice walk. Look where it leads',w:5},
+ door:{n:'A lit door',pic:'lantern',d:'Somebody is home. Who knows who',w:3,go:G=>visit(G)},
+ stall:{n:'Night market',pic:'purse',d:'The market opens for your next brew',w:2,go:G=>{G.shop.open=1}},
+ forge:{n:'Forge',pic:'anvil',d:'Make one card stronger',w:2,go:G=>{const l=mine(G);if(l.length)G.gift={k:'forge',t:'Which card should be stronger?',ids:l.map(c=>c.k)}}},
+ library:{n:'Library',pic:'recipe',d:'Pick one of three runes, free',w:1.5,go:G=>gift(G,'runes','Pick a rune',r=>r<.55?0:r<.9?1:2)},
+ attic:{n:'Attic',pic:'kite',d:'Pick one of three trinkets, free',w:1.5,go:G=>gift(G,'trs','Pick a trinket',r=>r<.65?0:r<.95?1:2)},
+ grove:{n:'Grove',pic:'acorn',d:'Pick a family. Your next three card offers are all from it',w:1.5,go:G=>{const p=shuf(FAMS.filter(f=>Object.keys(CARD).filter(k=>CARD[k].f===f&&open_(G,k)).length>3)).slice(0,3);G.gift={k:'fam',t:'Which family do you want more of?',ids:p}}},
+ vault:{n:'Old vault',pic:'pig',d:'5 coins, just lying there',w:2,go:G=>{G.coins+=5}},
+ spring:{n:'Hot spring',pic:'whirl',d:'One extra lap in your next brew',w:1,go:G=>{G.tw={lap:(G.tw?.lap||0)+1}}},
+ shrine:{n:'Shrine',pic:'candle',d:'Relights a candle, or 6 coins if they are all lit',w:1,go:G=>{if(G.candles<(G.maxc||3))G.candles++;else G.coins+=6}},
+};
+// A twist changes one brew. Most stops have none.
+const TWIST={
+ grudge:{n:'Grudge match',d:()=>'The target is doubled. Beat it to pick a good trinket',q:1,win:1,w:1},
+ fest:{n:'Festival',d:f=>`${FAM[f]} cards are twice as strong`,good:1},
+ drizzle:{n:'Drizzle',d:()=>'Potions need 2 fewer drops',need:-2,good:1},
+ stars:{n:'Lucky stars',d:()=>'Every chance is 50% better',luck:.5,good:1},
+ fog:{n:'Thick fog',d:()=>'Chains stop after 6 cards, but cards the spark lights are twice as strong',cap:6,spark:2},
+ gale:{n:'Strong wind',d:()=>'The spark runs backwards, with one extra lap',rev:1,laps:1},
+ rush:{n:'Rush hour',d:()=>'One lap fewer, but every lap pays double',laps:-1,lapx:2},
+ long:{n:'Long evening',d:()=>'Two extra laps, but added mult is halved',laps:2,half:1},
+ hush:{n:'Quiet night',d:()=>'Runes do nothing, but the target is 40% lower',norune:1,q:-.4},
+ gold:{n:'Gold rush',d:()=>'Every 8 reactions pay a coin, up to 8. The target is 30% higher',gold:1,q:.3},
+ steep:{n:'Steep climb',d:()=>'The target is 60% higher. Beat it for 9 extra coins',q:.6,pay:9},
+ slow:{n:'Cold start',d:()=>'The first lap pays nothing, and the rest pay half as much again',slow:1},
+ dark:{n:'Blackout',d:()=>'Trinkets do nothing. Beat it for 9 extra coins',notrk:1,pay:9},
+};
+const PRIZE={runes:['Pick a rune','Pick one of three good runes'],trs:['Pick a trinket','Pick one of three good trinkets'],cards:['Pick a card','Pick one of three good cards'],coins:['12 coins','12 coins']};
+// ids that share a rarity roll, without repeats
+function gift(G,k,t,rr){const set=k==='runes'?RUNE:k==='trs'?TRK:CARD,ids=[];let g=0;while(ids.length<3&&g++<200){const p=ofR(G,set,rr(RND())).filter(i=>!ids.includes(i));if(p.length)ids.push(pick(p))}if(ids.length)G.gift={k,t,ids}}
+function makeMap(G){G.map={n:G.night,at:[],rows:seeded(G,'map'+G.night,()=>{const free=!G.daily&&!G.goal,heavy=['grudge','steep','dark'];
+ const stops=r=>{const used=[];return Array.from({length:4},()=>{const p=Object.keys(STOP).filter(k=>k==='road'?used.filter(u=>u==='road').length<2:!used.includes(k)&&!(k==='stall'&&r<2)&&!(k==='shrine'&&free&&G.candles>=(G.maxc||3)));let x=RND()*p.reduce((a,k)=>a+STOP[k].w,0);const s=p.find(k=>(x-=STOP[k].w)<0)||p[0];used.push(s);return{s}})};
+ const brews=()=>{const used=[];return Array.from({length:4},()=>{const n={w:1},x=RND(),p=Object.keys(TWIST).filter(k=>!used.includes(k));if(x<.6){n.t=x<.12&&!used.includes('grudge')?'grudge':pick(p.filter(k=>k!=='grudge'));used.push(n.t);if(n.t==='fest'){const own=free?[...new Set(mine(G).map(c=>CARD[c.id].f).filter(f=>f!=='w'))]:[];n.f=pick(own.length&&RND()<.6?own:FAMS)}}return n})};
+ // a boss that switches off a family only turns up if you play that family
+ const fam=f=>!free||mine(G).some(c=>CARD[c.id].f===f),pool=shuf(Object.keys(BOSS).filter(k=>k!==G.boss&&(!BOSS[k].no||fam(BOSS[k].no)))),pr=shuf(Object.keys(PRIZE));
+ const last=G.night===NIGHTS?[{b:'final',p:pr[0]}]:Array.from({length:trk(G,'spyglass')&&!G.daily?3:2},(_,i)=>({b:pool[i],p:pr[i],b2:G.heat>=7?pool[i+4]:undefined}));
+ const rows=ROAD.map((k,r)=>k==='boss'?last:k==='brew'?brews():stops(r));
+ // roads never cross. Every spot leads somewhere, and every spot can be reached.
+ for(let r=0;r<rows.length-1;r++){const a=rows[r],b=rows[r+1],A=a.length,B=b.length;let lo=0;a.forEach((n,i)=>{const mid=B===4?i:Math.min(B-1,Math.floor(i*B/A));let c=Math.max(lo,Math.min(B-1,mid+(B===4?pick([-1,0,0,1]):0)));if(i===0&&c>0&&B===4)c=Math.min(c,1);n.to=[c];lo=c});
+  for(let c=0;c<B;c++)if(!a.some(n=>n.to.includes(c))){let bi=0,bd=9;a.forEach((n,i)=>{const d=Math.min(...n.to.map(t=>Math.abs(t-c)));const L=i?Math.max(...a[i-1].to):0,H=i<A-1?Math.min(...a[i+1].to):B-1;if(c>=L&&c<=H&&d<bd){bd=d;bi=i}});a[bi].to.push(c)}
+  a.forEach((n,i)=>{const t=Math.max(...n.to)+1;if(n.to.length<2&&t<B&&RND()<.4&&(i===A-1||t<=Math.min(...a[i+1].to)))n.to.push(t)});a.forEach(n=>n.to.sort())}
+ return rows})}}
+// put someone who is already part way through a night on the right step
+function standAt(G,brews){const m=G.map;m.at=[];let c=pick([1,2]);for(let r=0;r<=[-1,2,4,6][brews];r++){m.at.push(c);c=m.rows[r].to?m.rows[r].to[0]:0;if(m.rows[r][m.at[r]].to)c=pick(m.rows[r][m.at[r]].to)}}
+// which spots of the next row can be reached from here
+const reach=(G,r=G.map.at.length)=>{const m=G.map;if(!m.rows[r])return[];const all=[...m.rows[r].keys()];return!r||trk(G,'boots')?all:m.rows[r-1][m.at[r-1]].to};
+function travel(G,c){const m=G.map,r=m.at.length;if(!G.way||G.gift||G.ev||!reach(G).includes(c))return false;const n=m.rows[r][c],lap=G.tw?.lap;m.at.push(c);
+ if(n.b){G.way=0;G.tw=null;if(n.b!=='final')G.boss=n.b;G.boss2=n.b2;G.prize=n.p;if(lap)G.nite={...(G.nite&&G.nite.n===G.night?G.nite:{}),n:G.night,laps:(nite(G,'laps')||0)+lap}}
+ else if(n.w){G.way=0;G.tw=n.t||lap?{k:n.t,f:n.f,lap}:null}
+ else{G.been=[...new Set([...(G.been||[]),n.s])];if(n.s==='road')G.roads=(G.roads||0)+1;const g=STOP[n.s].go;if(g)seeded(G,`stop${G.night}.${r}.${c}`,()=>g(G))}
+ return true}
+// take gift number i. Returns what to say.
+function take(G,i){const g=G.gift,id=g&&g.ids[i];if(id==null)return'';G.gift=null;
+ if(g.k==='forge'){const c=mine(G).find(c=>c.k===id),n=G.night>4?2:1;c.n+=n;return`Your ${CARD[c.id].n} is now ${c.n} strong.`}
+ if(g.k==='fam'){G.lean={f:id,n:3};if(!G.shop.picked)seeded(G,`lean${G.night}.${G.rd}`,()=>{G.shop.cards=some(G,CARD,trk(G,'net')?4:3)});return`${FAM[id]} it is.`}
+ if(g.k==='runes'){G.pouch=[...(G.pouch||[]),id];return`The ${RUNE[id].n} is in your bag. Tap the bag to use it.`}
+ if(g.k==='trs'){giveT(G,id);return`The ${TRK[id].n} is on your shelf.`}
+ return`You took ${CARD[id].n}. ${giveC(G,id)}.`}
+/* ---------- Heat: win a game to unlock a hotter one. Each level keeps everything before it. ---------- */
+const HOTS=['','Targets are 50% higher','Everything in the market costs 1 coin more','Boss targets are doubled','You start with two candles, not three','Your chain limit is 10 lower','Savings pay nothing','Every boss has two rules','Targets climb faster every night'];
 const RANK=['Rusty','Copper','Silver','Gold'],ROOM=[2,2,3,4];
 // base: what the part always does, by rank. Rusty parts do nothing until you add modifiers.
 const PART={
@@ -443,7 +579,7 @@ const MOD={
  mult:{v:1,d:v=>`+${v} mult at the start of a brew`},points:{v:15,d:v=>`+${v} points at the start of a brew`},limit:{v:1,d:v=>`+${v} chain limit`},
  luck:{v:.02,d:v=>`Chances ${Math.round(v*100)}% better`},coins:{v:1,d:v=>`+${v} coins at the start of a run`},potion:{v:.5,d:v=>`+${v} mult from every potion`},
  over:{v:3,d:v=>`+${v} mult from every overbrew`},last:{v:.02,d:v=>`Last lap starts with ×${(1+v).toFixed(2)} mult`},
- e:{v:4,d:v=>`Ember cards give +${v} points`},t:{v:4,d:v=>`Tide cards give +${v} points`},r:{v:4,d:v=>`Root cards give +${v} points`},m:{v:4,d:v=>`Moon cards give +${v} points`},
+ e:{v:4,d:v=>`Ember cards give +${v} points`},t:{v:4,d:v=>`Tide cards give +${v} points`},r:{v:4,d:v=>`Root cards give +${v} points`},m:{v:4,d:v=>`Moon cards give +${v} points`},v:{v:4,d:v=>`Venom cards give +${v} points`},i:{v:4,d:v=>`Frost cards give +${v} points`},
 };
 const newMeta=()=>({v:1,xp:0,gl:10,pot:'iron',parts:Object.fromEntries(Object.keys(PART).map(k=>[k,{r:0,m:[null,null]}])),offer:null});
 const gearOf=M=>{const g={};for(const k in PART){const p=M.parts[k];g[PART[k].k]=(g[PART[k].k]||0)+PART[k].base[p.r];for(const m of p.m)if(m)g[m.k]=+((g[m.k]||0)+MOD[m.k].v*m.l).toFixed(2)}return g};
@@ -464,16 +600,22 @@ const hashS=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.char
 const seeded=(G,key,f)=>{if(!G.daily)return f();const old=RND;RND=mul(hashS(G.daily+'|'+key));try{return f()}finally{RND=old}};
 const pick=a=>a[Math.floor(RND()*a.length)];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(RND()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const rule=G=>G.rd<2?{}:G.night===NIGHTS?FINAL:BOSS[G.boss];
+// tonight's rules: the boss, a second boss when it is hot, and any twist on this brew
+const both=(a,b)=>{const o={...a};for(const k in b)if(['n','d','good','w','win'].includes(k))continue;else o[k]=['laps','q','need','luck','pay'].includes(k)?(o[k]||0)+b[k]:k==='cap'?Math.min(o.cap||99,b.cap):k==='no'?(o.no||'')+b.no:b[k];return o};
+const twistOf=G=>G.tw&&G.tw.k&&G.rd<2?{...TWIST[G.tw.k],n:TWIST[G.tw.k].n,d:TWIST[G.tw.k].d(G.tw.f)}:null;
+const rule=G=>{if(G.rd<2){const t=twistOf(G),l=G.tw&&G.tw.lap;if(!t)return l?{laps:1}:{};if(G.tw.k==='fest')t.fest=G.tw.f;if(l)t.laps=(t.laps||0)+1;return t}
+ const a=G.night===NIGHTS?FINAL:BOSS[G.boss],b=BOSS[G.boss2];return b&&b!==a?{...both(a,b),n:a.n,d:`${a.d}. Also, ${b.d[0].toLowerCase()+b.d.slice(1)}`}:a};
 const nice=q=>{const m=10**Math.max(0,Math.floor(Math.log10(q))-1);return Math.round(q/m)*m};
-const quota=G=>G.goal||Math.min(BIG,nice((G.night<=NIGHTS?BASE[G.night-1]:BASE[NIGHTS-1]*6**(G.night-NIGHTS)*1.6**((G.night-NIGHTS)**2))*[1,1.7,1.7][G.rd]*(G.pot==='moon'?3:1)*(1+nite(G,'q'))));
+const heatQ=G=>{const h=G.heat||0;return(h>0?1.5:1)*(h>2&&G.rd===2?2:1)*(h>7?1.3**(Math.min(G.night,20)-1):1)};
+const quota=G=>G.goal||Math.min(BIG,nice((G.night<=NIGHTS?BASE[G.night-1]:BASE[NIGHTS-1]*6**(G.night-NIGHTS)*1.6**((G.night-NIGHTS)**2))*[1,1.7,1.7][G.rd]*(G.pot==='moon'?3:1)*(1+nite(G,'q')+(rule(G).q||0))*heatQ(G)));
 const trk=(G,id)=>G.tr.find(t=>t.id===id)?.n||0;
-const power=c=>c.n*2**c.rn.filter(r=>r==='amp').length;
+const power=c=>c.n*2**c.rn.filter(r=>r==='amp'||r==='heavy').length*3**c.rn.filter(r=>r==='shatter').length;
 const lapsOf=G=>{const R=rule(G);// 3 laps to start with, and one more on nights 3, 5 and 7
  return Math.max(1,3+Math.min(3,Math.floor((G.night-1)/2))+(R.norune?0:runesOf(G,'spiral'))+(G.pot==='moon'?1:0)+nite(G,'laps')+(R.laps||0)+(R.notrk?0:trk(G,'glass'))+G.loop.reduce((a,c)=>a+(c&&c.id==='vine'?(R.norune?c.n:power(c)):0),0))};
 const mk=(G,id)=>({k:G.uid++,id,n:1,rn:[]});
-function newRun(M,daily){const G={v:2,daily:daily||undefined,seed:0,night:1,rd:0,boss:'',coins:5,candles:3,open:5,loop:Array(SLOTS).fill(null),tr:[],uid:1,phase:'build',roll:2,lastWin:null,last:null,best:0,most:0,pay:null};
- if(M){G.lvl=levelOf(M.xp).l;G.pot=M.pot;G.gear=gearOf(M);G.coins+=Math.floor(G.gear.coins||0)+(M.pot==='gold'?8:0)}G.seed=seeded(G,'seed0',()=>RND()*2**31|0);newBoss(G);stock(G);G.bag=[null,null,null];G.draft={lock:[0,0,0],left:1};hand(G);return G}
+function newRun(M,daily,heat){const G={v:2,daily:daily||undefined,seed:0,night:1,rd:0,boss:'',coins:5,candles:3,open:5,loop:Array(SLOTS).fill(null),tr:[],uid:1,phase:'build',roll:2,lastWin:null,last:null,best:0,most:0,pay:null};
+ if(M){G.lvl=levelOf(M.xp).l;G.pot=M.pot;G.gear=gearOf(M);G.coins+=Math.floor(G.gear.coins||0)+(M.pot==='gold'?8:0)}G.seed=seeded(G,'seed0',()=>RND()*2**31|0);if(heat){G.heat=heat;if(heat>3){G.candles=2;G.maxc=2}}
+ newBoss(G);stock(G);G.bag=[null,null,null];makeMap(G);standAt(G,1);G.draft={lock:[0,0,0],left:1};hand(G);return G}
 // Random, but always a hand that can score something and never one that wins the night by itself
 const hand=G=>seeded(G,'hand'+G.draft.left,()=>hand0(G));
 function hand0(G){const lock=G.draft.lock,keep=[0,1,2].map(i=>lock[i]&&G.loop[i]?G.loop[i].id:null),pool=c=>Object.keys(CARD).filter(k=>CARD[k].c===c&&open_(G,k)),was=G.loop.slice(0,3).map(c=>c?.id);let best=null,gap=1e9;
@@ -484,52 +626,59 @@ function newBoss(G){seeded(G,'boss'+G.night,()=>{let b;do b=pick(Object.keys(BOS
 // How long one chain can get. It grows by 5 a night, and items push it further.
 const each=(G,id,f)=>G.loop.reduce((a,c)=>a+(c&&c.id===id?f(c):0),0),runesOf=(G,id)=>G.loop.reduce((a,c)=>a+(c?c.rn.filter(r=>r===id).length:0),0);
 const nite=(G,k)=>G.nite&&G.nite.n===G.night&&G.nite[k]||0;
-const gv=(G,k)=>G.gear&&G.gear[k]||0,needOf=G=>Math.max(3,FULL-(rule(G).notrk?0:trk(G,'kettle'))-(G.pot==='copper'?1:0)-nite(G,'need'));
+const gv=(G,k)=>G.gear&&G.gear[k]||0,needOf=G=>Math.max(3,FULL-(rule(G).notrk?0:trk(G,'kettle'))-(G.pot==='copper'?1:0)-nite(G,'need')+(rule(G).need||0));
 const limitOf=G=>{const R=rule(G),cup=G.tr.find(t=>t.id==='cup'),pw=c=>R.norune?c.n:power(c);if(R.cap)return R.cap;
- return Math.min(250,CAP+5*(G.night-1)+gv(G,'limit')+(G.pot==='clay'?15:0)+nite(G,'limit')+(G.lim||0)+each(G,'bubble',c=>8*pw(c))+(R.norune?0:5*runesOf(G,'boil'))+(R.notrk?0:10*trk(G,'vat')+(cup?cup.n*(10+(cup.v||0)):0)))};
+ return Math.min(250,CAP+5*(G.night-1)-(G.heat>4?10:0)+gv(G,'limit')+(G.pot==='clay'?15:0)+nite(G,'limit')+(G.lim||0)+each(G,'bubble',c=>8*pw(c))+(R.norune?0:5*runesOf(G,'boil'))+(R.notrk?0:10*trk(G,'vat')+(cup?cup.n*(10+(cup.v||0)):0)))};
 // Luck makes every chance better by a share: 0.2 turns 40% into 48%.
-const luckOf=G=>{const R=rule(G),s=G.tr.find(t=>t.id==='shoe');return nite(G,'luck')+gv(G,'luck')+(G.pot==='glass'?.3:0)+(R.notrk?0:.2*trk(G,'penny')+(s?s.n*(10+(s.v||0))/100:0))+each(G,'rabbit',c=>.15*(R.norune?c.n:power(c)))+(R.norune?0:.1*runesOf(G,'fate'))};
+const luckOf=G=>{const R=rule(G),s=G.tr.find(t=>t.id==='shoe');return nite(G,'luck')+(R.luck||0)+gv(G,'luck')+(G.pot==='glass'?.3:0)+(R.notrk?0:.2*trk(G,'penny')+(s?s.n*(10+(s.v||0))/100:0))+each(G,'rabbit',c=>.15*(R.norune?c.n:power(c)))+(R.norune?0:.1*runesOf(G,'fate'))};
 const ODDS={link:[0,.4,.7,.95],back:[0,.4,.7,.95],gild:[0,.25,.5,.75]};
 const oddsOf=(G,c,id)=>ODDS[id][Math.min(3,c.rn.filter(r=>r===id).length)]*(1+luckOf(G));
 // Is tonight's rule switching this card off right now?
-const blocked=(G,i)=>{const R=rule(G),c=G.loop[i];return!!c&&!(!R.norune&&c.rn.includes('iron'))&&(!!(R.no&&CARD[c.id].f===R.no)||!!(R.clog&&i===G.loop.findIndex(Boolean)))};
-function run(G){
+const blocked=(G,i)=>{const R=rule(G),c=G.loop[i];return!!c&&!(!R.norune&&c.rn.includes('iron'))&&(!!(R.no&&R.no.includes(CARD[c.id].f))||!!(R.clog&&i===G.loop.findIndex(Boolean)))};
+function run(G,fast){
  let sd=(G.seed||G.uid*7919)|0;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const R=rule(G),E=[],ring=G.loop.map((c,i)=>c?i:-1).filter(i=>i>=0),rn=(i,id)=>R.norune?0:G.loop[i].rn.filter(r=>r===id).length;
+ const R=rule(G),E=fast?{push(){},length:0}:[],ring=G.loop.map((c,i)=>c?i:-1).filter(i=>i>=0),rn=(i,id)=>R.norune?0:G.loop[i].rn.filter(r=>r===id).length;
  const T=R.notrk?[]:G.tr.map(t=>({D:TRK[t.id],t}));
  const cap=limitOf(G),luck=luckOf(G),step=R.notrk||!trk(G,'spoon')?CAP:Math.max(12,CAP-6*trk(G,'spoon')),om=2+(R.notrk?0:trk(G,'spoon'));
  const need=needOf(G);
  let pot=[],P=0,M=1,log=[],q=[],score=0;
- const x={G,ring,more:0,full:0,cut:0,mile:0,
+ const x={G,ring,v:0,vmax:0,qt:0,dep:0,boost:0,lapDep:0,sets:0,mulS:1,by:{},hit:{},
+  po(n){if(n){x.v=Math.min(1e9,x.v+n);x.vmax=Math.max(x.vmax,x.v);log.push(['v',n])}},draw:n=>Math.floor(rnd()*n),get P(){return P},more:0,full:0,cut:0,mile:0,
   // how many times a chance comes up. Past 100% it is certain, and the rest can hit twice.
   roll(p,quiet){p*=1+luck;let n=Math.floor(p);if(rnd()<p-n)n++;if(!n&&!quiet)for(const a of T)if(a.D.miss)a.D.miss(x,a.t.n);return Math.min(3,n)},made:{},potions:0,cnt:{},lapCnt:{},grow:{},sprout:{},runes:R.norune?0:G.loop.reduce((a,c)=>a+(c?c.rn.length:0),0),get M(){return M},once:{},lap:0,laps:lapsOf(G),lapN:0,n:0,chain:0,coin:0,was:'',overs:0,longest:0,
-  pt(v){if(v){P=Math.min(BIG,P+v);log.push(['p',v])}},mu(v){if(v){if(R.half)v/=2;M=Math.min(BIG,M+v);log.push(['m',v])}},tp(v){P=Math.min(BIG,Math.floor(P*v));log.push(['y',+v.toFixed(2)])},beside:(a,b)=>a!==b&&(x.prev(a)===b||x.next(a)===b),
+  pt(v){if(v){if(R.halfp)v=Math.ceil(v/2);P=Math.min(BIG,P+v);log.push(['p',v])}},mu(v){if(v){if(R.half)v/=2;M=Math.min(BIG,M+v);log.push(['m',v])}},tp(v){P=Math.min(BIG,Math.floor(P*v));log.push(['y',+v.toFixed(2)])},beside:(a,b)=>a!==b&&(x.prev(a)===b||x.next(a)===b),
   opp:i=>{const j=ring[(ring.indexOf(i)+Math.floor(ring.length/2))%ring.length];return j===i?null:j},
   tm(v){M=Math.min(BIG,M*v);log.push(['x',+v.toFixed(2)])},say(t){log.push([t,1])},
   go(j){if(j!=null)q.push(j)},
   next:i=>ring.length>1?ring[(ring.indexOf(i)+1)%ring.length]:null,prev:i=>ring.length>1?ring[(ring.indexOf(i)-1+ring.length)%ring.length]:null,
   is:(i,f)=>{const F=CARD[G.loop[i].id].f;return F===f||F==='w'||rn(i,'wild')>0},all:f=>ring.filter(i=>x.is(i,f))};
  const put=o=>{if(log.length||(o.k!=='trk'&&o.k!=='aura'))E.push({...o,log,P,M});log=[]};
- function drip(f,n){while(n-->0&&x.potions<400){pot.push(f);if(pot.length>=need){
-   const c={e:0,t:0,r:0,m:0};pot.forEach(k=>k!=='w'&&c[k]++);const w=pot.length-c.e-c.t-c.r-c.m,top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+ function drip(f,n){if(R.nopot)return;while(n-->0&&x.potions<400){pot.push(f);if(pot.length>=need){
+   const c={e:0,t:0,r:0,m:0,v:0,i:0};pot.forEach(k=>k!=='w'&&c[k]++);const w=pot.length-FAMS.reduce((a,k)=>a+c[k],0),top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
    const t=c[top]&&(c[top]+w)*2>=need?top:'w',plus=R.notrk?0:trk(G,'recipe');pot=[];x.potions++;
    for(const y of t==='w'&&!R.notrk&&trk(G,'label')?['w','e','t','m']:[t]){const K=(x.made[y]=(x.made[y]||0)+1)+plus;POT[y].fx(x,K);if(y===t)x.mu(gv(G,'potion'));put({k:'pot',t:y,K})}
    for(const a of T)tr('pot',a)}}}
- const off=i=>!rn(i,'iron')&&((R.no&&CARD[G.loop[i].id].f===R.no)||(R.clog&&i===ring[0])),pw=i=>R.norune?G.loop[i].n:power(G.loop[i]);
+ const off=i=>!rn(i,'iron')&&((R.no&&R.no.includes(CARD[G.loop[i].id].f))||(R.clog&&i===ring[0])),
+  own=ring.map(i=>CARD[G.loop[i].id].f),pwr={};for(const i of ring)pwr[i]=(R.norune?G.loop[i].n:power(G.loop[i]))*(rn(i,'lone')&&own.filter(f=>f===CARD[G.loop[i].id].f).length===1?2**rn(i,'lone'):1)*(R.fest&&x.is(i,R.fest)?2:1);
+ const pw=i=>pwr[i];
  const tr=(k,a,...z)=>{if(a.D[k]){a.D[k](x,a.t.n,...z);put({k:'trk',id:a.t.id})}};
  const full=()=>{if(!x.full){x.full=1;x.cut++;E.push({k:'full',log:[],P,M})}};
  function fire(i,dep,from){
   if(x.chain>=cap||x.n>=6000){full();return}
-  const c=G.loop[i],D=CARD[c.id];if(off(i)){put({k:'fizz',i});return}
+  const c=G.loop[i],D=CARD[c.id];if(dep&&rn(i,'heavy'))return;
+  if(off(i)){const u=R.notrk?0:trk(G,'umbrella');if(u)x.mu(3*u);put({k:'fizz',i});return}
+  if(R.lapcap&&x.lapN>=R.lapcap){if(!x.shh){x.shh=1;put({k:'fizz',i})}return}
+  if(dep){x.sets++;x.lapDep++;x.hit[c.k]=1}
   x.chain++;x.n++;x.lapN++;x.cnt[c.k]=(x.cnt[c.k]||0)+1;x.lapCnt[c.k]=(x.lapCnt[c.k]||0)+1;x.longest=Math.max(x.longest,x.chain);
   const old=q;q=[];x.more=0;
-  D.fx(x,i,pw(i),c);
+  const P0=P,M0=M;x.dep=dep;D.fx(x,i,pw(i)*(dep?1:x.mulS*(R.spark||1)),c);
   if(D.f!=='w')x.pt(gv(G,D.f));
   const one=x.lapCnt[c.k]===1;
-  if(!R.norune)for(const r of c.rn){if(r==='edge')x.mu(1);if(r==='weight')x.pt(10);if(r==='wild')x.pt(5);if(r==='crown')x.tm(1.08);if(r==='sol')x.tp(1.08);if(r==='surge'&&one)x.mu(4);if(r==='deep')x.pt(2*x.lapN);if(r==='iron')x.pt(6);if(r==='tower')x.mu(c.n);
+  if(!R.norune)for(const r of c.rn){if(r==='edge')x.mu(1);if(r==='weight')x.pt(10);if(r==='wild')x.pt(5);if(r==='crown')x.tm(1.08);if(r==='sol')x.tp(1.08);if(r==='surge'&&one)x.mu(4);if(r==='deep')x.pt(2*x.lapN);if(r==='iron')x.pt(6);if(r==='tower')x.mu(c.n);if(r==='venomr')x.po(1);if(r==='late')x.pt(7*x.lap);if(r==='greed')x.mu(Math.floor(G.coins/4));
    if(r==='bridge'&&one)x.go(x.opp(i));if(r==='kin'&&one)x.all(D.f==='w'?'e':D.f).forEach(j=>j!==i&&x.go(j));if(r==='sprout'){x.sprout[c.k]=(x.sprout[c.k]||0)+1;x.pt((c.g||0)+x.sprout[c.k])}
    }
   if(!R.norune){const w=(id,f)=>{const k=rn(i,id);if(k){const h=x.roll(ODDS[id][Math.min(3,k)]);if(h){x.say(id==='link'?'Link!':id==='back'?'Back!':'Lucky!');for(let z=0;z<h;z++)f()}}};w('link',()=>x.go(x.next(i)));w('back',()=>x.go(x.prev(i)));w('gild',()=>x.tm(1.2))}
+  if(R.gold&&x.n%8===0&&x.n<=64){x.coin++;x.say('coin')}
   put({k:'card',i,dep,from,ch:x.chain});
   for(const j of ring){const H=CARD[G.loop[j].id].hear;if(H&&!off(j)){H(x,j,pw(j),i,dep);put({k:'aura',i:j})}
    const b=rn(j,'beacon');if(b&&x.beside(j,i)&&!off(j)){x.pt(8*b);put({k:'aura',i:j})}}
@@ -541,17 +690,22 @@ function run(G){
   const mine=q;q=old;for(const j of mine){if(x.chain>=cap){full();break}fire(j,dep+1,i)}}
  const burst=list=>{for(const j of list){x.chain=0;x.full=0;fire(j,0)}};
  x.mu(gv(G,'mult')+(G.pot==='iron'?3:0));x.pt(gv(G,'points'));if(log.length)E.push({k:'gear',log,P,M});log=[];
+ const order=R.rev?[...ring].reverse():ring;
  for(const a of T)if(!a.D.late)tr('start',a,a.t);for(const a of T)if(a.D.late)tr('start',a,a.t);
- for(x.lap=1;x.lap<=x.laps;x.lap++){x.lapN=0;x.lapCnt={};x.mile=0;x.wild=0;if(x.lap===x.laps&&gv(G,'last')){x.tm(1+gv(G,'last'));E.push({k:'gear',log,P,M});log=[]}E.push({k:'lap',lap:x.lap,laps:x.laps,log:[],P,M});
+ for(x.lap=1;x.lap<=x.laps;x.lap++){x.lapN=0;x.lapCnt={};x.mile=0;x.wild=0;x.lapDep=0;x.hit={};x.shh=0;if(x.lap===x.laps&&gv(G,'last')){x.tm(1+gv(G,'last'));E.push({k:'gear',log,P,M});log=[]}E.push({k:'lap',lap:x.lap,laps:x.laps,log:[],P,M});
   for(const a of T)if(a.D.lap){q=[];a.D.lap(x,a.t.n,a.t);put({k:'trk',id:a.t.id});const l=q;q=[];burst(ring.length?l:[])}
   for(const i of ring)for(let k=0;k<rn(i,'wake');k++)burst([i]);
-  for(const i of ring){E.push({k:'spark',i,log:[],P,M});burst(Array(1+rn(i,'echo')+(x.lap===x.laps?2*rn(i,'dusk'):0)).fill(i))}
+  for(const i of order){E.push({k:'spark',i,log:[],P,M});const n0=x.n,k=1+rn(i,'echo')+(x.lap===x.laps?2*rn(i,'dusk'):0);x.mulS=1+x.boost;x.boost=0;burst(Array(k).fill(i));x.mulS=1;
+   // a quiet turn: the spark lit its card and nothing else went off
+   if(x.n-n0===k){x.qt++;if(rn(i,'chill')){x.mu(5*rn(i,'chill'));put({k:'aura',i})}for(const j of ring){const H=CARD[G.loop[j].id].quiet;if(H&&!off(j)){H(x,j,pw(j));put({k:'aura',i:j})}}for(const a of T)tr('quiet',a)}}
+  for(const i of ring)if(rn(i,'magnet')&&!off(i)&&!x.hit[G.loop[i].k])burst(Array(rn(i,'magnet')).fill(i));
   if(x.lap===x.laps)for(const w of ring)if(G.loop[w].id==='whirl'&&!off(w))for(let k=0;k<pw(w);k++)for(const i of [...ring].reverse()){E.push({k:'spark',i,log:[],P,M});burst([i])}
   for(const j of ring){const H=CARD[G.loop[j].id].end;if(H&&!off(j)){q=[];H(x,j,pw(j));const l=q;q=[];burst(l)}}
+  if(x.v>0){const b=1+ring.reduce((a,j)=>a+(CARD[G.loop[j].id].bite&&!off(j)?pw(j):0),0);x.mu(x.v*b);put({k:'venom',n:x.v,b});for(const a of T)if(a.D.bite)for(let z=0;z<Math.min(20,b);z++)tr('bite',a)}
   for(const a of T)tr('end',a);
-  const got=Math.min(BIG,Math.floor(P*M));score=Math.min(BIG,score+got);E.push({k:'end',got,score,log:[],P,M})}
+  const got=Math.min(BIG,Math.floor(P*M*(R.lapx||1)*(R.slow?x.lap===1?0:1.5:1)*(R.lasthalf&&x.lap===x.laps?.5:1)));score=Math.min(BIG,score+got);E.push({k:'end',got,score,log:[],P,M})}
  if(!R.norune)ring.forEach(i=>x.coin+=rn(i,'coin'));
- return{E,score,n:x.n,coin:x.coin,grow:x.grow,sprout:x.sprout,made:x.made,potions:x.potions,need,cap,om,step,cut:x.cut,overs:x.overs,longest:x.longest,laps:x.laps}}
+ return{E,score,n:x.n,coin:x.coin,grow:x.grow,sprout:x.sprout,made:x.made,potions:x.potions,need,cap,om,step,cut:x.cut,overs:x.overs,longest:x.longest,laps:x.laps,poison:x.vmax,quiet:x.qt,sets:x.sets,cnt:x.cnt}}
 /* ---------- Visitors: between nights someone may knock. t: what they say, o: choices. can() greys one out, go() does it and returns what happened. ---------- */
 const spot=G=>[...Array(G.open).keys()].find(i=>!G.loop[i]),mine=G=>[...G.loop,...(G.bag||[])].filter(Boolean),ofR=(G,S,c)=>Object.keys(S).filter(k=>S[k].c===c&&open_(G,k)&&!(S[k].max&&trk(G,k)>=S[k].max));
 const giveT=(G,id)=>{const t=G.tr.find(t=>t.id===id);t?t.n++:G.tr.push({id,n:1})};
@@ -602,8 +756,8 @@ const VISIT={
   o:[{l:G=>'Listen to the end',s:G=>`Earn a coin for every 2 brews you have beaten (${Math.floor((G.done||0)/2)})`,go:G=>{const c=Math.floor((G.done||0)/2);G.coins+=c;return`The crowd throws ${s_(c,'coin')}. Most of them at you.`}},
      {l:()=>'Dance to it',s:()=>'One extra lap tonight',go:G=>{G.nite={n:G.night,laps:1};return'Even the spark is tapping its feet. One extra lap tonight.'}}]},
 };
-function visit(G){if(G.goal)return;seeded(G,'visit'+G.night,()=>{const k=pick(Object.keys(VISIT).filter(k=>!(G.met||[]).includes(k)));G.met=[...(G.met||[]),k].slice(-9);G.ev={k,d:{}}});seeded(G,'visitset'+G.night,()=>{G.ev.d=VISIT[G.ev.k].set(G)})}
-function answer(G,i){const o=VISIT[G.ev.k].o[i];if(!o||G.ev.r||(o.can&&!o.can(G,G.ev.d)))return false;seeded(G,'answer'+G.night,()=>{G.ev.r=o.go(G,G.ev.d)});return true}
+function visit(G){const at=G.night+'.'+G.map.at.length;seeded(G,'visit'+at,()=>{const k=pick(Object.keys(VISIT).filter(k=>!(G.met||[]).includes(k)));G.met=[...(G.met||[]),k].slice(-9);G.ev={k,d:{}}});seeded(G,'visitset'+at,()=>{G.ev.d=VISIT[G.ev.k].set(G)})}
+function answer(G,i){const o=VISIT[G.ev.k].o[i];if(!o||G.ev.r||(o.can&&!o.can(G,G.ev.d)))return false;seeded(G,'answer'+G.night+'.'+(G.map?.at.length||0),()=>{G.ev.r=o.go(G,G.ev.d)});return true}
 // The daily brew: same date, same cards, same shops, same bosses and same visitors for everyone. Everything is unlocked and pot parts don't count.
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const newDaily=day=>newRun(null,day);
@@ -614,23 +768,76 @@ function brew(G){G.saved=0;const r=run(G),q=quota(G),win=r.score>=q;
  for(const t of G.tr){if(t.id==='shoe')t.v=(t.v||0)+3;if(t.id==='cup'&&r.overs)t.v=(t.v||0)+4}
  for(const t of G.tr)if(t.id==='teeth')t.v=(t.v||0)+2;
  const pay=[];if(win)pay.push(['Target beaten',[4,5,7][G.rd]]);else pay.push(['Missed the target',3]);
- const it=Math.min(G.pot==='gold'?10:5,Math.floor(G.coins/5));if(it)pay.push(['Savings',it]);if(r.coin)pay.push(['Loop',r.coin]);if(trk(G,'pig'))pay.push(['Piggy jar',2*trk(G,'pig')]);
+ const tw=rule(G),hadTw=!!twistOf(G);if(win&&tw.pay)pay.push([tw.n,tw.pay]);if(win&&hadTw&&!tw.good&&!tw.pay&&!tw.win)pay.push([tw.n,3]);if(win&&hadTw){G.twb=(G.twb||0)+1;if(trk(G,'tipjar'))pay.push(['Tip jar',3*trk(G,'tipjar')])}
+ const it=G.heat>5?0:Math.min(G.pot==='gold'?10:5,Math.floor(G.coins/5));if(it)pay.push(['Savings',it]);if(r.coin)pay.push(['Loop',r.coin]);if(trk(G,'pig'))pay.push(['Piggy jar',2*trk(G,'pig')]);
  if(!G.shop.picked){pay.push(['No card taken',2])}
  G.coins+=pay.reduce((a,p)=>a+p[1],0);G.pay=pay;G.last=r.score;G.made=r.made;G.lastN=r.n;G.lastWin=win;G.best=Math.max(G.best,r.score);G.most=Math.max(G.most,r.n);
- if(win){G.done=(G.done||0)+1;if(G.rd===2){if(G.night===NIGHTS)G.phase='won';G.rd=0;G.night++;G.open=Math.min(SLOTS,G.open+1);newBoss(G);if(G.phase!=='won')visit(G)}else G.rd++}
- else if(--G.candles<=0){const d=G.tr.find(t=>t.id==='doll');if(d){G.candles=1;G.saved=1;if(!--d.n)G.tr=G.tr.filter(t=>t!==d)}else G.phase='over'}
+ G.broke=[];for(const c of G.loop)if(c)c.rn=c.rn.filter((r,j)=>r!=='shatter'||seeded(G,`glass${G.tries}.${c.k}.${j}`,RND)>=1/6||(G.broke.push(CARD[c.id].n),false));
+ for(const t of [...G.tr]){if(t.id==='icecube'&&(t.v=(t.v||0)+1)>9)G.tr=G.tr.filter(q=>q!==t);if(t.id==='egg'&&win)t.v=(t.v||0)+1}
+ const prize=win&&G.rd===2?G.prize:null,grudge=win&&tw.win;
+ if(win){G.done=(G.done||0)+1;G.tw=null;if(!G.goal)G.way=1;if(G.rd===2){G.boss2=G.prize=null;if(G.night===NIGHTS)G.phase='won';G.rd=0;G.night++;G.open=Math.min(SLOTS,G.open+1);newBoss(G);makeMap(G);if(G.phase!=='won'){if(prize==='coins')pay.push(['Boss prize',12]),G.coins+=12;else if(prize)seeded(G,'prize'+G.night,()=>gift(G,prize,PRIZE[prize][0],r=>r<.15?0:r<.72?1:2));}}else{G.rd++;if(!G.goal&&(!G.map||G.map.n!==G.night)){makeMap(G);standAt(G,G.rd)}}}
+ if(grudge)seeded(G,'grudge'+G.night+G.rd,()=>gift(G,'trs','You won the grudge match. Pick a trinket',r=>r<.6?1:2));
+ if(!win&&--G.candles<=0){const d=G.tr.find(t=>t.id==='doll');if(d){G.candles=1;G.saved=1;if(!--d.n)G.tr=G.tr.filter(t=>t!==d)}else G.phase='over'}
  if(G.phase!=='over'){G.roll=trk(G,'ticket')?0:2;stock(G)}
  return r}
+const leanOf=(G,set,i)=>set!==CARD||!G.lean||!(G.lean.n>0)||CARD[i].f===G.lean.f||CARD[i].f==='w';
 const rar=G=>{const r=RND(),n=Math.min(G.night,8);return r<.6-.04*n?0:r<.92-.02*n?1:2};
-const some=(G,set,k)=>{const o=[];let g=0;while(o.length<k&&g++<300){const c=rar(G),p=Object.keys(set).filter(i=>set[i].c===c&&open_(G,i)&&!o.includes(i)&&!(set[i].max&&trk(G,i)>=set[i].max));if(p.length)o.push(pick(p))}return o.map(id=>({id}))};
+const some=(G,set,k)=>{const o=[];let g=0;while(o.length<k&&g++<300){const c=rar(G),p=Object.keys(set).filter(i=>set[i].c===c&&open_(G,i)&&leanOf(G,set,i)&&!o.includes(i)&&!(set[i].max&&trk(G,i)>=set[i].max));if(p.length)o.push(pick(p))}return o.map(id=>({id}))};
 function stock(G,again){G.rolls=again?(G.rolls||0)+1:0;seeded(G,`shop${G.night}.${G.rd}.${G.candles}.${G.rolls}`,()=>stock0(G,again))}
-function stock0(G,again){G.shop={cards:again&&G.shop.picked?[]:some(G,CARD,trk(G,'net')?4:3),runes:some(G,RUNE,2),trs:some(G,TRK,3),picked:again?G.shop.picked:0,open:again?1:+(G.rd===0||G.lastWin===false)};
+function stock0(G,again){if(!again&&G.lean&&G.lean.n>0&&G.shop&&G.tries)G.lean.n--;G.shop={cards:again&&G.shop.picked?[]:some(G,CARD,trk(G,'net')?4:3),runes:some(G,RUNE,2),trs:some(G,TRK,3),picked:again?G.shop.picked:0,open:again?1:+(G.rd===0||G.lastWin===false)};
  // three offers in a row without a rare, and the next one has one for certain. Not in a daily, where offers must match for everyone.
- if(!G.daily&&!G.goal){const S=G.shop,all=[...S.cards.map(o=>CARD[o.id].c),...(S.open?[...S.runes.map(o=>RUNE[o.id].c),...S.trs.map(o=>TRK[o.id].c)]:[])];if(all.includes(2))G.dry=0;else if((G.dry=(G.dry||0)+1)>=3){const T=S.cards.length&&(!S.open||RND()<.5)?[S.cards,CARD]:[S.trs,TRK],p=Object.keys(T[1]).filter(k=>T[1][k].c===2&&open_(G,k)&&!(T[1][k].max&&trk(G,k)>=T[1][k].max));if(p.length){T[0][Math.floor(RND()*T[0].length)]={id:pick(p)};G.dry=0}}}}
-const RC=[3,5,8],TC=[4,6,9],cost=(G,k,id)=>k==='cards'?0:Math.max(1,(k==='runes'?RC[RUNE[id].c]:TC[TRK[id].c])-trk(G,'purse'));
-const sellV=c=>1+c.n+CARD[c.id].c;
+ if(!G.daily&&!G.goal){const S=G.shop,all=[...S.cards.map(o=>CARD[o.id].c),...(S.open?[...S.runes.map(o=>RUNE[o.id].c),...S.trs.map(o=>TRK[o.id].c)]:[])];if(all.includes(2))G.dry=0;else if((G.dry=(G.dry||0)+1)>=3&&!(G.lean&&G.lean.n>0)){const T=S.cards.length&&(!S.open||RND()<.5)?[S.cards,CARD]:[S.trs,TRK],p=Object.keys(T[1]).filter(k=>T[1][k].c===2&&open_(G,k)&&!(T[1][k].max&&trk(G,k)>=T[1][k].max));if(p.length){T[0][Math.floor(RND()*T[0].length)]={id:pick(p)};G.dry=0}}}}
+const RC=[3,5,8],TC=[4,6,9],cost=(G,k,id)=>k==='cards'?0:Math.max(1,(k==='runes'?RC[RUNE[id].c]:TC[TRK[id].c])-trk(G,'purse')+(G.heat>1?1:0));
+const sellV=c=>1+c.n+CARD[c.id].c+6*c.rn.filter(r=>r==='tag').length;
 // runes come back to you when their card goes
-const unrune=(G,c)=>{G.pouch=[...(G.pouch||[]),...c.rn];c.rn=[]};
+const unrune=(G,c)=>{G.pouch=[...(G.pouch||[]),...c.rn.filter(r=>r!=='tag')];c.rn=[];G.sold=(G.sold||0)+1};
+/* ---------- Achievements. c: g = the game as the fire was lit, G = after, r = what the brew did, L = cards that were lit, win ---------- */
+const ids_=c=>c.L.map(x=>x.id),famsOf=c=>new Set(c.L.map(x=>CARD[x.id].f).filter(f=>f!=='w')),nTr=c=>c.g.tr.reduce((a,t)=>a+t.n,0);
+const ZOO=['frog','eel','bat','owl','raven','moth','firefly','rabbit','viper','puffer','leech','scorpion','cobra','widow','penguin','crab','jelly','duck','yeti'];
+const ACH={
+ first:{n:'Something smells good',d:'Beat your first brew',pic:'ladle',t:c=>c.win},
+ boss1:{n:'Not so scary',d:'Beat a boss',pic:'mask',t:c=>c.win&&c.g.rd===2},
+ night5:{n:'Night owl',d:'Reach night 5',pic:'owl',t:c=>c.G.night>=5},
+ won:{n:'Moon landing',d:'Beat the Moon King',pic:'moonstone',t:c=>c.G.phase==='won'},
+ million:{n:'Seven digits',d:'Score a million in one brew',pic:'pig',t:c=>c.r.score>=1e6},
+ trillion:{n:'Is that a phone number?',d:'Score a trillion in one brew',pic:'slots',t:c=>c.r.score>=1e12},
+ silly:{n:'Not a real number',d:'Score 1e30 or more in one brew',pic:'abacus',t:c=>c.r.score>=1e30},
+ over3:{n:'Boiling over',d:'Overbrew three times in one brew',pic:'vat',t:c=>c.r.overs>=3},
+ chain:{n:'And another, and another',d:'Reach a chain of 60',pic:'fuse',t:c=>c.r.longest>=60},
+ bar:{n:'Last orders',d:'Make 15 potions in one brew',pic:'bottle',t:c=>c.r.potions>=15},
+ quiet:{n:'Shh',d:'From night 3 on, beat a brew where no card sets off another',pic:'snow',t:c=>c.win&&c.g.night>=3&&c.r.sets===0},
+ cold:{n:'The cold shoulder',d:'Take 15 quiet turns in one brew',pic:'glacier',t:c=>c.r.quiet>=15},
+ toxic:{n:'Do not drink',d:'Reach 150 poison',pic:'viper',t:c=>c.r.poison>=150},
+ pure:{n:'Purist',d:'Beat a boss with five or more cards, all from one family',pic:'candle',t:c=>c.win&&c.g.rd===2&&c.L.length>=5&&famsOf(c).size===1&&!c.L.some(x=>CARD[x.id].f==='w')},
+ six:{n:'Family reunion',d:'Light a loop with all six families in it',pic:'prism',t:c=>famsOf(c).size>=6},
+ solo:{n:'One-card wonder',d:'From night 2 on, beat a brew with a single card',pic:'thin',t:c=>c.win&&c.g.night>=2&&c.L.length===1},
+ noTr:{n:'No frills',d:'Beat a brew on night 4 or later with no trinkets',pic:'broom',t:c=>c.win&&c.g.night>=4&&!c.g.tr.length},
+ big:{n:'Big friendly giant',d:'Stack one card 8 strong',pic:'scale',t:c=>c.L.some(x=>x.n>=8)},
+ dressed:{n:'Overdressed',d:'Put three of the same rune on one card',pic:'crown',t:c=>c.L.some(x=>x.rn.length===3&&new Set(x.rn).size===1)},
+ rich:{n:'Dragon behavior',d:'Hold 40 coins at once',pic:'scales',t:c=>c.G.coins>=40},
+ brave:{n:'Thrill seeker',d:'Beat 5 brews with a twist in one run',pic:'vane',t:c=>(c.G.twb||0)>=5},
+ walk:{n:'Just out for a walk',d:'Walk the open road 10 times in one run',pic:'boots',t:c=>(c.G.roads||0)>=10},
+ people:{n:'People person',d:'Meet 5 visitors in one run',pic:'cookie',t:c=>(c.G.met||[]).length>=5},
+ grudge:{n:'It was personal',d:'Win a grudge match',pic:'anvil',t:c=>c.win&&c.g.tw?.k==='grudge'&&c.g.rd<2},
+ candle1:{n:'By candlelight',d:'Beat a boss on your last candle',pic:'match',t:c=>c.win&&c.g.rd===2&&c.g.candles===1},
+ close:{n:'Call it skill',d:'Beat a target with less than 3% to spare',pic:'feather',t:c=>c.win&&c.r.score<c.q*1.03},
+ ouch:{n:'So close it hurts',d:'Miss a target by less than 3%',pic:'grave',t:c=>!c.win&&c.r.score>=c.q*.97},
+ zero:{n:'It was unplugged',d:'Score exactly zero',pic:'kettle',t:c=>c.r.score===0},
+ zoo:{n:'Unlicensed zoo',d:'Light a loop with 5 different animals in it',pic:'penguin',t:c=>new Set(ids_(c).filter(i=>ZOO.includes(i))).size>=5},
+ quack:{n:'Quack',d:'Squeak a Rubber duck 25 times in one brew',pic:'duck',t:c=>c.L.some(x=>x.id==='duck'&&c.r.cnt[x.k]>=25)},
+ brekky:{n:'Breakfast of champions',d:'Light a loop with Burnt toast, Honey and a Golden apple',pic:'toast',t:c=>['toast','honey','apple'].every(i=>ids_(c).includes(i))},
+ frogs:{n:'Frog choir',d:'Stack a Frog leg 5 strong. Where are you getting these legs?',pic:'frog',t:c=>c.L.some(x=>x.id==='frog'&&x.n>=5)},
+ mirror:{n:'Tacocat',d:'Light a loop of five or more cards whose names read the same both ways round',pic:'mirror',t:c=>{const a=ids_(c);return a.length>=5&&a.join()===[...a].reverse().join()}},
+ lucky7:{n:'Lucky sevens',d:'Make exactly 77 reactions in one brew',pic:'clover',t:c=>c.r.n===77},
+ doll:{n:'Not today',d:'Be saved by a Rag doll',pic:'doll',t:c=>!!c.G.saved},
+ honk:{n:'Honk',d:'Own three Rubber chickens at once. Why',pic:'chicken',t:c=>c.g.tr.some(t=>t.id==='chicken'&&t.n>=3)},
+ hoard:{n:'This shelf is full',d:'Own 15 trinkets at once',pic:'purse',t:c=>nTr(c)>=15},
+ egg:{n:"It's a girl!",d:'Hatch a Dragon egg',pic:'egg',t:c=>c.g.tr.some(t=>t.id==='egg'&&(t.v||0)>=5)},
+ daily:{n:'Daily grind',d:'Beat a brew in the daily',pic:'calendar',t:c=>c.win&&!!c.g.daily},
+ heat1:{n:'Turn it up',d:'Win on heat 1 or more',pic:'lava',t:c=>c.G.phase==='won'&&c.g.heat>=1},
+ heat4:{n:'Out of the frying pan',d:'Win on heat 4 or more',pic:'volcano',t:c=>c.G.phase==='won'&&c.g.heat>=4},
+ heat8:{n:'Into the fire',d:'Win on heat 8',pic:'phoenix',t:c=>c.G.phase==='won'&&c.g.heat>=8},
+};
 </script>
 
 <script>
@@ -780,6 +987,59 @@ spiral:'c8 8 6 P;l5 5 11 5 t;l11 5 11 11 t;l11 11 6 11 t;l6 11 6 7 t;l6 7 9 7 t;
 glim:'r8 2 1 13 t;r2 8 13 1 t;c8 8 2 w;r8 4 1 9 w;r4 8 9 1 w;p5 5 t;p11 5 t;p5 11 t;p11 11 t',
 pinned:'c8 5 3 r;r7 8 3 2 r;r8 10 1 4 s;p7 4 w',
 unpin:'c8 5 3 s;r7 8 3 2 s;r8 10 1 4 S;p7 4 w',
+shade:'l8 14 8 7 G;c5 9 2 g;c11 10 2 g;c8 5 3 P;c8 5 1 y;p5 3 P;p11 3 P;c12 13 1 k;c4 13 1 k',
+viper:'l3 13 12 13 l;l12 13 12 10 l;l12 10 5 10 l;l5 10 5 6 l;c7 4 2 l;p8 3 r;l10 5 12 6 r;l4 13 10 13 G;p6 8 G',
+puffer:'c8 8 5 y;l8 1 8 3 o;l2 8 3 8 o;l13 3 11 5 o;l3 3 5 5 o;l3 13 5 11 o;l13 13 11 11 o;c11 7 1 w;p11 7 k;r12 10 2 1 r;c7 10 2 c',
+leech:'l4 13 3 9 N;l3 9 6 5 N;l5 13 5 9 r;l5 9 8 6 r;l7 5 11 4 N;l8 6 12 5 r;c13 5 1 k;p13 5 m;p6 8 m',
+scorpion:'c7 10 3 n;l10 10 13 8 n;l13 8 13 4 n;l13 4 10 3 n;p9 4 y;l4 9 2 6 n;l5 8 4 5 n;p2 5 o;p4 4 o;l5 13 4 14 N;l9 13 10 14 N;p6 9 y',
+stink:'c7 9 4 G;c7 9 3 g;r6 3 3 2 S;l8 3 11 1 c;p12 1 o;p5 7 l;l11 12 14 10 l;l12 14 14 13 l;p5 11 k;p9 11 k',
+cobra:'l4 14 12 14 p;l12 14 12 12 p;l12 12 7 12 p;l7 12 7 8 p;c7 6 4 p;c7 6 2 P;p6 5 y;p8 5 y;r6 1 3 1 y;p7 9 r',
+widow:'c8 10 3 k;c8 5 2 k;p8 10 r;p7 9 r;p9 9 r;p8 11 r;l5 8 2 5 S;l5 11 2 13 S;l11 8 14 5 S;l11 11 14 13 S;l5 9 1 9 S;l11 9 14 9 S',
+snow:'l8 1 8 14 w;l1 8 14 8 w;l3 3 13 13 t;l13 3 3 13 t;c8 8 1 w;p6 2 t;p10 2 t;p6 13 t;p10 13 t',
+frostb:'r5 6 6 7 t;r5 2 1 5 t;r7 1 1 5 t;r9 2 1 5 t;l11 9 13 7 t;r5 2 1 2 b;r7 1 1 2 b;r9 2 1 2 b;r5 12 6 2 B;p6 8 w',
+hail:'c6 6 4 s;c5 5 2 w;c12 11 2 s;p11 10 w;c5 13 1 w;l12 2 13 1 t;l12 6 14 4 t',
+glacier:'l8 2 2 13 t;l8 2 14 13 t;l8 3 3 13 t;l8 3 13 13 t;r5 9 7 5 t;r6 6 5 4 t;r7 4 3 3 w;r3 12 11 2 b;l8 7 6 12 w',
+snowman:'c8 11 3 w;c8 5 2 w;p7 4 k;p9 4 k;l8 6 10 6 o;p8 10 k;p8 12 k;r6 1 5 2 S;l4 10 2 7 n;l12 10 14 7 n;r6 8 5 1 r',
+penguin:'c8 8 5 k;c8 9 3 w;c8 4 2 k;p7 4 w;p9 4 w;r7 5 3 1 o;r5 14 2 1 o;r10 14 2 1 o',
+sled:'l2 12 12 12 r;l12 12 14 9 r;r3 8 9 2 n;l4 9 4 12 S;l10 9 10 12 S;r3 7 9 1 o;l12 8 14 5 c',
+aurora:'l2 12 4 4 g;l4 12 6 3 g;l6 12 8 2 t;l8 12 10 3 t;l10 12 12 2 p;l12 12 14 4 p;l3 13 13 13 w;p3 3 w;p13 6 w',
+yeti:'c8 9 5 w;c8 4 3 w;r6 4 5 2 t;p7 4 k;p9 4 k;r7 7 3 1 k;l3 8 2 12 w;l13 8 14 12 w;l5 1 4 3 S;l11 1 12 3 S',
+toast:'r3 4 10 9 N;c5 4 2 N;c11 4 2 N;r4 5 8 7 n;r6 7 4 3 k;p5 6 k;l5 1 6 3 s;l10 0 9 2 s',
+volcano:'l8 4 2 14 N;l8 4 14 14 N;r4 10 9 4 N;r6 6 5 5 N;r6 4 5 2 r;l7 5 5 11 o;l9 5 10 9 o;p8 2 o;p5 2 r;p11 1 y;p8 6 y',
+jelly:'c8 5 4 m;r4 6 9 2 m;p6 4 w;p7 3 w;l5 8 4 13 p;l7 8 8 14 p;l9 8 8 12 m;l11 8 12 13 p;p7 6 k;p10 6 k',
+crab:'c8 9 3 r;r4 8 9 3 r;c3 4 2 r;c13 4 2 r;p3 3 .;p13 3 .;l4 8 3 6 o;l12 8 13 6 o;l4 11 2 14 o;l12 11 14 14 o;p7 7 w;p9 7 w;l6 11 10 11 o',
+turnip:'c8 8 4 w;c8 6 3 m;l8 12 8 14 w;l8 3 5 1 g;l8 3 8 0 g;l8 3 11 1 g;p6 8 s',
+fairy:'c3 8 1 r;r3 9 1 2 c;c13 8 1 r;r13 9 1 2 c;c8 3 1 r;r8 4 1 2 c;c8 13 1 r;c5 12 1 r;c11 12 1 r;c4 4 1 r;c12 4 1 r;p8 8 y;p7 8 l;p9 8 l',
+tarot:'r4 1 8 13 P;r5 2 6 11 p;c8 7 2 y;p8 7 o;p8 3 y;p8 11 y;p6 4 w;p10 10 w',
+grave:'r4 4 8 10 s;c8 4 3 s;r5 5 6 1 S;l8 3 8 9 S;l6 5 10 5 S;r2 13 12 1 G;p3 12 g;p13 12 g',
+duck:'c7 10 4 y;c10 5 3 y;r12 5 3 2 o;p10 4 k;l3 8 4 6 y;l5 10 8 11 o',
+fang:'r3 3 10 3 m;l5 5 6 12 w;l4 5 6 11 w;l11 5 10 12 w;l12 5 10 11 w;p6 13 l;p6 14 l;p10 14 l',
+icecube:'r4 4 9 9 t;r4 4 9 2 w;r4 4 2 9 w;r11 6 2 7 b;p7 8 w;p8 9 w;l3 14 13 14 b',
+chicken:'c7 9 4 y;c10 4 2 y;r9 1 3 1 r;p12 4 o;p13 5 o;p10 4 k;p11 6 r;l6 13 5 14 o;l8 13 9 14 o;l3 7 2 5 y',
+postcard:'r2 4 13 9 c;r3 5 6 5 t;l3 9 6 6 g;r11 5 3 3 r;l10 9 13 9 N;l10 11 13 11 N;p7 6 y',
+tipjar:'r4 5 9 9 t;r5 4 7 1 S;r5 9 7 4 y;p6 8 o;p9 8 y;r6 1 4 2 g;p10 6 w',
+antidote:'r6 5 5 9 l;r6 2 5 2 n;r7 4 3 1 w;r6 8 5 4 w;l8 8 8 11 r;l7 9 9 9 r;l8 9 8 10 r',
+globe:'c8 7 5 t;r4 12 9 2 n;l8 4 6 10 g;l8 4 10 10 g;r6 9 5 2 g;p5 5 w;p10 4 w;p11 8 w;p6 3 w',
+metro:'l8 2 4 13 n;l8 2 12 13 n;r5 9 7 5 n;r7 4 3 6 n;l8 11 12 3 s;c11 5 1 y;r6 12 5 1 y',
+umbrella:'c8 7 5 r;r2 8 13 6 .;l8 7 8 13 n;l8 13 6 13 n;l5 7 6 3 o;l11 7 10 3 o;p8 1 n',
+spyglass:'l3 12 7 8 y;l4 13 8 9 y;l7 8 11 4 n;l8 9 12 5 n;l6 7 10 3 n;c12 4 1 t;p2 13 y',
+boots:'r5 2 4 8 n;r5 9 8 4 n;r5 12 9 2 N;r5 2 4 2 c;p9 7 y;p9 9 y;p6 6 o',
+calendar:'r3 3 10 11 c;r3 3 10 3 r;p5 2 S;p10 2 S;p5 8 N;p8 8 N;p11 8 N;p5 11 N;r7 10 3 3 y',
+plate:'c8 8 5 w;c8 8 3 s;c8 8 2 w;p8 8 g',
+opal:'c8 8 4 w;p6 6 m;p7 6 t;p9 7 y;p10 9 p;p7 9 l;p6 10 t;p9 10 m;p6 5 w;l4 4 8 3 y;l12 12 8 13 y',
+vane:'l8 4 8 14 S;l3 8 13 8 S;l3 8 5 6 r;l3 8 5 10 r;r11 7 3 3 r;c8 3 2 y;p10 3 o',
+egg:'c8 9 4 g;c8 7 3 g;p7 5 l;p9 8 G;p6 9 G;p10 11 G;p7 12 G;p6 6 w;l9 4 10 6 k;l10 6 9 7 k',
+pv:'c8 10 4 l;r7 4 3 4 w;r6 5 5 1 w;r7 2 3 2 n;p6 9 w;p6 10 w;p10 12 w;p9 9 w',
+pi:'c8 10 4 t;r7 4 3 4 w;r6 5 5 1 w;r7 2 3 2 n;p6 9 w;p6 10 w;p10 12 w;p9 9 w',
+venomr:'c8 8 6 P;l8 4 6 9 l;l8 4 10 9 l;c8 9 2 l;p7 9 w',
+late:'c8 8 6 P;c8 8 3 y;c10 7 2 P',
+tag:'c8 8 6 P;r5 7 6 4 y;l10 6 11 5 y;p6 8 k;l8 9 10 9 n',
+chill:'c8 8 6 P;l8 4 8 12 t;l4 8 12 8 t;p6 6 t;p10 6 t;p6 10 t;p10 10 t',
+greed:'c8 8 6 P;c6 9 1 y;c10 9 1 y;c8 6 1 y',
+lone:'c8 8 6 P;c8 6 1 w;r7 8 3 4 w',
+heavy:'c8 8 6 P;r5 8 7 4 s;r7 5 3 1 s;p6 6 s;p10 6 s;p6 7 s;p10 7 s',
+magnet:'c8 8 6 P;r5 5 2 6 r;r10 5 2 6 r;r5 10 7 2 r;r5 5 2 1 w;r10 5 2 1 w',
+shatter:'c8 8 6 P;l8 3 12 8 t;l12 8 8 13 t;l8 13 4 8 t;l4 8 8 3 t;l8 4 7 8 w;l7 8 9 9 w;l9 9 8 12 w',
 flame:'c8 10 4 r;c8 11 2 y;r7 4 2 4 r;p8 2 r;p5 6 o;p11 5 o;c8 8 1 o'};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const tone=(h,k)=>'rgb('+hex(h).map(v=>Math.max(0,Math.min(255,Math.round(k>0?v+(255-v)*k:v*(1+k))))).join()+')';
@@ -908,15 +1168,15 @@ function info(){let t=note1,b='';const S=G.shop;if(G.draft&&!sel&&!t)t=G.draft.l
   if(sel.k==='pouch'){const k=G.pouch[sel.i];t=`<b>${RUNE[k].n}.</b> ${RUNE[k].d}. Now tap a card to stick it on.`}
   if(sel.k==='tr'){const D=TRK[o.id];t=`<b>${D.n}</b>${o.n>1?` ×${o.n}`:''} ${rtag(D.c)} ${D.d(o.n,o)}.`;b=`<button class="btn alt" data-a="act">Sell ${coin}${2*o.n}</button>`}}
  const nb=G.loop.filter((c,i)=>blocked(G,i)).length;if(!t&&nb)t=`<b>${s_(nb,'card')} blocked by ${rule(G).n}.</b> ${'Swap in cards from your bag, or protect one with an Iron rune.'}`;
- $('info').innerHTML=`<span>${t||(S.picked?'Tap anything to see what it does.':'Tap a card to take it. Tap the pot to see its potions.')}</span>${b}`}
+ $('info').innerHTML=`<span>${t||(S.picked?'Tap anything to see what it does.':'Tap a card to take it. Tap the pot to see its potions.')}</span>${b||(!sel&&lastB&&!tut&&!G.draft?'<button class="btn alt" data-a="why">Last brew</button>':'')}`}
 function draw(){draw0();if(tut)lesson()}
 function draw0(){document.body.classList.toggle('t',view==='title');$('title').classList.toggle('on',view==='title');$('end').classList.toggle('on',view==='game'&&G.phase!=='build');
- if(view==='title'){$('visit').classList.remove('on');const on=G&&(G.phase!=='over'||(G.award&&!G.seen)),lv=levelOf(M.xp);$('title').innerHTML=`<div><h1>Overbrew</h1><p>Build a loop of cards. Light the fire. Watch it go off.</p></div><div class="go"><div><div class="lvl chip"><span>Level ${lv.l}</span><span class="gl">${pic('glim')}${M.gl}</span></div>${xpBar(lv.into/lv.need,lv.into/lv.need,`${lv.into} / ${lv.need} XP`)}</div>${on?'<button class="btn" data-a="cont">'+(G.phase==='over'?'See how your run went':'Keep playing')+'</button>':''}<div class="two"><button class="btn ${on||!opt.tut?'alt':''}" data-a="new">New game</button><button class="btn alt" data-a="daily">Daily brew${dailyRes(dayKey())&&!dailyOpen()?'':'<i class="dot" aria-label="ready"></i>'}</button></div><div class="two">${opt.tut?`<button class="btn alt" data-a="${netReady()?'board':'recd'}">${netReady()?'Leaderboard':'Records'}</button>`:`<button class="btn ${on?'alt':''}" data-a="tut">Tutorial</button>`}<button class="btn alt" data-a="ws">Workshop${wsDot()}</button></div><div class="two"><button class="btn alt" data-a="coll">Collection</button><button class="btn alt" data-a="menu">Menu</button></div></div>`;fit();return}
+ if(view==='title'){peek=0;$('visit').classList.remove('on');const on=G&&(G.phase!=='over'||(G.award&&!G.seen)),lv=levelOf(M.xp);$('title').innerHTML=`<div><h1>Overbrew</h1><p>Build a loop of cards. Light the fire. Watch it go off.</p></div><div class="go"><div><div class="lvl chip"><span>Level ${lv.l}</span><span class="gl">${pic('glim')}${M.gl}</span></div>${xpBar(lv.into/lv.need,lv.into/lv.need,`${lv.into} / ${lv.need} XP`)}</div>${on?'<button class="btn" data-a="cont">'+(G.phase==='over'?'See how your run went':'Keep playing')+'</button>':''}<div class="two"><button class="btn ${on||!opt.tut?'alt':''}" data-a="new">New game</button><button class="btn alt" data-a="daily">Daily brew${dailyRes(dayKey())&&!dailyOpen()?'':'<i class="dot" aria-label="ready"></i>'}</button></div><div class="two">${opt.tut?`<button class="btn alt" data-a="${netReady()?'board':'recd'}">${netReady()?'Leaderboard':'Records'}</button>`:`<button class="btn ${on?'alt':''}" data-a="tut">Tutorial</button>`}<button class="btn alt" data-a="ws">Workshop${wsDot()}</button></div><div class="two"><button class="btn alt" data-a="coll">Collection</button><button class="btn alt" data-a="menu">Menu</button></div></div>`;fit();return}
  const R=rule(G),S=G.shop;G.bag??=[null,null,null];
- $('who').textContent=G.goal?'Practice night':`${G.daily?'Daily, night':'Night'} ${Math.min(G.night,99)}, brew ${G.rd+1} of 3`;$('rule').textContent=R.n?`${R.n}: ${R.d}`:G.goal?'Nothing here counts':(b=>`Boss: ${b.n}. ${b.d}`)(G.night===NIGHTS?FINAL:BOSS[G.boss]);$('rule').className=R.n?'bad':'';
+ $('who').textContent=G.goal?'Practice night':`${G.daily?'Daily, night':'Night'} ${Math.min(G.night,99)}, brew ${G.rd+1} of 3${G.heat?`, heat ${G.heat}`:''}`;$('rule').textContent=G.way&&!tut?'Pick your next stop on the map':R.n?`${R.n}: ${R.d}`:!G.goal&&G.rd<2?(G.tw?.lap?'Hot spring: one extra lap':'No twist on this brew'):G.goal?'Nothing here counts':(b=>`Boss: ${b.n}. ${b.d}`)(G.night===NIGHTS?FINAL:BOSS[G.boss]);$('rule').className=R.n&&!R.good?'bad':'';
  $('lives').innerHTML=[1,2,3].map(i=>`<img src="${IMG.candle.u}" class="${i>G.candles?'out':''}" alt="">`).join('');$('lives').setAttribute('aria-label',s_(G.candles,'candle')+' left');
  $('gold').innerHTML=coin+G.coins;goal(0,quota(G));shelf();
- $('visit').classList.toggle('on',!!G.ev&&G.phase==='build');if(G.phase!=='build')return finish();if(G.ev)knock();
+ if(G.phase!=='build'){$('visit').classList.remove('on');return finish()}if(!pending())peek=0;overlay_();
  slots();$('spark').style.display='none';$('big').innerHTML='';
  $('tray').classList.remove('hide');$('live').classList.add('hide');
  const step=G.draft?'draft':!S.picked?'card':S.open!==0?'market':'ready';$('roll').style.display=step==='market'?'':'none';$('lim').innerHTML=`${step!=='market'&&luckOf(G)?`Luck +${Math.round(100*luckOf(G))}% &nbsp;`:''}Laps ${lapsOf(G)} &nbsp;Chain ${limitOf(G)}`;$('lim').style.display=step==='market'&&innerWidth<350?'none':'';
@@ -926,7 +1186,7 @@ function draw0(){document.body.classList.toggle('t',view==='title');$('title').c
  :step==='market'?`<div id="mkt">${['runes','trs'].map(k=>S[k].map((o,i)=>{const c=priceOf(k,o.id),D=setOf[k][o.id];return`<button class="tile q${D.c} ${k==='runes'?'isr':'ist'} ${o.s?'sold':''} ${G.coins<c?'poor':''} ${sel?.k===k&&sel.i===i?'on':''}" ${o.s?'disabled':''} data-a="tile" data-k="${k}" data-i="${i}" aria-label="${k==='runes'?'Rune':'Trinket'}: ${D.n}, ${c} coins"><i class="kd">${k==='runes'?'Rune':'Trinket'}</i>${pic(o.id)}<span>${D.n}</span>${gems(D.c)}<span class="cost">${o.s?'Sold':coin+c}</span></button>`}).join('')).join('')}</div>`
  :`<div id="ready">${G.made&&Object.keys(G.made).length?`<span>Your last brew made</span><div class="ps">${Object.entries(G.made).map(([k,n])=>`<span>${pic(POT[k].pic)}${POT[k].n} ×${n}</span>`).join('')}</div>`:'<span>Every card that goes off drips into the pot. Six drops make a potion.</span>'}<span>The market opens after tonight's boss.</span></div>`;
  if(step==='draft'){const all=G.draft.lock.every(Boolean);$('roll').style.display=G.draft.left?'':'none';$('lim').style.display='none';$('roll').innerHTML='Reroll the rest';$('roll').disabled=all;$('go').innerHTML='Start with these';$('go').className='btn'}
- else{$('roll').innerHTML=G.roll?`Reroll ${coin}${G.roll}`:'Reroll free';$('roll').disabled=G.coins<G.roll;$('go').innerHTML=S.picked?'Light the fire':'Skip the card for 2 coins';$('go').className='btn'+(S.picked?'':' alt')}drops('');info()}
+ else{$('roll').innerHTML=G.roll?`Reroll ${coin}${G.roll}`:'Reroll free';$('roll').disabled=G.coins<G.roll;$('go').innerHTML=S.picked?'Light the fire':'Skip the card for 2 coins';$('go').className='btn'+(S.picked?'':' alt')}if(pending()&&peek){$('go').innerHTML=G.way&&!G.ev&&!G.gift?'Back to the map':'Go back';$('go').className='btn'}drops('');info()}
 const xpBar=(a,b,t)=>`<div class="xp" style="--a:${a.toFixed(3)};--b:${b.toFixed(3)}"><i></i><span>${t}</span></div>`;
 const RK=['#8a5a3c','#d07a35','#8d93a5','#e0a80f'],glim=n=>`<span class="gl">${pic('glim')}${n}</span>`;
 const wsDot=()=>M.offer||Object.values(M.parts).some(p=>p.m.some(m=>m?m.l<10&&upCost(m)<=M.gl:fillCost<=M.gl))?'<i class="dot" aria-label="something to do"></i>':'';
@@ -938,7 +1198,7 @@ function details(i){const c=cardAt(i);if(!c)return;const D=CARD[c.id],cnt=[...ne
 function pouch(){const P=G.pouch||[];sheet('Your bag',`<p style="margin:0 0 10px;font-size:16px;line-height:1.3">The three spaces hold spare cards. Tap a card, then a space, to swap them.</p><h3>Spare runes</h3>${P.map((k,i)=>`<button class="row rb" style="--f:#7444c4" data-a="usep" data-i="${i}">${pic(k)}<div><b>${RUNE[k].n}</b>${rtag(RUNE[k].c)}<p>${RUNE[k].d}.</p></div></button>`).join('')||'<p style="margin:0;font-size:16px">None right now. You get runes back when you sell or replace a card.</p>'}`)}
 function knock(){const E=G.ev,V=VISIT[E.k];$('visit').innerHTML=`<div class="body"><div class="door"><img src="${portrait(E.k,!!E.r)}" alt=""></div><h2>${V.n}</h2><div class="bub say">${E.r?E.r:V.t}</div>
  ${E.r?'':`<div class="opts">${V.o.map((o,i)=>{const ok=!o.can||o.can(G,E.d),p=o.pic&&o.pic(E.d);return`<button class="tile" style="--f:${p&&CARD[p]?`var(--${CARD[p].f})`:p&&RUNE[p]?'#7444c4':p?'#13877c':'#a5653a'}" data-a="answer" data-i="${i}" ${ok?'':'disabled'}>${p?pic(p):''}<span><b>${o.l(G,E.d)}</b>${p?rtag((CARD[p]||RUNE[p]||TRK[p]).c)+'<br>':''}<em>${o.s(G,E.d)}.</em></span></button>`}).join('')}</div>`}</div>
- <div class="foot"><div class="tr" style="justify-content:space-between"><span>Night ${G.night} is next</span><span class="num" style="font-size:26px;color:var(--gold)">${coin}${G.coins}</span></div>${E.r?'<button class="btn" data-a="onward">Open the shop</button>':''}</div>`}
+ <div class="foot"><div class="tr" style="justify-content:space-between"><span>Night ${G.night}</span><span class="num" style="font-size:26px;color:var(--gold)">${coin}${G.coins}</span></div>${E.r?'<button class="btn" data-a="onward">Back to the road</button>':''}</div>`}
 /* ---------- The daily brew ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`);
 const LINK=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/FFk8B2t1xRos3Xvex9vp6B',nice_=d=>{const[y,m,k]=d.split('-').map(Number);return new Date(y,m-1,k).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
@@ -952,12 +1212,12 @@ function dailySheet(){const d=dayKey(),q=dailyRes(d),g=dailyOpen(),n=streak(),t=
 const dailyText=()=>{const d=G&&G.daily||dayKey(),q=dailyRes(d);return`Overbrew daily, ${nice_(d)}\n${dailyLine(q)}\n${s_(q.done,'brew')} beaten, biggest ${fmt(q.best)}\n${LINK}`};
 async function copyText(b,t,done){try{await navigator.clipboard.writeText(t);b.textContent=done}catch{sheet('Copy this','<p style="margin:0 0 8px">Hold down on this to copy it.</p><textarea id="rep" readonly rows="10" style="width:100%;font:16px/1.3 monospace;background:var(--paper);color:var(--ink);border:0;padding:10px"></textarea>');$('rep').value=t;$('rep').select()}}
 function finish(){const w=G.phase==='won',A_=G.award,up=A_&&A_.to.l>A_.from.l;if(!G.seen){G.seen=1;save()}
- $('end').innerHTML=`<div class="body lines"><h2>${G.daily?`Daily brew, ${nice_(G.daily)}. `:''}${w?'You beat the Moon King!':'Your last candle went out'}</h2><p style="margin-top:6px">${w?'Your loop survived all eight nights.'+(G.daily?'':' Want to see how far it can go?'):`Night ${G.night}, brew ${G.rd+1}. You made ${fmt(G.last)} and needed ${fmt(quota(G))}.${rule(G).n?` ${rule(G).n}'s rule: ${rule(G).d.toLowerCase()}.`:''}`}</p>
+ $('end').innerHTML=`<div class="body lines"><h2>${G.daily?`Daily brew, ${nice_(G.daily)}. `:''}${w?'You beat the Moon King!':'Your last candle went out'}</h2><p style="margin-top:6px">${w?'Your loop survived all eight nights.'+(G.daily?'':' Want to see how far it can go?'):`Night ${G.night}, brew ${G.rd+1}. You made ${fmt(G.last)} and needed ${fmt(quota(G))}.${rule(G).n?` ${rule(G).n}: ${rule(G).d[0].toLowerCase()+rule(G).d.slice(1)}.`:''}`}</p>
  ${A_?`<div class="lvl"><span>${up?`Level ${A_.from.l} to ${A_.to.l}!`:`Level ${A_.to.l}`}</span><span>+${A_.dx} XP &nbsp;${glim('+'+A_.dg)}</span></div>${xpBar(up?0:A_.from.into/A_.from.need,A_.to.into/A_.to.need,`${A_.to.into} / ${A_.to.need} XP`)}
  ${A_.pots.map(k=>`<div class="row" style="--f:#d8437c">${pic('pot_'+k)}<div><b>${POTS_[k].n}</b><span class="new">New pot</span><p>${POTS_[k].d}.</p></div></div>`).join('')}${A_.items.length?`<h3>Unlocked for your next run</h3>${A_.items.map(id=>itemRow(id,'<span class="new">New</span>')).join('')}`:`<p style="margin:8px 0">${A_.to.l+1<PACKS.length?`${s_(PACKS[A_.to.l+1].length,'new item')} at level ${A_.to.l+1}.`:'You have unlocked everything!'}</p>`}`:''}
  ${M.offer?`<p style="margin:10px 0;color:var(--gold)">You found a ${RANK[M.offer.p.r].toLowerCase()} ${PART[M.offer.k].n} for your pot. It's in the workshop.</p>`:''}
- <div class="pay">${[['Biggest brew',fmt(G.best)],['Most reactions in a brew',fmt(G.most)],['Brews beaten',G.done||0],['Biggest brew ever',fmt(opt.best||0)]].map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}</div></div>
- <div class="foot">${G.daily?'<button class="btn" data-a="dcopy">Copy my result</button>':w?'<button class="btn" data-a="endless">Keep going forever</button>':''}<div class="two"><button class="btn ${w||G.daily?'alt':''}" data-a="new">New game</button><button class="btn alt" data-a="ws">Workshop${wsDot()}</button></div><div class="two"><button class="btn alt" data-a="copy">Copy my run</button><button class="btn alt" data-a="quit">Title screen</button></div></div>`}
+ <div class="pay">${[['Biggest brew',fmt(G.best)],['Most reactions in a brew',fmt(G.most)],['Brews beaten',G.done||0],['Biggest brew ever',fmt(opt.best||0)],...(G.heat?[['Heat',G.heat]]:[]),...(w&&!G.daily&&(M.heat||0)>(G.heat||0)?[['Unlocked',`heat ${M.heat}`]]:[])].map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}</div></div>
+ <div class="foot">${lastB?'<button class="btn alt" data-a="why">What happened in that brew?</button>':''}${G.daily?'<button class="btn" data-a="dcopy">Copy my result</button>':w?'<button class="btn" data-a="endless">Keep going forever</button>':''}<div class="two"><button class="btn ${w||G.daily?'alt':''}" data-a="new">New game</button><button class="btn alt" data-a="ws">Workshop${wsDot()}</button></div><div class="two"><button class="btn alt" data-a="copy">Copy my run</button><button class="btn alt" data-a="quit">Title screen</button></div></div>`}
 
 /* ---------- The workshop: pots, and five parts with modifiers you can level, pin and reroll ---------- */
 let wsPot=null,wsPart='lid';
@@ -980,12 +1240,12 @@ const fit=()=>{const g=document.querySelector('#title .go');if(g)$('app').style.
 /* ---------- Sheets ---------- */
 function sheet(t,body,foot=''){$('sheet').innerHTML=`<div role="dialog" aria-label="${t}"><div class="body"><h2>${t}</h2><br>${body}</div><div class="foot">${foot}<button class="btn alt" data-a="close">Close</button></div></div>`;$('sheet').classList.add('on')}
 const shut=()=>$('sheet').classList.remove('on');
-const HOW=`<div class="lines"><p>Your cards sit in a loop. When you light the fire, a spark runs round it, setting off every card it passes. You start with three laps. Nights 3, 5 and 7 add one each, and so do some items. You don't do anything during a brew. The game is in what you build.</p><p>Cards add <b>points</b> and <b>mult</b>, which keep growing for the whole brew. At the end of every lap, points × mult is added to your score.</p><p>Every card that goes off also <b>drips into the pot</b>. Six drops make a potion, and the mix decides which. Ember makes Dragonfire for mult, Tide makes Deep tonic for points, Root makes Wildgrowth, which sets off your first card, Moon makes Moonshine, which multiplies, and a real mix makes a Strange brew. Tap the pot any time to check.</p><p>Cards can <b>set each other off</b>, so where you put them matters. Every ${CAP} reactions in one chain, the pot <b>overbrews</b> and doubles your mult, once per lap for each mark. Your <b>chain limit</b> is how long a chain can get before it breaks. It starts at ${CAP}, grows by 5 every night, and items raise it.</p><p>Some runes and cards work by <b>chance</b>. Stack the same rune on one card for better odds, and look for lucky items. Past 100% it always works, and sometimes works twice.</p><p><b>Cards</b>: take one free before every brew. Put it on a matching card to stack them.<br><b>Runes</b>: stick up to three on a card.<br><b>Trinkets</b>: work on everything, and matching ones stack.<br><b>Bag</b>: holds three spare cards. Swap them in when a boss blocks what you have. Runes from cards you sell wait here too.<br><b>Rarity</b>: one bronze gem is common, two silver are uncommon, three gold are rare.<br>The market sells runes and trinkets. It opens at the start of every night, and again if you miss a target.</p><p>Miss a target and you lose a candle, then try that target again. Lose all three and it's over. Every third brew is a boss with a nasty rule. Beat eight nights to win.</p><p>Between nights somebody may knock on the door. Hear them out, then pick what to do.</p><p>The <b>daily brew</b> deals everyone the same cards and gives you one try a day.</p><p>Every run earns XP. Each level unlocks new items, and some unlock a new pot. You also earn glimmer to improve your pot's parts in the <b>workshop</b>.</p></div>`;
+const HOW=`<div class="lines"><p>Your cards sit in a loop. When you light the fire, a spark runs round it, setting off every card it passes. You start with three laps. Nights 3, 5 and 7 add one each, and so do some items. You don't do anything during a brew. The game is in what you build.</p><p>Cards add <b>points</b> and <b>mult</b>, which keep growing for the whole brew. At the end of every lap, points × mult is added to your score.</p><p>Every card that goes off also <b>drips into the pot</b>. Six drops make a potion, and the mix decides which. Ember makes Dragonfire for mult, Tide makes Deep tonic for points, Root makes Wildgrowth, which sets off your first card, Moon makes Moonshine, which multiplies, and a real mix makes a Strange brew. Tap the pot any time to check.</p><p>Cards can <b>set each other off</b>, so where you put them matters. Every ${CAP} reactions in one chain, the pot <b>overbrews</b> and doubles your mult, once per lap for each mark. Your <b>chain limit</b> is how long a chain can get before it breaks. It starts at ${CAP}, grows by 5 every night, and items raise it.</p><p>Some runes and cards work by <b>chance</b>. Stack the same rune on one card for better odds, and look for lucky items. Past 100% it always works, and sometimes works twice.</p><p><b>Cards</b>: take one free before every brew. Put it on a matching card to stack them.<br><b>Runes</b>: stick up to three on a card.<br><b>Trinkets</b>: work on everything, and matching ones stack.<br><b>Bag</b>: holds three spare cards. Swap them in when a boss blocks what you have. Runes from cards you sell wait here too.<br><b>Rarity</b>: one bronze gem is common, two silver are uncommon, three gold are rare.<br>The market sells runes and trinkets. It opens at the start of every night, and again if you miss a target.</p><p>Miss a target and you lose a candle, then try that target again. Lose all three and it's over. Every third brew is a boss with a nasty rule. Beat eight nights to win, and you unlock a hotter, harder version.</p><p>Each night is a road on the <b>map</b>: two stops, a brew, a stop, a brew, a stop, then a boss. Each spot only leads to one or two others, so look ahead. Some stops give you something, some are just road to a better place, and some brews have a twist. A grudge match is twice as hard and pays a good trinket. At the end you choose which boss to face.</p><p><b>Venom</b> cards build poison. At the end of every lap, poison gives that much mult, and it stays. <b>Frost</b> cards like quiet turns, when the spark lights a card and nothing else goes off.</p><p>A lit door on the map means somebody is home. Hear them out, then pick what to do.</p><p>The <b>daily brew</b> deals everyone the same cards and gives you one try a day.</p><p>Every run earns XP. Each level unlocks new items, and some unlock a new pot. You also earn glimmer to improve your pot's parts in the <b>workshop</b>.</p></div>`;
 const POTS=Object.fromEntries(Object.values(POT).map(p=>[p.pic,p]));
-const VER='1.2';
+const VER='2.0';
 // plain text a tester can paste into a message
 const report=()=>{const g=G,L=g.loop.slice(0,g.open).map((c,i)=>`${i+1}. ${c?CARD[c.id].n+(c.n>1?' x'+c.n:'')+(c.rn.length?' ['+c.rn.map(k=>RUNE[k].n).join(', ')+']':''):'empty'}`);
- return[`Overbrew test ${VER}${g.daily?', daily '+g.daily:''}`,`Night ${g.night}, brew ${g.rd+1}${g.phase==='build'?'':', '+(g.phase==='won'?'won':'game over')}, ${s_(g.candles,'candle')} left`,...(rule(g).n?[`Boss: ${rule(g).n} (${rule(g).d})`]:[]),`Target ${fmt(quota(g))}, last brew ${g.last==null?'none':fmt(g.last)}, best ${fmt(g.best)}`,`Chain limit ${limitOf(g)}, luck +${Math.round(100*luckOf(g))}%`,'Loop:',...L,'Trinkets: '+(g.tr.map(t=>TRK[t.id].n+(t.n>1?' x'+t.n:'')).join(', ')||'none'),`Bag: ${(g.bag||[]).filter(Boolean).map(c=>CARD[c.id].n+(c.n>1?' x'+c.n:'')).join(', ')||'empty'}`,...(g.pouch?.length?[`Spare runes: ${g.pouch.map(k=>RUNE[k].n).join(', ')}`]:[]),`Pot: ${POTS_[g.pot||'iron'].n}, level ${levelOf(M.xp).l}`,'What I thought: '].join('\n')};
+ return[`Overbrew test ${VER}${g.daily?', daily '+g.daily:''}`,`Night ${g.night}, brew ${g.rd+1}${g.heat?', heat '+g.heat:''}${g.phase==='build'?'':', '+(g.phase==='won'?'won':'game over')}, ${s_(g.candles,'candle')} left`,...(rule(g).n?[`${g.rd===2?'Boss':'Twist'}: ${rule(g).n} (${rule(g).d})`]:[]),`Target ${fmt(quota(g))}, last brew ${g.last==null?'none':fmt(g.last)}, best ${fmt(g.best)}`,`Chain limit ${limitOf(g)}, luck +${Math.round(100*luckOf(g))}%`,'Loop:',...L,'Trinkets: '+(g.tr.map(t=>TRK[t.id].n+(t.n>1?' x'+t.n:'')).join(', ')||'none'),`Bag: ${(g.bag||[]).filter(Boolean).map(c=>CARD[c.id].n+(c.n>1?' x'+c.n:'')).join(', ')||'empty'}`,...(g.pouch?.length?[`Spare runes: ${g.pouch.map(k=>RUNE[k].n).join(', ')}`]:[]),`Pot: ${POTS_[g.pot||'iron'].n}, level ${levelOf(M.xp).l}`,'What I thought: '].join('\n')};
 async function copyRun(b){const t=report();try{await navigator.clipboard.writeText(t);b.textContent='Copied. Paste it in a message'}catch{sheet('Your run','<p style="margin:0 0 8px">Hold down on this to copy it.</p><textarea id="rep" readonly rows="14" style="width:100%;font:16px/1.3 monospace;background:var(--paper);color:var(--ink);border:0;padding:10px"></textarea>');$('rep').value=t;$('rep').select()}}
 const OB=`<div class="lines"><p>Your cards kept setting each other off until one chain hit <b>${CAP} reactions</b>, so the pot boiled over and <b>doubled your mult</b>.</p><p>It happens again at 60, 90 and so on, once each per lap, if your <b>chain limit</b> lets a chain get that far.</p><p>The limit starts at ${CAP} and grows by 5 every night. Look for items that raise it.</p></div>`;
 const packSave=()=>'OVERBREW1.'+btoa(unescape(encodeURIComponent(JSON.stringify({o:opt,m:M,g:G&&G.daily?read(KEY):tut?tut.keep:G,d:read(KEY+'d')}))));
@@ -994,10 +1254,10 @@ function loadSave(){const say=t=>$('svm').textContent=t;let d;try{const t=$('sv'
  const m=d&&d.m;if(!m||m.v!==1||!(m.xp>=0)||!(m.gl>=0)||!POTS_[m.pot]||Object.keys(PART).some(k=>{const p=m.parts?.[k];return!p||!ROOM[p.r]||!Array.isArray(p.m)||p.m.length!==ROOM[p.r]||p.m.some(x=>x&&(!MOD[x.k]||!(x.l>=1&&x.l<=10)))}))return say('That code is damaged. Try copying it again.');
  if(m.offer&&(!PART[m.offer.k]||!ROOM[m.offer.p?.r]))m.offer=null;
  if($('svm').dataset.sure!=='1'){$('svm').dataset.sure='1';return say(`This is a level ${levelOf(m.xp).l} save. It replaces what is on this device. Press the button again to go ahead.`)}
- M=m;saveM();const o=d.o||{};for(const k of['best','most','pots'])if(o[k]>=0)opt[k]=+o[k];if(Array.isArray(o.seen))opt.seen=o.seen.filter(x=>typeof x==='string');for(const k of['rec','daily'])if(o[k]&&typeof o[k]==='object')opt[k]=JSON.parse(JSON.stringify(o[k]).replace(/[<>&]/g,''));if(o.net&&typeof o.net.secret==='string'&&/^[A-Z0-9]{6}$/.test(o.net.code)&&/^[\w -]{2,14}$/.test(o.net.name))opt.net={secret:o.net.secret,code:o.net.code,name:o.net.name};if(o.bl&&Array.isArray(o.bl.l?.c))opt.bl=o.bl;delete opt.top;if(Array.isArray(o.top))opt.top=o.top.filter(x=>x&&x.s>0).slice(0,5).map(x=>({s:+x.s,n:+x.n||0,l:Array.isArray(x.l?.c)?x.l:null,g:String(x.g).replace(/[^\w.-]/g,'')}));if(o.low)opt.low=1;if(Array.isArray(o.runs))opt.runs=o.runs.filter(x=>x&&typeof x==='object'&&+x.at>0).slice(0,20).map(x=>({g:String(x.g).replace(/[^\w.-]/g,''),at:+x.at,s:+x.s||0,n:+x.n||1,r:+x.r||1,bn:+x.bn||1,e:x.e?1:0,w:x.w?1:0,d:x.d?1:0,l:x.l}));opt.tut=1;write(KEY+'o',opt);G=okay(d.g)?d.g:null;write(KEY,G);write(KEY+'d',okay(d.d)?d.d:null);shut();view='title';sel=null;draw();tune([3,5,8,10])}
-function menu(){sheet('Menu',`<div style="display:grid;gap:12px"><div class="two"><button class="btn" data-a="how">How to play</button><button class="btn" data-a="tut">Tutorial</button></div><div class="two"><button class="btn alt" data-a="snd">Sound ${opt.snd?'on':'off'}</button><button class="btn alt" data-a="mus">Music ${opt.mus?'on':'off'}</button></div><div class="two"><button class="btn alt" data-a="spd">Speed ${opt.spd}×</button><button class="btn alt" data-a="coll">Collection</button></div>${G&&view==='game'?'<button class="btn alt" data-a="copy">Copy my run for feedback</button>':''}${netReady()?'<button class="btn alt" data-a="board">Leaderboard and friends</button>':''}<div class="two"><button class="btn alt" data-a="recd">Records</button><button class="btn alt" data-a="msave">Move my save</button></div>${view==='game'?'<button class="btn alt" data-a="quit">Title screen</button>':''}<p style="margin:0;text-align:center;font-size:14px;color:#c99aa8">Version ${VER}</p></div>`)}
+ M=m;saveM();const o=d.o||{};for(const k of['best','most','pots'])if(o[k]>=0)opt[k]=+o[k];if(Array.isArray(o.seen))opt.seen=o.seen.filter(x=>typeof x==='string');for(const k of['rec','daily'])if(o[k]&&typeof o[k]==='object')opt[k]=JSON.parse(JSON.stringify(o[k]).replace(/[<>&]/g,''));if(o.net&&typeof o.net.secret==='string'&&/^[A-Z0-9]{6}$/.test(o.net.code)&&/^[\w -]{2,14}$/.test(o.net.name))opt.net={secret:o.net.secret,code:o.net.code,name:o.net.name};if(o.bl&&Array.isArray(o.bl.l?.c))opt.bl=o.bl;delete opt.top;if(Array.isArray(o.top))opt.top=o.top.filter(x=>x&&x.s>0).slice(0,5).map(x=>({s:+x.s,n:+x.n||0,l:Array.isArray(x.l?.c)?x.l:null,g:String(x.g).replace(/[^\w.-]/g,'')}));if(o.low)opt.low=1;if(o.ach&&typeof o.ach==='object'){opt.ach={};for(const k in o.ach)if(Object.hasOwn(ACH,k)&&+o.ach[k]>0)opt.ach[k]=+o.ach[k]}m.heat=Math.max(0,Math.min(8,Math.floor(+m.heat)||0));if(Array.isArray(o.runs))opt.runs=o.runs.filter(x=>x&&typeof x==='object'&&+x.at>0).slice(0,20).map(x=>({g:String(x.g).replace(/[^\w.-]/g,''),at:+x.at,s:+x.s||0,n:+x.n||1,r:+x.r||1,bn:+x.bn||1,e:x.e?1:0,w:x.w?1:0,d:x.d?1:0,l:x.l}));opt.tut=1;write(KEY+'o',opt);G=okay(d.g)?d.g:null;write(KEY,G);write(KEY+'d',okay(d.d)?d.d:null);shut();view='title';sel=null;draw();tune([3,5,8,10])}
+function menu(){sheet('Menu',`<div style="display:grid;gap:12px"><div class="two"><button class="btn" data-a="how">How to play</button><button class="btn" data-a="tut">Tutorial</button></div><div class="two"><button class="btn alt" data-a="snd">Sound ${opt.snd?'on':'off'}</button><button class="btn alt" data-a="mus">Music ${opt.mus?'on':'off'}</button></div><div class="two"><button class="btn alt" data-a="spd">Speed ${opt.spd}×</button><button class="btn alt" data-a="coll">Collection</button></div><button class="btn alt" data-a="feats">Achievements, ${Object.keys(opt.ach||{}).length} of ${Object.keys(ACH).length}</button>${G&&view==='game'?'<button class="btn alt" data-a="copy">Copy my run for feedback</button>':''}${netReady()?'<button class="btn alt" data-a="board">Leaderboard and friends</button>':''}<div class="two"><button class="btn alt" data-a="recd">Records</button><button class="btn alt" data-a="msave">Move my save</button></div>${view==='game'?'<button class="btn alt" data-a="quit">Title screen</button>':''}<p style="margin:0;text-align:center;font-size:14px;color:#c99aa8">Version ${VER}</p></div>`)}
 let colK='all',colS='level';
-function coll(){const seen=opt.seen||[],mine=levelOf(M.xp).l,at=id=>UNLOCK[id]||1,R_=k=>k.f?'etrmw'.indexOf(k.f):9;
+function coll(){const seen=opt.seen||[],mine=levelOf(M.xp).l,at=id=>UNLOCK[id]||1,R_=k=>k.f?'etrmviw'.indexOf(k.f):9;
  const all=[...Object.keys(CARD).map(id=>({id,k:'cards',o:0,D:CARD[id],tag:FAM[CARD[id].f],f:`var(--${CARD[id].f})`,what:FAM[CARD[id].f]+' card'})),...Object.keys(RUNE).map(id=>({id,k:'runes',o:1,D:RUNE[id],tag:'Rune',f:'#7444c4',what:'rune'})),...Object.keys(TRK).map(id=>({id,k:'trinkets',o:2,D:TRK[id],tag:'Trinket',f:'#13877c',what:'trinket'}))].filter(x=>colK==='all'||x.k===colK);
  const by={level:(a,b)=>at(a.id)-at(b.id)||a.o-b.o||R_(a.D)-R_(b.D)||a.D.c-b.D.c,rarity:(a,b)=>b.D.c-a.D.c||a.o-b.o||a.D.n.localeCompare(b.D.n),name:(a,b)=>a.D.n.localeCompare(b.D.n)}[colS];
  const got=all.filter(x=>at(x.id)<=mine).sort(by),not=all.filter(x=>at(x.id)>mine).sort((a,b)=>at(a.id)-at(b.id)||a.o-b.o),chip=(a,v,t,on)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
@@ -1009,24 +1269,24 @@ function potInfo(){const N=G?needOf(G):FULL;sheet('What the pot makes',`<p style
 function records(){const r=opt.rec||{},ds=Object.keys(opt.daily||{}).sort().reverse().slice(0,7);sheet('Records',`<div class="pay">${[['Games finished',r.runs||0],['Games won',r.wins||0],['Furthest night',r.night||0],['Biggest brew',fmt(opt.best||0)],['Most reactions in a brew',fmt(opt.most||0)],['Potions made',fmt(opt.pots||0)],['Level',levelOf(M.xp).l]].map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}</div><button class="btn" style="width:calc(100% - 6px);margin:14px 3px 4px" data-a="rlist">Past runs</button>${tops().length?`<h3>Your best brews, one per game</h3>${opt.top.map((x,i)=>`<div class="topb"><i class="rk n${i+1}">${i+1}</i><span><b>${fmt(x.s)}</b>${x.n?`<small>Night ${+x.n}</small>`:''}</span><button class="btn alt" data-a="tdrop" data-i="${i}">Remove</button></div>`).join('')}`:''}${ds.length?`<h3>Daily brews${streak()?`, ${s_(streak(),'day')} in a row`:''}</h3><div class="pay">${ds.map(d=>`<div><span>${nice_(d)}</span><b>${esc(dailyLine(dailyRes(d)))}</b></div>`).join('')}</div>`:''}`)}
 
 /* ---------- The brew plays itself ---------- */
-const COL={p:'#ffc163',m:'#ff8fbb',x:'#fff27a',y:'#ffd9a0',1:'#ffffff'};
+const COL={p:'#ffc163',m:'#ff8fbb',x:'#fff27a',y:'#ffd9a0',1:'#ffffff',v:'#d9f06a'};
 function pop(el,t,c,k=0){const box=$('app'),b=box.getBoundingClientRect(),a=el.getBoundingClientRect();if(box.querySelectorAll('.pop').length>16)return;const d=document.createElement('div');d.className='pop';d.textContent=t;d.style.cssText=`left:${Math.max(40,Math.min(b.width-40,a.left-b.left+a.width/2))}px;top:${a.top-b.top+a.height*.3+k*22}px;color:${c}`;box.append(d);setTimeout(()=>d.remove(),700)}
-const sign=l=>typeof l[1]==='number'&&l[0].length===1?({x:'×',y:'×'}[l[0]]||'+')+fmt(l[1])+(l[0]==='y'?' pts':''):l[0]==='coin'?'+1 coin':l[0];
+const sign=l=>typeof l[1]==='number'&&l[0].length===1?({x:'×',y:'×'}[l[0]]||'+')+fmt(l[1])+(l[0]==='y'?' pts':l[0]==='v'?' poison':''):l[0]==='coin'?'+1 coin':l[0];
 const kick=(el,z)=>{if(!calm)el?.firstElementChild?.animate?.([{transform:'none'},{transform:`scale(${z}) rotate(${Math.random()<.5?-5:5}deg)`},{transform:'none'}],{duration:260,easing:'steps(6)'})};
 const chainBreak=n=>{document.querySelector('.brk')?.remove();const d=document.createElement('div');d.className='brk';d.innerHTML=`Chain break!<small>Limit ${n}</small>`;$('scene').append(d);setTimeout(()=>d.remove(),1100)};
 const jolt=()=>{if(calm)return;const s=$('scene');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')};
 let lastBeep=0;const tick=(k,ty,to)=>{const t=performance.now();if(t-lastBeep<42)return;lastBeep=t;beep(note(k),.09,ty||'square',.045,to&&note(to))};
-async function go(){if(busy||G.phase!=='build')return;if(G.draft){delete G.draft;sel=null;note1='<b>Take a free card</b> and put it in your loop. The market opens after that.';return did(3,5)}busy=1;skip=0;sel=null;const q=quota(G),rule0=rule(G),mine=G,me=tut;slots();shelf();
+async function go(){if(busy||G.phase!=='build')return;if(pending()){peek=0;return draw()}if(G.draft){delete G.draft;sel=null;note1='<b>Take a free card</b> and put it in your loop. The market opens after that.';return did(3,5)}busy=1;skip=0;sel=null;const q=quota(G),rule0=rule(G),mine=G,me=tut;slots();shelf();
  if(!tut)tops();
- const lit0=snap(G),n0=G.night,rd0=G.rd,was=opt.best||0,r=brew(G),L=r.E.length;
- if(!tut){opt.best=Math.max(opt.best||0,G.last);opt.most=Math.max(opt.most||0,G.most);opt.pots=(opt.pots||0)+r.potions;opt.seen=[...new Set([...(opt.seen||[]),...G.loop.filter(Boolean).flatMap(c=>[c.id,...c.rn]),...G.tr.map(t=>t.id),...Object.keys(r.made).map(k=>POT[k].pic)])];const rc=opt.rec??={};rc.night=Math.max(rc.night||0,Math.min(G.night,G.phase==='won'?8:1e9));if(G.phase==='won')rc.wins=(rc.wins||0)+1;if(G.phase==='won'||(G.phase==='over'&&G.night<=NIGHTS))rc.runs=(rc.runs||0)+1;if(G.phase!=='build'){const p=payRun(M,G);if(p){G.award=p;G.seen=0}saveM()}dailyNote();noteBest(lit0,n0,was);noteRun(lit0,n0,rd0);write(KEY+'o',opt);push()}else $('tut').classList.remove('on');
+ const g0=JSON.parse(JSON.stringify(G)),q0=quota(G),lit0=snap(G),n0=G.night,rd0=G.rd,was=opt.best||0,r=brew(G),L=r.E.length;
+ if(!tut){keepBrew(g0,r);checkFeats(g0,r,q0);seen_=mapAt=null;if(G.phase==='won'&&!G.daily)M.heat=Math.max(M.heat||0,Math.min(8,(G.heat||0)+1));opt.best=Math.max(opt.best||0,G.last);opt.most=Math.max(opt.most||0,G.most);opt.pots=(opt.pots||0)+r.potions;opt.seen=[...new Set([...(opt.seen||[]),...G.loop.filter(Boolean).flatMap(c=>[c.id,...c.rn]),...G.tr.map(t=>t.id),...Object.keys(r.made).map(k=>POT[k].pic)])];const rc=opt.rec??={};rc.night=Math.max(rc.night||0,Math.min(G.night,G.phase==='won'?8:1e9));if(G.phase==='won')rc.wins=(rc.wins||0)+1;if(G.phase==='won'||(G.phase==='over'&&G.night<=NIGHTS))rc.runs=(rc.runs||0)+1;if(G.phase!=='build'){const p=payRun(M,G);if(p){G.award=p;G.seen=0}saveM()}dailyNote();noteBest(lit0,n0,was);noteRun(lit0,n0,rd0);write(KEY+'o',opt);push();featSync()}else $('tut').classList.remove('on');
  save();
  $('tray').classList.add('hide');$('live').classList.remove('hide');$('ff').disabled=false;$('chain').innerHTML='';
  const sl=[...$('slots').children],tr=[...$('shelf').children],S0=$('scene').getBoundingClientRect(),xy=sl.map(e=>{const a=e.getBoundingClientRect();return[a.left-S0.left+a.width/2,a.top-S0.top+a.height/2]}),sp=$('spark').style;
  let debt=0,k=0,shown=0,lastPot=-99,lastFull=-99,hold=-1,brk=0,was0=0,top0=0;goal(0,q);
  // starts slow enough to follow, then speeds up. A huge brew never takes much more than 20 seconds.
  for(const e of r.E){if(G!==mine||view!=='game')break;
-  const base=e.k==='card'?280:e.k==='trk'||e.k==='aura'?130:e.k==='spark'?150:e.k==='fizz'?220:e.k==='over'?900:e.k==='full'?260:e.k==='pot'?620:0,dt=Math.max(Math.min(base,3000/L),base*.975**k)/opt.spd,slow=dt>26;
+  const base=e.k==='card'?280:e.k==='trk'||e.k==='aura'?130:e.k==='spark'?150:e.k==='fizz'?220:e.k==='over'?900:e.k==='full'?260:e.k==='pot'?620:e.k==='venom'?520:0,dt=Math.max(Math.min(base,3000/L),base*.975**k)/opt.spd,slow=dt>26;
   if(skip){if(e.k==='end')shown=e.score;continue}
   if(e.k==='lap'){$('big').textContent=e.lap===e.laps?'Last lap':`Lap ${e.lap} of ${e.laps}`}
   if(e.k==='spark'){const[a,b]=xy[e.i];sp.transition=slow&&!calm?`left ${dt*.8}ms linear,top ${dt*.8}ms linear`:'none';sp.left=a+'px';sp.top=b+'px';sp.display='block'}
@@ -1034,6 +1294,7 @@ async function go(){if(busy||G.phase!=='build')return;if(G.draft){delete G.draft
   if(e.k==='trk'){const i=G.tr.findIndex(t=>t.id===e.id),el=tr[i];if(slow||k%7===0)kick(el,1.35);if(slow&&el)e.log.forEach((l,j)=>pop(el,sign(l),COL[l[0]]||'#fff',j))}
   if(e.k==='drip'){if(slow||k%5===0){drip(e.f,xy[e.i],Math.min(3,e.n));drops(e.d)}}
   if(e.k==='pot'){const P=POT[e.t];if(slow||k-lastPot>14){lastPot=k;splash(e.t);boom=Math.max(boom,14);const d=document.createElement('img');d.src=IMG[P.pic].u;d.className='bot';d.alt='';d.style.cssText='left:50%;top:64%';$('scene').append(d);setTimeout(()=>d.remove(),900);if(slow)$('big').textContent=P.n+(e.K>1?' '+e.K:'');e.log.forEach((l,j)=>pop($('potb'),sign(l),COL[l[0]]||'#fff',j+1));beep(420,.07,'triangle',.12,980);setTimeout(()=>beep(note(12+e.K%8),.16,'triangle',.08),70)}drops('')}
+  if(e.k==='venom'&&(slow||opt.spd<4)){$('big').innerHTML=`${fmt(e.n)} poison<br>bites${e.b>1?` ×${e.b}`:''}`;e.log.forEach((l,j)=>pop($('potb'),sign(l),COL[l[0]]||'#fff',j+1));beep(210,.22,'sawtooth',.06,90)}
   if(e.k==='aura'&&slow)kick(sl[e.i],1.12);
   if(e.i!=null&&(slow||k%9===0))e.log.forEach((l,j)=>pop(sl[e.i],sign(l),COL[l[0]]||'#fff',j));
   if(e.k==='fizz'){if(slow)pop(sl[e.i],'Blocked','#ffb9a0');beep(120,.1,'sawtooth',.03)}
@@ -1050,7 +1311,7 @@ async function go(){if(busy||G.phase!=='build')return;if(G.draft){delete G.draft
  if(win){boom=50;tune([5,7,9,10,12])}else tune([4,3,1,0]);
  await wait(1500);busy=0;const first=r.overs&&!opt.ob&&!tut;note1=`${win?'<b>Target beaten.</b>':G.saved?'<b>Missed it, but your rag doll burned up and saved you.</b>':'<b>Missed it, a candle went out.</b> Same target again.'} ${G.pay.map(p=>`${p[0]==='Target beaten'||p[0]==='Missed the target'?'You get':p[0]} ${p[1]}`).join(', ')} coins.`;if(G.phase==='build'&&rule(G).n&&G.loop.some((c,i)=>blocked(G,i)))note1='';
  if(first){opt.ob=1;write(KEY+'o',opt);sheet('You overbrewed!',OB)}
- if(G===mine||me)draw();else draw()}
+ if(G.broke?.length&&!me)note1=`<b>The glass on your ${G.broke[0]} broke.</b> `+note1;draw();toast()}
 
 /* ---------- Tutorial: a scripted practice night on its own game state ---------- */
 const sl=i=>()=>$('slots').children[i],tile=(k,i)=>()=>document.querySelector(`[data-k=${k}][data-i="${i}"]`),isSel=(k,i)=>()=>sel?.k===k&&sel.i===i;
@@ -1059,7 +1320,7 @@ const top1=()=>Object.keys(G.made||{}).map(k=>POT[k].n).join(' and ');
 const list=a=>`<div class="what">${a.map(([p,t])=>`${pic(p)}<span>${t}</span>`).join('')}</div>`;
 const STEPS=[
  {t:'#slots',x:()=>'Psst. I\'m <b>Soot</b>. I run this shop, whatever the wizard says. This is your <b>loop</b>. A spark runs round it and sets off each card:'+list([['frog','<b>Frog leg</b> sets off the next card'],['mandrake','<b>Mandrake</b> gives 20 points'],['chilli','<b>Chilli</b> gives +2 mult']])},
- {t:'#potb',x:()=>'Every card drips into my pot. Six drops make a potion, and the main color picks which:'+list(Object.entries(POT).map(([k,P])=>[P.pic,{e:'<b>Ember</b>: more mult',t:'<b>Tide</b>: more points',r:'<b>Root</b>: points, and your first card goes again',m:'<b>Moon</b>: multiplies your mult',w:'<b>A mix</b>: a bit of both'}[k]]))},
+ {t:'#potb',x:()=>'Every card drips into my pot. Six drops make a potion, and the main color picks which:'+list(Object.entries(POT).filter(([k])=>!'vi'.includes(k)).map(([k,P])=>[P.pic,{e:'<b>Ember</b>: more mult',t:'<b>Tide</b>: more points',r:'<b>Root</b>: points, and your first card goes again',m:'<b>Moon</b>: multiplies your mult',w:'<b>A mix</b>: a bit of both'}[k]]))},
  {t:'#go',x:()=>'Score is points × mult. First lap: the frog makes Mandrake go <b>twice</b>, so 40 points. Chilli makes mult 3. That\'s 120, and it <b>grows every lap</b>.',d:'Light it!',ok:()=>G.last>0},
  {t:'#ready',x:()=>`${fmt(G.last)}! And look, you brewed <b>${top1()}</b>. Not bad for a human.`,nx(){tshop(1);G.goal=5000;sel=null}},
  {t:'#free',x:'You get a <b>free card</b> before every brew.',d:'Take the Chilli.',b:tile('cards',0),ok:()=>isSel('cards',0)()||G.shop.picked},
@@ -1152,10 +1413,67 @@ const NA={rlist(){runs()},rrun(b){oneRun(+b.dataset.i)},tdrop(b){if(b.dataset.su
 addEventListener('online',()=>push());
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('.fld input')){e.preventDefault();e.target.parentElement.querySelector('.btn')?.click()}});
 
+/* ---------- The map, gifts, heat, the brew breakdown and achievements ---------- */
+let peek=0,mapAt=null,lastB=null;
+const said_=t=>{document.querySelector('.said')?.remove();const d=document.createElement('div');d.className='said';d.setAttribute('role','status');d.textContent=t;$('app').append(d);setTimeout(()=>d.remove(),2200)};
+const pending=()=>!!G&&G.phase==='build'&&!tut&&!G.draft&&!!(G.gift||G.ev||G.way);
+const TWL=n=>n.t?`${TWIST[n.t].n}: ${TWIST[n.t].d(n.f)}`:'';
+const overFoot=b=>`<div class="foot"><div class="two">${lastB?'<button class="btn alt" data-a="why">Last brew</button>':'<button class="btn alt" data-a="menu">Menu</button>'}<button class="btn alt" data-a="peek">See my loop</button></div>${b}</div>`;
+function giftView(){const g=G.gift,set={runes:RUNE,trs:TRK,cards:CARD}[g.k];$('visit').innerHTML=`<div class="body"><h2>${g.t}</h2><div class="opts" style="margin-top:14px">${g.ids.map((id,i)=>{
+  if(g.k==='forge'){const c=mine_(id);if(!c)return'';const D=CARD[c.id];return`<button class="tile" style="--f:var(--${D.f})" data-a="gift" data-i="${i}">${pic(c.id)}<span><b>${D.n}</b><span class="tag">${c.n} to ${c.n+(G.night>4?2:1)} strong</span> <em>${D.d(power({...c,n:c.n+(G.night>4?2:1)}),c)}.</em></span></button>`}
+  if(g.k==='fam')return`<button class="tile" style="--f:var(--${id})" data-a="gift" data-i="${i}">${pic(POT[id].pic)}<span><b>${FAM[id]}</b><br><em>${FTXT[id]}</em></span></button>`;
+  const D=set[id];return`<button class="tile" style="--f:${g.k==='cards'?`var(--${D.f})`:g.k==='runes'?'#7444c4':'#13877c'}" data-a="gift" data-i="${i}">${pic(id)}<span><b>${D.n}</b>${g.k==='cards'?`<span class="tag">${FAM[D.f]}</span>`:''}${rtag(D.c)}<br><em>${typeof D.d==='function'?D.d(g.k==='trs'?trk(G,id)+1:1,{}):D.d}.</em></span></button>`}).join('')}</div></div>${overFoot('')}`}
+const mine_=k=>[...G.loop,...G.bag].find(c=>c&&c.k===k);
+const FTXT={e:'Mult, and plenty of it. Some cards set off their neighbors.',t:'Points, and long chains.',r:'Big points that grow over the night.',m:'Tricks: copying, luck, and big last laps.',v:'Builds poison, which gives mult at the end of every lap.',i:'Stronger when the spark lights cards one at a time. No chains needed.'};
+function mapView(){const m=G.map,r=m.at.length,ok=reach(G),N=m.rows.length,X=(R,c)=>{const w=m.rows[R].length;return w===1?50:w===2?[30,70][c]:w===3?[20,50,80][c]:[13,37.7,62.3,87][c]},Y=R=>94-R*88/(N-1);
+ // everything you could still get to from the spot you are looking at
+ const far=new Set(),walk=(R,c)=>{const k=R+'.'+c;if(far.has(k))return;far.add(k);(m.rows[R][c].to||[]).forEach(t=>walk(R+1,t))};if(mapAt!=null&&m.rows[r]&&m.rows[r][mapAt])walk(r,mapAt);else{mapAt=null;ok.forEach(c=>walk(r,c))}
+ const lines=[];for(let R=0;R<N-1;R++)m.rows[R].forEach((n,a)=>(n.to||[]).forEach(b=>{const done=m.at[R]===a&&m.at[R+1]===b,can=m.at[R]===a&&R+1===r,live=far.has(R+'.'+a);lines.push(`<line x1="${X(R,a)}" y1="${Y(R)}" x2="${X(R+1,b)}" y2="${Y(R+1)}" class="${done?'done':can||live?'on':''}"/>`)}));
+ const node=(n,R,c)=>{const B=n.b&&(n.b==='final'?FINAL:BOSS[n.b]),t=n.t&&TWIST[n.t],can=R===r&&ok.includes(c),been=m.at[R]===c,nm=B?B.n:n.w?(t?t.n:'Brew'):STOP[n.s].n;
+  return`<button class="nd ${B?'bs':n.w?'bw':''} ${t?t.good?'gt':'bt':''} ${can?'can':''} ${been?'been':''} ${!been&&!far.has(R+'.'+c)?'no':''} ${seen_&&seen_[0]===R&&seen_[1]===c?'on':''}" style="left:${X(R,c)}%;top:${Y(R)}%" data-a="node" data-r="${R}" data-c="${c}" aria-label="${nm}${can?', you can go here':''}">${pic(B?'skull':n.w?'pot_'+(G.pot||'iron'):STOP[n.s].pic)}${B?`<b>${B.n.replace(/^The /,'')}</b>`:''}</button>`};
+ const v=seen_,n=v&&m.rows[v[0]]&&m.rows[v[0]][v[1]],B=n&&n.b&&(n.b==='final'?FINAL:BOSS[n.b]),t=n&&n.t&&TWIST[n.t];
+ $('visit').innerHTML=`<div class="body mapb"><div class="mt"><h2>Night ${G.night}${G.night>NIGHTS?'':` of ${NIGHTS}`}</h2><span class="num">${coin}${G.coins}</span></div><div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${m.rows.map((row,R)=>row.map((n,c)=>node(n,R,c)).join('')).join('')}</div>
+ <div class="mi" role="status">${n?B?`<b>${B.n}.</b> ${B.d}.${n.b2?` Also, ${BOSS[n.b2].d[0].toLowerCase()+BOSS[n.b2].d.slice(1)}.`:''}<br><span class="gd">Beat it: ${PRIZE[n.p][1].toLowerCase()}.</span>`:n.w?t?`<b>Brew.</b> <span class="${t.good?'gd':'tw'}">${TWL(n)}.${t.good||t.pay||t.win?'':' Beat it for 3 extra coins.'}</span>`:'<b>Brew.</b> No twist, just your loop and the pot.':`<b>${STOP[n.s].n}.</b> ${STOP[n.s].d}.`:'Gold spots are where you can go next. Tap anything to see what it is and where it leads.'}</div></div>
+ ${overFoot(`<button class="btn" data-a="travel" ${v&&v[0]===r&&ok.includes(v[1])?'':'disabled'}>${B?'Face this boss':n&&n.w?'Brew here':'Go here'}</button>`)}`}
+let seen_=null;
+
+function overlay_(){const on=pending()&&!peek;$('visit').classList.toggle('on',on);if(!on)return;G.gift?giftView():G.ev?knock():mapView()}
+/* The breakdown: arrows for which card set off which, and what each thing was worth, found by running the same brew again without it */
+function keepBrew(g,r){const ed={},ct={};for(const e of r.E)if(e.k==='card'){ct[e.i]=(ct[e.i]||0)+1;if(e.dep&&e.from!=null)ed[e.from+'>'+e.i]=(ed[e.from+'>'+e.i]||0)+1}
+ lastB={g,ed,ct,score:r.score,n:r.n,laps:r.E.filter(e=>e.k==='end').map(e=>e.got),made:r.made,q:quota(g),poison:r.poison,quiet:r.quiet,overs:r.overs,longest:r.longest,sel:null,worth:null}}
+function why(){const b=lastB;if(!b)return;const g=b.g,P=AT.map(([y,x])=>[x*25-12.5,y*25-12.5]),es=Object.entries(b.ed).map(([k,n])=>[...k.split('>').map(Number),n]).filter(e=>e[0]!==e[1]&&(b.sel==null||e[0]===b.sel||e[1]===b.sel)).sort((a,c)=>c[2]-a[2]).slice(0,b.sel==null?14:24),mx=Math.max(1,...es.map(e=>e[2]));
+ const arc=es.map(([a,c,n])=>{const[x1,y1]=P[a],[x2,y2]=P[c],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,bow=5+l*.1,mx_=(x1+x2)/2,my_=(y1+y2)/2,nb=l<30,ud=Math.hypot(50-mx_,50-my_)||1,sd=a<c===(Math.abs(a-c)<6)?1:-1,cx=nb?mx_+(50-mx_)/ud*(sd>0?21:41):mx_-dy/l*bow+(50-mx_)*.25,cy=nb?my_+(50-my_)/ud*(sd>0?21:41):my_+dx/l*bow+(50-my_)*.25,near=(x,y,k)=>{const d=Math.hypot(cx-x,cy-y)||1;return[x+(cx-x)/d*k,y+(cy-y)/d*k]},[sx,sy]=near(x1,y1,nb?11:9),[ex,ey]=near(x2,y2,nb?12:11),qx=.25*sx+.5*cx+.25*ex,qy=.25*sy+.5*cy+.25*ey,an=Math.atan2(ey-cy,ex-cx),w=.7+1.5*Math.sqrt(n/mx),h=2.2+w,f=CARD[g.loop[a].id].f;
+  return[`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="var(--${f})" stroke-width="${w.toFixed(2)}"/><path d="M${ex} ${ey}L${ex-h*Math.cos(an-.5)} ${ey-h*Math.sin(an-.5)}L${ex-h*Math.cos(an+.5)} ${ey-h*Math.sin(an+.5)}Z" fill="var(--${f})"/>`,`<text x="${qx.toFixed(1)}" y="${(qy+1.4).toFixed(1)}">${n>999?fmt(n):n}</text>`]});
+ const cell=(p,i)=>{const c=g.loop[i];return`<div style="grid-area:${p[0]}/${p[1]}" class="${b.sel===i?'on':''}">${c?`<button data-a="wsel" data-i="${i}" aria-label="${CARD[c.id].n}, went off ${b.ct[i]||0} times">${face({...c,rn:[]})}<span class="wc">${b.ct[i]||0}</span></button>`:''}</div>`};
+ sheet('Last brew',`<div class="pay">${[['Score',`${fmt(b.score)} of ${fmt(b.q)}`],['Reactions',fmt(b.n)],['Longest chain',b.longest],...(b.poison?[['Most poison',fmt(b.poison)]]:[]),...(b.quiet?[['Quiet turns',b.quiet]]:[]),...(b.overs?[['Overbrews',b.overs]]:[])].map(a=>`<div><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}</div>
+ <h3>Who set off who</h3><div class="wy">${AT.map(cell).join('')}<svg viewBox="0 0 100 100" aria-hidden="true">${arc.map(a=>a[0]).join('')}${arc.map(a=>a[1]).join('')}</svg></div><p class="wt">${es.length?`Numbers on arrows are how many times. Gold badges are how often each card went off. ${b.sel==null?'Tap a card to see only its arrows.':'Tap it again to see them all.'}`:b.sel==null?'No card set off another. Every one was lit by the spark or a trinket.':'This card did not set off any others, and none set it off.'}</p>
+ <h3>What mattered most</h3><div id="wm">${b.worth?worthRows():'<p class="wt">Working it out...</p>'}</div>
+ <h3>Score by lap</h3><div class="pay">${b.laps.map((v,i)=>`<div><span>Lap ${i+1}</span><b>+${fmt(v)}</b></div>`).join('')}</div>`);
+ if(!b.worth)setTimeout(()=>{const out=[],s0=run(g,1).score||1,t0=performance.now();const tryIt=(id,name,f)=>{if(performance.now()-t0>1500)return;const h=JSON.parse(JSON.stringify(g));f(h);out.push({id,name,d:1-run(h,1).score/s0})};
+  g.loop.forEach((c,i)=>c&&tryIt(c.id,CARD[c.id].n,h=>{h.loop[i]=null}));g.tr.forEach((t,i)=>tryIt(t.id,TRK[t.id].n,h=>{h.tr.splice(i,1)}));b.worth=out.sort((a,c)=>c.d-a.d);if($('wm')&&lastB===b)$('wm').innerHTML=worthRows()},60)}
+const worthRows=()=>{const W=lastB.worth,row=x=>{const p=Math.round(Math.abs(x.d)*100);return`<div class="wr">${pic(x.id)}<span>${x.name}</span><i style="--p:${Math.min(100,Math.max(0,x.d*100))}%"></i><b>${x.d<-.005?`-${p}%`:x.d>=.9995&&x.d<1?'99.9%':p+'%'}</b></div>`};return W.length?W.slice(0,10).map(row).join('')+'<p class="wt">How much of your score you would have lost without it. A minus means you would have scored more. Luck can shift these a little.</p>':'<p class="wt">Nothing was in the loop.</p>'};
+/* Achievements */
+let feed=[];
+function checkFeats(g,r,q){const c={g,G,r,q,win:r.score>=q,L:g.loop.filter(Boolean)},got=opt.ach??={};for(const id in ACH)if(!got[id]){let y=false;try{y=ACH[id].t(c)}catch{}if(y){got[id]=Date.now();feed.push(id)}}}
+function toast(){const id=feed.shift();if(!id)return;const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.innerHTML=`${pic(ACH[id].pic)}<div><small>Achievement</small><b>${ACH[id].n}</b></div>`;$('app').append(d);tune([5,9,12]);setTimeout(()=>{d.remove();toast()},feed.length?1700:2600)}
+const pct=v=>v<=0?'0%':v<1?'under 1%':Math.round(v)+'%',rareN=p=>p<5?'Legendary':p<15?'Very rare':p<35?'Rare':p<65?'Uncommon':'Common';
+function feats(){const got=opt.ach||{},F=opt.ft,ks=Object.keys(ACH),P=id=>F&&F.n?100*(F.c[id]||0)/F.n:null,hv=ks.filter(k=>got[k]).sort((a,b)=>(P(a)??50)-(P(b)??50)||got[b]-got[a]),no=ks.filter(k=>!got[k]).sort((a,b)=>(P(b)??0)-(P(a)??0));
+ const row=k=>{const p=P(k);return`<div class="ft ${got[k]?'':'no'}">${pic(ACH[k].pic)}<div><b>${ACH[k].n}</b><p>${ACH[k].d}</p>${p==null?'':`<div class="fb"><i style="width:${Math.min(100,p)}%"></i></div><small>${pct(p)} of players. ${rareN(p)}</small>`}</div></div>`};
+ sheet('Achievements',`<div class="pay"><div><span>Unlocked</span><b>${hv.length} of ${ks.length}</b></div>${F&&F.n>1&&F.p!=null&&opt.net?`<div><span>Ahead of</span><b>${pct(F.p)} of players</b></div>`:''}</div><p class="wt">${!netReady()||!netApp()?'The Overbrew app also shows how many players have each one.':F&&F.n?`Percentages are from ${s_(F.n,'player')} on the leaderboard.${opt.net?'':' Join the leaderboard to count too.'}`:opt.ftx?'The player percentages are not available right now.':'Loading how many players have each one...'}</p>${hv.length?`<h3>Yours</h3>${hv.map(row).join('')}`:''}<h3>Still to get</h3>${no.map(row).join('')||'<p class="wt">You have them all. Go outside.</p>'}`)}
+async function featSync(show){if(!netReady()||!netApp())return;const ids=Object.keys(opt.ach||{}),key=ids.length+(opt.net?opt.net.code:'');if(!show&&(!opt.net||opt.ftk===key))return;try{opt.ft=await rpc('ob_feats',{s:opt.net?.secret||null,ids});opt.ftk=key;delete opt.ftx;write(KEY+'o',opt);if(show&&$('sheet').classList.contains('on')&&$('sheet').querySelector('.ft')){const y=$('sheet').querySelector('.body').scrollTop;feats();$('sheet').querySelector('.body').scrollTop=y}}catch{opt.ftx=1;if(show&&!opt.ft&&$('sheet').querySelector('.ft'))feats()}}
+/* Heat */
+function heatSheet(){const top=Math.min(8,M.heat||0),h=heatN;sheet('How hot?',`<p class="wt" style="margin-top:0">Winning unlocks a hotter pot. Each level keeps all the rules before it, and earns 20% more glimmer.</p><div class="chips">${Array.from({length:top+1},(_,i)=>`<button class="chip ${i===h?'on':''}" data-a="hset" data-v="${i}" aria-pressed="${i===h}">${i||'Normal'}</button>`).join('')}</div><div class="pay">${h?HOTS.slice(1,h+1).map((t,i)=>`<div style="justify-content:flex-start;gap:10px"><b style="color:var(--gold)">${i+1}</b><span>${t}</span></div>`).join(''):'<div><span>The normal game.</span></div>'}</div>${top<8?`<p class="wt">Win on heat ${top} to unlock heat ${top+1}.</p>`.replace('heat 0 to','normal to'):''}`,'<button class="btn" data-a="hgo">Start</button>')}
+let heatN=0;
+const XA={why(){why()},wsel(b){const i=+b.dataset.i;lastB.sel=lastB.sel===i?null:i;beep(note(4),.05);const y=$('sheet').querySelector('.body').scrollTop;why();$('sheet').querySelector('.body').scrollTop=y},peek(){peek=1;draw()},
+ node(b){const r=+b.dataset.r,c=+b.dataset.c,k=r===G.map.at.length&&reach(G).includes(c);if(k&&seen_&&seen_[0]===r&&seen_[1]===c)return A.travel();seen_=[r,c];mapAt=k?c:null;beep(note(4),.05);mapView()},
+ travel(){const v=seen_;if(!v||v[0]!==G.map.at.length||!travel(G,v[1]))return;const n=G.map.rows[v[0]][v[1]];seen_=mapAt=null;note1='';if(n.s==='vault')said_('You found 5 coins.');if(n.s==='shrine')said_('The shrine hums, and you feel lighter.');if(n.s==='stall')said_('The market will be open for your next brew.');if(n.s==='spring')said_('Lovely. One extra lap in your next brew.');tune([2,5]);save();draw()},
+ gift(b){const t=take(G,+b.dataset.i);if(t){if(G.way)said_(t.replace(/<[^>]*>/g,''));else note1=t}tune([3,6,8]);save();draw()},feats(){feats();featSync(1)},
+ hset(b){heatN=+b.dataset.v;beep(note(4),.05);heatSheet()},hgo(){A.new3()}};
+
 /* ---------- Input ---------- */
 const did=(...t)=>{if(t.length)tune(t);save();draw()};
 const spend=n=>{if(M.gl<n)return false;M.gl-=n;return true},wsDid=(...t)=>{saveM();tune(t);ws(1)};
-const A={...NA,ck(b){colK=b.dataset.v;beep(note(4),.05);coll()},cs(b){colS=b.dataset.v;beep(note(4),.05);coll()},msave:moveSave,scopy(b){copyText(b,packSave(),'Copied')},sload:loadSave,ws(){shut();wsPot=M.pot;if(M.offer)wsPart=M.offer.k;ws()},wdone(){$('ws').classList.remove('on');draw()},wpart(b){wsPart=b.dataset.k;beep(note(4),.05);ws(1)},wpot(b){const k=Object.keys(POTS_);wsPot=k[(k.indexOf(wsPot)+ +b.dataset.d+k.length)%k.length];beep(note(4),.05);ws(1)},
+const A={...NA,...XA,ck(b){colK=b.dataset.v;beep(note(4),.05);coll()},cs(b){colS=b.dataset.v;beep(note(4),.05);coll()},msave:moveSave,scopy(b){copyText(b,packSave(),'Copied')},sload:loadSave,ws(){shut();wsPot=M.pot;if(M.offer)wsPart=M.offer.k;ws()},wdone(){$('ws').classList.remove('on');draw()},wpart(b){wsPart=b.dataset.k;beep(note(4),.05);ws(1)},wpot(b){const k=Object.keys(POTS_);wsPot=k[(k.indexOf(wsPot)+ +b.dataset.d+k.length)%k.length];beep(note(4),.05);ws(1)},
  wuse(){if(levelOf(M.xp).l<POTS_[wsPot].l)return;M.pot=wsPot;wsDid(3,6)},wpin(b){const m=M.parts[wsPart].m[b.dataset.i];m.pin=!m.pin;wsDid(4)},
  wup(b){const m=M.parts[wsPart].m[b.dataset.i];if(!m||m.l>9||!spend(upCost(m)))return;m.l++;wsDid(4,7)},wfill(b){const p=M.parts[wsPart],i=+b.dataset.i;if(p.m[i]||!spend(fillCost))return;p.m[i]=rollMod(p);wsDid(3,5,8)},
  wroll(){const p=M.parts[wsPart];if(!p.m.some(m=>m&&!m.pin)||!spend(rollCost(p)))return;const was=p.m.map(m=>m&&m.k);p.m.forEach((m,i)=>{if(!m||m.pin)return;const held=p.m.filter((x,j)=>x&&j!==i).map(x=>x.k);m.k=pick(Object.keys(MOD).filter(k=>k!==was[i]&&!held.includes(k)))});wsDid(2,5,3)},
@@ -1163,7 +1481,8 @@ const A={...NA,ck(b){colK=b.dataset.v;beep(note(4),.05);coll()},cs(b){colS=b.dat
  menu,copy:copyRun,coll,recd:records,how:()=>sheet('How to play',HOW,'<button class="btn" data-a="tut">Play the tutorial</button>'),close:shut,tut:startTut,tnext(){beep(note(4),.06);STEPS[tut.i].nx?.();tut.i++;sel=null;draw0();lesson()},tback:()=>endTut(),tnew:()=>endTut('new'),
  cont(){view='game';note1='';draw()},quit(){shut();if(!tut)leaveDaily();view='title';sel=null;draw()},
  new(){$('ws').classList.remove('on');leaveDaily();if(G&&G.phase==='build'&&(G.last||G.shop.picked))return sheet('Start over?','<p>This ends the game you have going. You keep the XP it earned.</p>','<button class="btn" data-a="new2">Yes, new game</button>');A.new2()},
- new2(){shut();let t='';if(G&&G.phase==='build'){const p=payRun(M,G);if(p){saveM();t=`Your last run earned ${p.dx} XP.${p.to.l>p.from.l?` <b>You are now level ${p.to.l}</b>, with ${s_(p.items.length,'new item')} unlocked.`:''} Lock the cards you like, then reroll the rest once.`}}G=newRun(M);view='game';sel=null;note1=t;save();draw()},
+ new2(){if((M.heat||0)>0){heatN=Math.min(M.heat,opt.heat||0);return heatSheet()}heatN=0;A.new3()},
+ new3(){shut();opt.heat=heatN;write(KEY+'o',opt);lastB=null;peek=0;seen_=mapAt=null;let t='';if(G&&G.phase==='build'){const p=payRun(M,G);if(p){saveM();t=`Your last run earned ${p.dx} XP.${p.to.l>p.from.l?` <b>You are now level ${p.to.l}</b>, with ${s_(p.items.length,'new item')} unlocked.`:''} Lock the cards you like, then reroll the rest once.`}}G=newRun(M,null,heatN);view='game';sel=null;note1=t;save();draw()},
  tile(b){if(busy)return;const k=b.dataset.k,i=+b.dataset.i;sel=sel?.k===k&&sel.i===i?null:{k,i};note1='';beep(note(4),.05);draw()},
  tr(b){if(busy)return;const i=+b.dataset.i;sel=sel?.k==='tr'&&sel.i===i?null:{k:'tr',i};note1='';draw()},
  slot(b){if(busy)return;const i=+b.dataset.i,c=cardAt(i);note1='';if(G.draft){if(sel?.k==='slot'&&sel.i===i){sel=null;draw();return details(i)}sel=c?{k:'slot',i}:null;return draw()}
@@ -1186,7 +1505,7 @@ const A={...NA,ck(b){colK=b.dataset.v;beep(note(4),.05);coll()},cs(b){colS=b.dat
   if(s.k==='tr'){G.coins+=2*G.tr[s.i].n;G.tr.splice(s.i,1)}sel=null;note1='Sold.';did(6)},
  answer(b){if(busy||!G.ev)return;if(!answer(G,+b.dataset.i))return;tune([3,6,8]);save();draw()},onward(){if(!G.ev?.r)return;note1='';G.ev=null;did(3,5)},
  daily:dailySheet,dcopy(b){copyText(b,dailyText(),'Copied. Send it to a friend')},
- dgo(){const g=dailyOpen();if(!g&&dailyRes(dayKey()))return;shut();leaveDaily();if(g)G=g;else{G=newDaily(dayKey());dailyNote()}view='game';sel=null;note1='';save();draw()},
+ dgo(){const g=dailyOpen();if(!g&&dailyRes(dayKey()))return;shut();leaveDaily();lastB=null;peek=0;seen_=mapAt=null;if(g)G=g;else{G=newDaily(dayKey());dailyNote()}view='game';sel=null;note1='';save();draw()},
  det(b){details(+b.dataset.i)},pouch(){if(!busy)pouch()},usep(b){shut();sel={k:'pouch',i:+b.dataset.i};note1='';draw()},
  lock(b){if(busy||!G.draft||!G.draft.left)return;const i=+b.dataset.i;G.draft.lock[i]^=1;sel=null;note1='';beep(note(G.draft.lock[i]?7:3),.07);save();draw()},
  roll(){if(busy)return;if(G.draft){if(!G.draft.left||G.draft.lock.every(Boolean))return;sel=null;hand(G);G.draft.left=0;note1='';return did(2,4,6)}if(G.coins<G.roll)return;G.coins-=G.roll++;stock(G,1);sel=null;note1='Fresh stock.';did(2,4)},
@@ -1200,7 +1519,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();
 /* ---------- The potion shop: lit once for each flicker of the fire, with the moving parts drawn on top ---------- */
 const cv=$('cv'),X=cv.getContext('2d');
 let W=0,H=0,U=2,parts=[],liq=hex('#6fbf3f'),want=hex('#6fbf3f'),boom=0,T=0,bgs=[],key='',fire=null;
-const FC={e:'#f0672c',t:'#3fa4e0',r:'#7cc243',m:'#a98be8',w:'#ffd257'};
+const FC={e:'#f0672c',t:'#3fa4e0',r:'#7cc243',m:'#a98be8',v:'#d458b0',i:'#7fe0ea',w:'#ffd257'};
 const R=(q,x,y,w,h,c)=>{q.fillStyle=c;q.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
 const disc=(q,x,y,rx,ry,c)=>{q.fillStyle=c;for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(j/(ry+.4))**2)));q.fillRect(Math.round(x-w),Math.round(y+j),w*2,1)}};
 const T_=()=>view==='title',floor=()=>T_()?H-22:Math.round(H*.7);
@@ -1319,7 +1638,7 @@ function portrait(kind,open){const k=kind+(open?1:0);if(FACES[k])return FACES[k]
 
 
 /* ---------- Start ---------- */
-const okay=g=>g&&g.v===2&&Array.isArray(g.loop)&&g.loop.every(c=>!c||CARD[c.id])&&g.tr.every(t=>TRK[t.id])&&g.shop&&g.loop.every(c=>!c||c.rn.every(x=>RUNE[x]))&&(!g.bag||g.bag.every(c=>!c||CARD[c.id]))&&(!g.ev||!!VISIT[g.ev.k])&&(g.pouch||[]).every(k=>RUNE[k]);
+const okay=g=>g&&g.v===2&&Array.isArray(g.loop)&&g.loop.every(c=>!c||CARD[c.id])&&g.tr.every(t=>TRK[t.id])&&g.shop&&g.loop.every(c=>!c||c.rn.every(x=>RUNE[x]))&&(!g.bag||g.bag.every(c=>!c||CARD[c.id]))&&(!g.ev||!!VISIT[g.ev.k])&&(g.pouch||[]).every(k=>RUNE[k])&&(!g.tw||!g.tw.k||!!TWIST[g.tw.k])&&(!g.boss||!!BOSS[g.boss])&&(!g.boss2||!!BOSS[g.boss2])&&(!g.gift||Array.isArray(g.gift.ids))&&(!g.map||Array.isArray(g.map.rows)&&g.map.rows.length===7&&Array.isArray(g.map.at))&&!(g.way&&(!g.map||g.map.n!==g.night));
 function start(d){const s=d&&d.G,g=okay(s)?s:read(KEY);if(okay(g))G=g;if(d&&d.view==='game'&&G)view='game';draw();requestAnimationFrame(loop)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>tut?{G:tut.keep,view:tut.kv}:{G,view});
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
