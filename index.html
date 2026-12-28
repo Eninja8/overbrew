@@ -3,7 +3,7 @@
 <title>Overbrew</title>
 <meta name="claude:search" content="Overbrew is a pixel art roguelike deckbuilder about alchemy. The player builds a loop of cards, sticks runes on them and collects trinkets, then lights the fire and watches a ladle stir round the loop. Cards set each other off and drip into the cauldron, where the mix brews potions that feed back into the loop. Turn based, plays on a phone, with a guided hands-on tutorial, in a candlelit potion shop. For people who like Balatro or The Loopler.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="3.4-8a8441c"><meta name="description" content="Build a loop of cards, brew potions and set off huge chain reactions. A pixel art roguelike deckbuilder.">
+<meta name="app-version" content="3.5-0d7fd69"><meta name="description" content="Build a loop of cards, brew potions and set off huge chain reactions. A pixel art roguelike deckbuilder.">
 <meta name="theme-color" content="#4d2816"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Overbrew">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>body{padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);overscroll-behavior:none}.appchip{position:absolute!important;top:10px;right:12px;z-index:40;min-height:40px!important;padding:4px 14px 9px!important;font-size:16px!important}body.t #app>.appchip{visibility:visible!important}body:not(.t) #install{display:none}</style>
@@ -349,6 +349,8 @@ body.t #app>.said,body.t #app>.toast{visibility:visible!important;z-index:75}
 .btn.disc{background:#5865f2;color:#fff;box-shadow:inset 0 4px 0 #8b95ff,inset 0 -5px 0 #3a45b8,0 0 0 3px var(--ink)}#ways{padding:4px 3px}
 #lnk:empty{display:none}#lnk{margin:4px 3px 14px;display:grid;gap:9px}.lkr{display:grid;grid-template-columns:1fr 132px;align-items:center;min-height:46px;font-size:19px;background:#1a0a14cc;padding:5px 7px 5px 12px}.lkr b{font-weight:400;color:#8fe08a;text-align:center}.lkr .btn{min-height:42px;height:42px;padding:0}
 #title h1 i{display:inline-block;font-style:normal}#title h1 i.hop{animation:hop_ .42s steps(6)}@keyframes hop_{0%,100%{transform:none}35%{transform:translateY(-14px)}70%{transform:translateY(3px)}}#title{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#title h1{touch-action:none}
+#palb{width:46px;min-width:46px;height:46px;min-height:46px;padding:0 0 4px;justify-content:center}#palb img{width:30px;height:30px}
 .act{image-rendering:pixelated;display:block}
 .nd.pp{width:52px;height:52px;padding:0;box-shadow:inset 0 0 0 3px #56a09a,0 0 0 2px var(--ink)}.nd img.fc{position:absolute;left:3px;top:3px;width:46px;height:46px;margin:0;image-rendering:auto}.nd.pp.been{box-shadow:inset 0 0 0 3px #7fc05a,0 0 0 2px var(--ink)}
 .mkp{position:sticky;top:-16px;margin-top:-6px;z-index:3;display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 0 10px;background:linear-gradient(#2c1830 88%,#2c183000)}.mkp img{width:144px;height:144px;image-rendering:pixelated}.mkp .btn{font-size:20px;padding:0 14px}
@@ -974,6 +976,7 @@ const ACH={
  daily:{n:'Daily grind',d:'Beat a brew in the daily',pic:'calendar',t:c=>c.win&&!!c.g.daily},
  heat1:{n:'Turn it up',d:'Win on heat 1 or more',pic:'lava',t:c=>c.G.phase==='won'&&c.g.heat>=1},
  heat4:{n:'Out of the frying pan',d:'Win on heat 4 or more',pic:'volcano',t:c=>c.G.phase==='won'&&c.g.heat>=4},
+ recipe:{n:'The recipe on the wall',d:'Keep the vampires out. Turn up the heat, twice. Then two bits of green. It all goes in the pot at home',pic:'ladle',t:()=>false},
  heat8:{n:'Into the fire',d:'Win on heat 8',pic:'phoenix',t:c=>c.G.phase==='won'&&c.g.heat>=8},
 };
 </script>
@@ -1188,6 +1191,8 @@ const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
 const hash=(x,y=0)=>{let h=Math.imul(x*374761393+y*668265263|0,1274126177);h=(h^h>>>13)>>>0;return(Math.imul(h,1103515245)>>>0)/4294967296};
 function lit(w,h){const n=w*h,al=new Float32Array(n*3),nx=new Float32Array(n),ny=new Float32Array(n),sp=new Float32Array(n),em=new Float32Array(n),on=new Uint8Array(n);
  const o={w,h,put(x,y,c,a=0,b=0,s=0,e=0){x|=0;y|=0;if(x<0||y<0||x>=w||y>=h)return;const i=y*w+x;al[i*3]=c[0];al[i*3+1]=c[1];al[i*3+2]=c[2];nx[i]=a;ny[i]=b;sp[i]=s;em[i]=e;on[i]=1},
+ // the bits of glass still showing in a window once everything in front is drawn
+ glass(x,y,W,H){const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),I=q.createImageData(W,H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=x+i,Y=y+j;if(X>=0&&Y>=0&&X<w&&Y<h&&em[Y*w+X]===1)I.data[(j*W+i)*4+3]=255}q.putImageData(I,0,0);return c},
  // a bevelled block
  box(x,y,W,H,c,{b=1,s=0,e=0,grain=0}={}){c=rgb(c);x=Math.round(x);y=Math.round(y);W=Math.round(W);H=Math.round(H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const g=grain?1-grain*hash(x+i>>2,(y+j)*7+3):1;o.put(x+i,y+j,g===1?c:c.map(v=>v*g),i<b?-.75:i>=W-b?.75:0,j<b?-.8:j>=H-b?.8:0,s,e)}},
  // upright round thing: bottles, barrels, candles
@@ -1196,8 +1201,8 @@ function lit(w,h){const n=w*h,al=new Float32Array(n*3),nx=new Float32Array(n),ny
  sph(cx,cy,rx,ry,c,{s=0,e=0,top=-9,bot=9}={}){c=rgb(c);for(let j=-Math.ceil(ry);j<=ry;j++)for(let i=-Math.ceil(rx);i<=rx;i++){const a=i/rx,b=j/ry;if(a*a+b*b<=1&&b>=top&&b<=bot)o.put(cx+i,cy+j,c,a*.96,b*.96,s,e)}},
  dark(x,y,W,H,k){for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=Math.round(x)+i,Y=Math.round(y)+j;if(X<0||Y<0||X>=w||Y>=h)continue;const q=(Y*w+X)*3;al[q]*=k;al[q+1]*=k;al[q+2]*=k}},
  // work out the light. amb: colour of the shadows. lights: x,y,z, colour, reach. sun: a far away light with a direction.
- render(amb,lights,sun,steps=9){const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d'),I=q.createImageData(w,h),D=I.data;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!on[i])continue;const a=nx[i],b=ny[i],z=Math.sqrt(Math.max(.05,1-a*a-b*b));let r=amb[0],g=amb[1],l=amb[2],S=0;
+ render(amb,lights,sun,steps=9,y0=0,y1=h){const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d'),I=q.createImageData(w,h),D=I.data;
+  for(let y=y0;y<y1;y++)for(let x=0;x<w;x++){const i=y*w+x;if(!on[i])continue;const a=nx[i],b=ny[i],z=Math.sqrt(Math.max(.05,1-a*a-b*b));let r=amb[0],g=amb[1],l=amb[2],S=0;
    if(em[i]<1){for(const L of lights){const dx=L.x-x,dy=L.y-y,dd=dx*dx+dy*dy,d=Math.sqrt(dd+L.z*L.z),t=(dx*a+dy*b+L.z*z)/d;if(t<=0)continue;const k=t/(1+dd/(L.r*L.r));r+=L.c[0]*k;g+=L.c[1]*k;l+=L.c[2]*k;if(sp[i]&&!L.soft){const m=Math.max(0,(dx*a+dy*b+(L.z+d)*z)/Math.sqrt(dx*dx+dy*dy+(L.z+d)**2));S+=m**26*sp[i]*.55*L.c[0]/(1+dd/(L.r*L.r))}}
     if(sun){const t=sun.x*a+sun.y*b+sun.z*z;if(t>0){r+=sun.c[0]*t;g+=sun.c[1]*t;l+=sun.c[2]*t;if(sp[i])S+=t**14*sp[i]*.7}}}
    const T=BAY[(y&3)*4+(x&3)],Q=v=>Math.floor(v*steps+T)/steps,e=em[i];r=e+(1-e)*Q(r);g=e+(1-e)*Q(g);l=e+(1-e)*Q(l);S=S>.75?.85:S>.4?.35:0;
@@ -1575,7 +1580,7 @@ function sheet(t,body,foot=''){$('sheet').innerHTML=`<div role="dialog" aria-lab
 const shut=()=>$('sheet').classList.remove('on');
 const HOW=`<div class="lines"><p>Your cards sit in a loop. When you light the fire, a ladle stirs round it, setting off every card it passes. You start with three laps. Nights 3, 5 and 7 add one each, and so do some items. You don't do anything during a brew. The game is in what you build.</p><p>Cards add <b>points</b> and <b>mult</b>, which keep growing for the whole brew. At the end of every lap, points × mult is added to your score.</p><p>Every card that goes off also <b>drips into the pot</b>. Six drops make a potion, and the mix decides which. Ember makes Dragonfire for mult, Tide makes Deep tonic for points, Root makes Wildgrowth, which sets off your first card, Moon makes Moonshine, which multiplies, and a real mix makes a Strange brew. Tap the pot any time to check.</p><p>Cards can <b>set each other off</b>, so where you put them matters. Every ${CAP} reactions in one chain, the pot <b>overbrews</b> and doubles your mult, once per lap for each mark. Your <b>chain limit</b> is how long a chain can get before it breaks. It starts at ${CAP}, grows by 5 every night, and items raise it.</p><p>Some runes and cards work by <b>chance</b>. Stack the same rune on one card for better odds, and look for lucky items. Past 100% it always works, and sometimes works twice.</p><p>A <b>× bonus</b> is at full strength the first ${FADE} times it goes off in a brew, then it slowly fades. Every card, rune and trinket keeps its own count, so a few different × bonuses beat one on repeat.</p><p><b>Cards</b>: take one free before every brew. Put it on a matching card to stack them.<br><b>Runes</b>: stick up to three on a card.<br><b>Trinkets</b>: work on everything, and matching ones stack.<br><b>Bag</b>: holds three spare cards. Swap them in when a boss blocks what you have. Runes from cards you sell wait here too.<br><b>Rarity</b>: one bronze gem is common, two silver are uncommon, three gold are rare.<br>A rune costs 1 more coin for every copy you already have.<br>The market sells runes and trinkets. It opens at the start of every night, and again if you miss a target.</p><p>Miss a target and you lose a candle, then try that target again. Lose all three and it's over. Every third brew is a boss with a nasty rule. Beat eight nights to win, and you unlock a hotter, harder version.</p><p>Each night is a road on the <b>map</b>: two stops, a brew, a stop, a brew, a stop, then a boss. Roads split and join, and some spots only have one way on, so look ahead before you pick where to start. Faces are people you can visit. Red spots have a catch, and tell you what it is before you go. Some brews have a twist. A grudge match is twice as hard and pays a good trinket. At the end you choose which boss to face.</p><p><b>Venom</b> cards build poison. At the end of every lap, poison gives that much mult, and it stays. <b>Frost</b> cards like quiet turns, when the ladle hits a card and nothing else goes off.</p><p>A lit door on the map means somebody is home. Hear them out, then pick what to do.</p><p>The <b>daily brew</b> deals everyone the same cards and gives you one try a day.</p><p>Every run earns XP. Each level unlocks new items, and some unlock a new pot. You also earn glimmer to improve your pot's parts in the <b>workshop</b>.</p></div>`;
 const POTS=Object.fromEntries(Object.values(POT).map(p=>[p.pic,p]));
-const VER='3.4';
+const VER='3.5';
 // plain text a tester can paste into a message
 const report=()=>{const g=G,L=g.loop.slice(0,g.open).map((c,i)=>`${i+1}. ${c?CARD[c.id].n+(c.n>1?' x'+c.n:'')+(c.rn.length?' ['+c.rn.map(k=>RUNE[k].n).join(', ')+']':''):'empty'}`);
  return[`Overbrew test ${VER}${g.daily?', daily '+g.daily:''}`,`Night ${g.night}, brew ${g.rd+1}${g.heat?', heat '+g.heat:''}${g.phase==='build'?'':', '+(g.phase==='won'?'won':'game over')}, ${s_(g.candles,'candle')} left`,...(rule(g).n?[`${g.rd===2?'Boss':'Twist'}: ${rule(g).n} (${rule(g).d})`]:[]),`Target ${fmt(quota(g))}, last brew ${g.last==null?'none':fmt(g.last)}, best ${fmt(g.best)}`,`Chain limit ${limitOf(g)}, luck +${Math.round(100*luckOf(g))}%`,'Loop:',...L,'Trinkets: '+(g.tr.map(t=>TRK[t.id].n+(t.n>1?' x'+t.n:'')).join(', ')||'none'),`Bag: ${(g.bag||[]).filter(Boolean).map(c=>CARD[c.id].n+(c.n>1?' x'+c.n:'')).join(', ')||'empty'}`,...(g.pouch?.length?[`Spare runes: ${g.pouch.map(k=>RUNE[k].n).join(', ')}`]:[]),`Pot: ${POTS_[g.pot||'iron'].n}, level ${levelOf(M.xp).l}`,'What I thought: '].join('\n')};
@@ -1873,7 +1878,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)beat(1);els
 async function palPeek(){if(!netOn()||view!=='title'||document.hidden||Date.now()-palT<20000)return;palT=Date.now();try{PL=await rpc('ob_pals',{s:opt.net.secret});palDot()}catch{}}
 setInterval(palPeek,45000);
 function palDot(){const e=$('paln');if(!e)return;const n=(PL?.pals||[]).filter(x=>x.on).length;e.textContent=n||'';e.style.display=n?'':'none'}
-const palBtn=()=>netReady()?`<button id="palb" class="btn alt" data-a="pals" aria-label="Friends">${pic('friends')}<span>Friends</span><i id="paln" style="display:none"></i></button>`:'';
+const palBtn=()=>netReady()?`<button id="palb" class="btn alt" data-a="pals" aria-label="Friends">${pic('friends')}<i id="paln" style="display:none"></i></button>`:'';
 function pals(msg=''){palP=null;const me=opt.net;if(!netReady()||!netApp())return sheet('Friends','<div class="lines"><p>Friends are in the Overbrew app. It\'s free.</p><p>Open <b>eninja8.github.io/overbrew</b> in your browser. To bring your game along, use Move my save in the menu.</p></div>');
  if(!me)return acct('pals',msg);
  sheet('Friends',`<p id="bm" role="status">${esc(msg)}</p><div id="pl">${PL?palRows():'<p class="wt">Loading...</p>'}</div>
@@ -2184,7 +2189,7 @@ function back(){const b=lit(W,H),f=floor(),big=T_(),cx=Math.round(W/2),{h,rx}=ca
    x+=w+4;i++}
   b.box(sx-3,y,W-sx+6,4,'#a9683c',{grain:.35});b.box(sx+2,y+4,3,5,'#6b3d22');b.box(W-9,y+4,3,5,'#6b3d22')}
  // things hanging from a beam
- if(big){b.dark(0,9,W,6,.55);b.log(0,0,W,10,'#7d4827');for(let i=0;i<7;i++){const x=Math.round(W*(.07+i*.145)),L=5+(i*7)%9;herbs.push({x,L,k:i%3});b.box(x,9,1,L,'#c9b48a',{b:0});if(i%3===0)for(let q=0;q<9;q++)b.sph(x+(hash(q,i)-.5)*9,10+L+q*1.3,2.6,2,['#5c9a3c','#7dbb4c','#3f7a34'][q%3]);else if(i%3===1)for(let q=0;q<4;q++)b.sph(x+(q%2?2:-2),11+L+q*3,3,2.6,'#efe3cd',{s:.3});else{for(let q=0;q<6;q++)b.sph(x+(q-2.5)*1.4,12+L+Math.abs(q-2.5)*-1+4,1.3,4.5,'#d8482f',{s:.9})}}}
+ if(big){b.dark(0,9,W,6,.55);b.log(0,0,W,10,'#7d4827');}
  // floorboards running towards you
  for(let y=f;y<H;y++){const d=(y-f)/(H-f+4),z=1+d*2.2;for(let x=0;x<W;x++){const u=(x-cx)/z+400,p=Math.floor(u/15),e=((u%15)+15)%15<.9/z*1.3,n=hash(Math.floor(u*1.4),y>>1);b.put(x,y,e?[44,22,16]:mix(mix('#a8693c','#8a4f2c',hash(p,3)),'#5f3420',n*.35),0,y===f?-.8:-.35+(n-.5)*.25,.22)}}b.dark(0,f,W,1,1.25);b.dark(0,f+1,W,2,.7);
  // hearth stones, ash and logs
@@ -2212,11 +2217,16 @@ function back(){const b=lit(W,H),f=floor(),big=T_(),cx=Math.round(W/2),{h,rx}=ca
   denSet({perch:[lx+9,ly-23],crate:[lx,ly],bar:[bx+8,by],cx,rx,h,ty,fy,herbs,bottles})}
  // four pictures: three for the flicker, one for a big blaze
  const am=[.27,.22,.4],sun={x:-.62,y:-.52,z:.58,c:[.24,.28,.44]},wide=Math.max(W,H*.7);
- bgs=[1,.86,1.12,1.7].map(k=>b.render(am,[{x:cx,y:fy+7,z:15,r:wide*.36,c:[1.9*k,.9*k,.32*k],soft:1},{x:cx-rx*1.3,y:fy-4,z:12,r:wide*.2,c:[.5*k,.22*k,.06*k]},{x:cx+rx*1.3,y:fy-4,z:12,r:wide*.2,c:[.5*k,.22*k,.06*k]},...lamps.map(([x,y])=>({x,y,z:14,r:26,c:[1*k,.66*k,.3*k]}))],sun));
- lampAt=lamps;shaft=[wx,wy,ww,wh];fire={w:Math.round(rx*1.7),h:Math.round(22+h*.34)};fire.a=new Uint8Array(fire.w*fire.h);fire.c=document.createElement('canvas');fire.c.width=fire.w;fire.c.height=fire.h;
+ const light=(k,lp,...z)=>b.render(am,[{x:cx,y:fy+7,z:15,r:wide*.36,c:[1.9*k,.9*k,.32*k],soft:1},{x:cx-rx*1.3,y:fy-4,z:12,r:wide*.2,c:[.5*k,.22*k,.06*k]},{x:cx+rx*1.3,y:fy-4,z:12,r:wide*.2,c:[.5*k,.22*k,.06*k]},...lp.map(([x,y])=>({x,y,z:14,r:26,c:[1*k,.66*k,.3*k]}))],sun,9,...z);bgs=[1,.86,1.12,1.7].map(k=>light(k,lamps));
+ // what the candles add to the room, worked out the first time one goes out
+ const lit0=bgs[0];if(den)den.glow=()=>{const o=light(1,[]),q=o.getContext('2d'),A=lit0.getContext('2d').getImageData(0,0,W,H),B=q.getImageData(0,0,W,H);for(let i=0;i<A.data.length;i+=4)for(let k=0;k<3;k++)B.data[i+k]=Math.max(0,A.data[i+k]-B.data[i+k]);q.putImageData(B,0,0);return o};
+ // the bundles on the beam are cut out on their own, so they can swing and fall
+ for(let i=0;i<7;i++){const x=Math.round(W*(.07+i*.145)),L=5+(i*7)%9;herbs.push({x,L,k:i%3});if(i%3===0)for(let q=0;q<9;q++)b.sph(x+(hash(q,i)-.5)*9,10+L+q*1.3,2.6,2,['#5c9a3c','#7dbb4c','#3f7a34'][q%3]);else if(i%3===1)for(let q=0;q<4;q++)b.sph(x+(q%2?2:-2),11+L+q*3,3,2.6,'#efe3cd',{s:.3});else{for(let q=0;q<6;q++)b.sph(x+(q-2.5)*1.4,12+L+Math.abs(q-2.5)*-1+4,1.3,4.5,'#d8482f',{s:.9})}}
+ {const y1=Math.min(H,48),hc=light(1,lamps,0,y1),A=hc.getContext('2d').getImageData(0,0,W,y1),B=lit0.getContext('2d').getImageData(0,0,W,y1);for(const h of herbs){const w=20,c=document.createElement('canvas');c.width=w;c.height=y1;const q=c.getContext('2d'),I=q.createImageData(w,y1);for(let y=9;y<y1;y++)for(let i=0;i<w;i++){const x=h.x-10+i;if(x<0||x>=W)continue;const o=(y*W+x)*4,p=(y*w+i)*4;if(A.data[o]!==B.data[o]||A.data[o+1]!==B.data[o+1]||A.data[o+2]!==B.data[o+2])for(let k=0;k<4;k++)I.data[p+k]=A.data[o+k]}q.putImageData(I,0,0);h.c=c;h.h=y1}}
+ lampAt=lamps;shaft=[wx,wy,ww,wh];pane=b.glass(wx,wy,ww,wh);fire={w:Math.round(rx*1.7),h:Math.round(22+h*.34)};fire.a=new Uint8Array(fire.w*fire.h);fire.c=document.createElement('canvas');fire.c.width=fire.w;fire.c.height=fire.h;
  // soft vignette and moonbeam, painted once
  veil=document.createElement('canvas');veil.width=W;veil.height=H;const q=veil.getContext('2d');for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=BAY[(y&3)*4+(x&3)],e=Math.max(0,Math.hypot((x-cx)/W*1.25,(y-H*.62)/H*1.15)-.46)*1.5,sl=(x-wx)-(y-wy)*.75,inB=y>wy+4&&sl>0&&sl<ww&&!(Math.abs(sl-ww/2)<2),k=Math.max(0,1-(y-wy)/(H*.62));if(inB&&k*.55>t){q.fillStyle='rgba(150,190,255,.1)';q.fillRect(x,y,1,1)}if(e>t){q.fillStyle='rgba(16,6,20,.36)';q.fillRect(x,y,1,1)}}}
-let lampAt=[],shaft=[0,0,1,1],veil=null;
+let lampAt=[],shaft=[0,0,1,1],pane=null,veil=null;
 // a drop flies from a card into the pot
 const lip=()=>{const{h}=cauld();return floor()+10-13-h};
 function drip(f,p,n){if(!T_()&&geo){for(let k=0;k<n;k++){const N=13+k*3,x=p[0]/U,y=p[1]/U;parts.push({x,y,vx:(geo.cx+(k-1)*4-x)/N,vy:(geo.cy-y)/N,l:N,c:FC[f],d:1})}want=hex(FC[f]);return}const s=$('scene').clientWidth/W,cy=lip();for(let k=0;k<n;k++){const N=13+k*3,x=p[0]/s,y=p[1]/s;parts.push({x,y,vx:(W/2+(k-1)*4-x)/N,vy:(cy-y)/N-.12*(N+1)/2,l:N,c:FC[f],s:4,g:.12,d:1})}want=hex(FC[f])}
@@ -2241,7 +2251,7 @@ function frame(){T++;size();if(!W||!bgs.length)return;if(!T_())return framePot()
  if(!calm||T%8===1)burn();X.drawImage(fire.c,cx-(fire.w>>1),fy-fire.h+2);
  for(let i=0;i<3;i++){const w=rx*(1.35-i*.25),y=fy-1+i;R(X,cx-w/2,y,w,1,['#b06a3a','#7a4326','#4a2516'][i])}for(let i=0;i<5;i++)if((T>>3)+i&1)R(X,cx-rx*.5+i*rx*.24,fy,2,1,'#ffb347');
  if(!calm&&T%5===0)parts.push({x:cx+(Math.random()-.5)*rx*1.6,y:fy-8,vx:(Math.random()-.5)*.6,vy:-.7-Math.random()*.7,l:34+Math.random()*24,c:Math.random()<.5?'#ffb347':'#ff7a3c',s:1,g:-.004});
- if(T_()){lampAt.forEach(([x,y],i)=>{if(den&&den.out[i]>T){X.globalAlpha=.4;disc(X,x,y+3,6,8,'#1a0a14');X.globalAlpha=1;return}const j=Math.round(Math.sin(T/4+x)*.7);disc(X,x+j*.5,y,1,3,'#ff9a3c');R(X,x,y-1+j,1,3,'#fff2b0')});
+ if(T_()){lampAt.forEach(([x,y],i)=>{if(den&&den.out[i]>T){R(X,x,y+2,1,2,'#1a0f1e');if(den.out[i]-den.sn[i]&&T-den.sn[i]<50)R(X,x,y+1,1,1,T-den.sn[i]<30?'#ff7a3c':'#8a3a2a');return}const j=Math.round(Math.sin(T/4+x)*.7);disc(X,x+j*.5,y,1,3,'#ff9a3c');R(X,x,y-1+j,1,3,'#fff2b0')});
   // dust in the moonlight
   for(let i=0;i<9;i++){const t=(T*.12+i*41)%90,x=shaft[0]+8+i*5+t*.75,y=shaft[1]+10+t;if(y<f)R(X,x+Math.sin(T/30+i)*2,y,1,1,'rgba(200,220,255,.5)')}}
  if(hot){boom--;for(let i=0;i<4;i++)parts.push({x:cx+(Math.random()-.5)*rx*1.4,y:ty,vx:(Math.random()-.5)*4.2,vy:-2.8-Math.random()*3.4,l:36,c:[L,LL,'#ffd257','#fff6e0'][(i+T)%4],s:1+i%3,g:.13})}
@@ -2277,8 +2287,34 @@ function backPot(){const id=key;geo=geom(W,H,U);fx.width=W;fx.height=H;if(BC[id]
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=(i-(w>>1))/ix*78,y=(j-(h>>1))/iy*78,d=Math.hypot(x,y),k=j*w+i;if(d<78.4){D[k]=1+Math.min(1,Math.floor(d/70));const an=Math.atan2(y,x);A[k]=an*3-Math.log(d+6)*5.5;B[k]=an*5+d*.16}}
  liqC={w,h,c,q:c.getContext('2d'),A,B,D,I:new ImageData(w,h)};BC[id]={bgs,liqC};const ks=Object.keys(BC);if(ks.length>5)delete BC[ks[0]];placeSlots()}
 const SINE=Float32Array.from({length:1024},(_,i)=>Math.sin(i/1024*Math.PI*2)),sn=v=>SINE[(v*162.97|0)&1023];
-function swirl(){const{w,h,A,B,D,I,q}=liqC,d=I.data,v=liq,P=[mix(v,'#1c0a1c',.5),mix(v,'#1c0a1c',.3),v,mix(v,'#ffffff',.28),mix(v,'#ffffff',.55)];
- for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k++){if(!D[k])continue;const z=sn(A[k]-ph*3+1000)+.5*sn(B[k]-ph*5+1000)+BAY[(j&3)*4+(i&3)]*.7-.35,p=P[D[k]>1?(z>1?2:z>.1?1:0):z>1.45?4:z>1.02?3:z>.05?2:z>-.8?1:0],o=k*4;d[o]=p[0];d[o+1]=p[1];d[o+2]=p[2];d[o+3]=255}q.putImageData(I,0,0)}
+let stirAt=null;
+const brewP=v=>[mix(v,'#1c0a1c',.5),mix(v,'#1c0a1c',.3),v,mix(v,'#ffffff',.28),mix(v,'#ffffff',.55)];
+function swirl(){const{w,h,A,B,D,I,q}=liqC,d=I.data,v=liq,P=brewP(v),S=stirAt,R2=S?S[2]*S[2]:1;
+ for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k++){if(!D[k])continue;let f=0;if(S){const e=1-((i-S[0])**2+(j-S[1])**2)/R2;if(e>0)f=e*e*S[3]} // the brew gets dragged along by the ladle
+  const z=sn(A[k]-ph*3+1000+f)+.5*sn(B[k]-ph*5+1000+f*1.6)+BAY[(j&3)*4+(i&3)]*.7-.35,p=P[D[k]>1?(z>1?2:z>.1?1:0):z>1.45?4:z>1.02?3:z>.05?2:z>-.8?1:0],o=k*4;d[o]=p[0];d[o+1]=p[1];d[o+2]=p[2];d[o+3]=255}q.putImageData(I,0,0)}
+/* The bowl of the ladle, worked out dot by dot: a round lip, a wall going down, and brew sitting at the bottom.
+ hx,hy: which way the handle goes. dip: how much of it is under the brew, 1 when stirring and 0 when lifted under a card */
+const WOOD=['#2e1610','#552d18','#844f28','#b57a40','#dba566','#f6cf94'].map(hex),spoon=document.createElement('canvas'),spQ=spoon.getContext('2d');let spI=null;
+function drawBowl(x,y,bw,bh,hx,hy,dip,now){const m=5,w=Math.ceil(bw)*2+m*2+1,h=Math.ceil(bh)*2+m*2+1,ox=w>>1,oy=(h>>1)-1;if(!spI||spI.width!==w||spI.height!==h){spoon.width=w;spoon.height=h;spI=spQ.createImageData(w,h)}
+ const D=spI.data,P=brewP(liq),X0=Math.round(x)-ox,Y0=Math.round(y)-oy,LQ=liqC.I.data,lw=liqC.w,lh=liqC.h,lx=X0-Math.round(geo.cx-geo.ix),ly=Y0-Math.round(geo.cy-geo.iy),t=now/1000,line=-.34+Math.sin(t*1.7)*.05+(1-dip)*1.5;D.fill(0);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=(i-ox)/bw,b=(j-oy)/bh,d=Math.hypot(a,b),o=(j*w+i)*4,by=BAY[(j&3)*4+(i&3)]-.5;let c=null;
+  if(d<=1){const nx=a/(d||1),ny=b/(d||1);
+   if(d>.8){const k=(d-.9)/.1,e=.62-(nx*.62+ny*.78)*k*.5+by*.12;c=WOOD[Math.max(1,Math.min(5,Math.round(e*5)))]}
+   else{const A_=a+hx*.17*dip,B_=b-.06+hy*.17*dip,u=Math.hypot(A_,B_)/.62;
+    if(u>1){const e=.24+(nx*.5+ny*.8)*.26+by*.14;c=WOOD[Math.max(0,Math.min(3,Math.round(e*5)))]}
+    else{const an=Math.atan2(B_,A_),z=sn(an*2-Math.log(u+.12)*2.6-t*3.2+1000)+.45*sn(an*3+u*7-t*4.4+1000)+by*.7,sh=(A_*-hx-B_*hy)*dip<-.34||u>.93;let q=z>1.15?3:z>-.1?2:1;if(sh)q=Math.max(0,q-1);c=P[q];if(Math.abs(b-.2)<.045&&a>.02&&a<.3)c=P[4]}}}
+  else if(Math.hypot(a,(j-oy-3)/bh)<=1)c=b*.7+a*.3>.55?WOOD[0]:WOOD[1]; // the outside of the bowl, seen under the lip
+  else if(Math.hypot((i-ox)/(bw+1.3),(j-oy-1.5)/(bh+2.7))<=1)c=[22,9,18];
+  if(!c)continue;
+  // under the brew it takes on the color of the brew
+  const al=a*hx+b*hy,s=line+al+(a*hy-b*hx)**2*.16,gx=lx+i,gy=ly+j;if(s<0&&gx>=0&&gy>=0&&gx<lw&&gy<lh){const p=(gy*lw+gx)*4;if(LQ[p+3]){const k=d>1?(s<-.5?1:.8):Math.min(.86,.52+Math.floor(-s*4)*.12),foam=s>-.1&&d<1.02&&d>.78;c=foam?P[4]:[0,1,2].map(n=>c[n]*(1-k)+LQ[p+n]*k)}}
+  D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}
+ spQ.putImageData(spI,0,0);X.drawImage(spoon,X0,Y0)}
+/* The handle, thicker the closer it comes to you */
+function drawHandle(x,y,dx,dy,from,len){const st=Math.abs(dy)>Math.abs(dx),M=st?Math.abs(dy):Math.abs(dx),px=st?1/M:0,py=st?0:1/M;
+ const lay=(ox,oy,al,f)=>{X.globalAlpha=al;for(let k=from;k<len;k+=1/M){const w=(3.6+k/len*3)*(k<from+3?.8:1),X_=Math.round(x+dx*k+ox),Y_=Math.round(y+dy*k+oy);f(X_,Y_,w,k)}X.globalAlpha=1},bar=(X_,Y_,a,b,c)=>{X.fillStyle=c;const n=Math.max(1,Math.round((b-a)));st?X.fillRect(Math.round(X_+a),Y_,n,1):X.fillRect(X_,Math.round(Y_+a),1,n)};
+ lay(4,6,.3,(X_,Y_,w)=>bar(X_,Y_,-w/2*px-w/2*py,w/2*px+w/2*py,'#12060f'));
+ lay(0,0,1,(X_,Y_,w,k)=>{const h=w/2*(px||py);bar(X_,Y_,-h-1,h+1,'#1a0a14');bar(X_,Y_,-h,h,'#8a5329');bar(X_,Y_,-h,h*.45,hash(Math.floor(k/7),3)>.8?'#a86c38':'#ba7f44');bar(X_,Y_,-h,-h*.35,'#e6b274')})}
 // the ladle heads for slot i, the short way round
 function ladle(i,ms){const now=performance.now();ladMix(1,Math.max(1,Math.min(ms,300)));if(lad.a==null)lad.a=lad.b=i;lad.a=ladU(now);const n=geo?geo.n:5;let d=((i-lad.a)%n+n)%n;if(d>n/2+.01&&ladBack)d-=n;lad.b=lad.a+d;lad.t0=now;lad.d=Math.max(1,ms);lad.on=1}
 // between brews it stirs lazily in the middle. k is how far it has come out to the loop: 0 in the middle, 1 on it
@@ -2296,12 +2332,14 @@ function framePot(){const{cx,cy,Rx,Ry,ix,iy,th}=geo,hot=boom>0,now=performance.n
  // shadows of the rafts on the brew
  X.globalAlpha=.42;if(G)G.loop.forEach((c,i)=>{if(!c)return;const[x,y]=at(i);ell(X,x+1.5,y+2.5,th*.98,th*.96,'#12060f')});X.globalAlpha=1;
  rips=rips.filter(r=>r.l-->0);for(const r of rips){const[x,y]=at(r.i),k=1-r.l/14,n=44;X.globalAlpha=1-k*.8;for(let i=0;i<n;i++){const a=i/n*6.283;R(X,x+Math.cos(a)*(th+k*th*.9),y+Math.sin(a)*(th+k*th*.8),2,2,r.c)}}X.globalAlpha=1;
- // the wake it leaves while it stirs
- if(!calm){const K=ladKv(now);if(K<.6)for(let i=1;i<34;i++){const t=now/1500-.34-i*.062;X.globalAlpha=(1-i/34)*.55*(1-K/.6);for(const[f,w]of[[.3,2],[.4,1],[.2,1]])R(X,cx+Math.cos(t)*ix*f,cy+Math.sin(t)*iy*f,w,w,LL)}X.globalAlpha=1}
- // the ladle: a long handle over the rim, and a bowl under whatever it has reached
- {const K=ladKv(now),st=calm?.6:now/1500,qx=cx+Math.cos(st)*ix*.3,qy=cy+Math.sin(st)*iy*.3,[lx,ly]=at(u),x=qx+(lx-qx)*K,y=qy+(ly-qy)*K,a0=Math.atan2(cy-Ry*1.9-qy,cx+Rx*.75-qx),a1=Math.atan2((ly-cy)/iy,(lx-cx)/ix)+.42,a=a0+Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0))*K,L=Math.max(W,H),dx=Math.cos(a),dy=Math.sin(a),bw=th*1.2,bh=th*1.12,al=busy_?1:.96;X.globalAlpha=al;const n=L*1.1|0;
-  for(const[o,w,c]of[[2,4,'#1a0a14'],[0,5,'#2a1320'],[0,3,'#b0733c'],[-1,0,'#dba263']]){X.fillStyle=c;for(let k=0;k<n;k+=.6){const X_=x+dx*k+(o?-dy*Math.sign(o)*-.0:0)+(o===-1?-dy*-1:0)*0,Y_=y+dy*k;const q=w+(k/n)*1.2;if(o===2){X.globalAlpha=.3;X.fillRect(Math.round(X_-q+2),Math.round(Y_-q+4),q*2,q*2);X.globalAlpha=al}else if(o===-1)X.fillRect(Math.round(X_-1),Math.round(Y_-1),1,1);else X.fillRect(Math.round(X_-q/2-(w>3?.5:0)),Math.round(Y_-q/2-(w>3?.5:0)),Math.round(q+(w>3?1:0)),Math.round(q+(w>3?1:0)))}}
-  ell(X,x+1,y+2,bw+1.5,bh+1.5,'#1a0a14');ell(X,x,y,bw+1,bh+1,'#2a1320');ell(X,x,y,bw,bh,'#b0733c');ell(X,x-.6,y-.8,bw-1.4,bh-1.4,'#dba263');ell(X,x+.5,y+.7,bw-2.6,bh-2.6,'#8a5529');ell(X,x+.5,y+1.4,bw-3.4,bh-3.8,Lm);X.globalAlpha=1}
+ // where the ladle is, and which way its handle leans
+ {const K=ladKv(now),st=calm?.6:now/1500,qx=cx+Math.cos(st)*ix*.3,qy=cy+Math.sin(st)*iy*.3,[lx,ly]=at(u),x=qx+(lx-qx)*K,y=qy+(ly-qy)*K,a0=Math.atan2(cy-Ry*1.9-qy,cx+Rx*.75-qx),a1=Math.atan2((ly-cy)/iy,(lx-cx)/ix)+.42,a=a0+Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0))*K,dx=Math.cos(a),dy=Math.sin(a),bw=th*(.86+.36*K),bh=th*(.8+.34*K);
+  stirAt=calm?null:[x-Math.round(cx-ix),y-Math.round(cy-iy),bw*2.3,2.6*(1-K*.5)];
+  // the wake: two ripples that spread out behind it, and the brew piling up in front
+  if(!calm&&K<.7){const f=1-K/.7,q=t=>[cx+Math.cos(t)*ix*.3,cy+Math.sin(t)*iy*.3];for(let i=3;i<40;i++){const t=st-i*.055,[wx,wy]=q(t),nx=Math.cos(t),ny=Math.sin(t),sp=bw*.72+i*.34+Math.sin(i*.5+T*.2)*.8,k=1-i/40;for(const z of[1,-.8]){if(wx+nx*sp*z<cx-ix+3||wx+nx*sp*z>cx+ix-3)continue;X.globalAlpha=k*.75*f;R(X,wx+nx*sp*z,wy+ny*sp*z,i<16?2:1,1,LL);X.globalAlpha=k*.4*f;R(X,wx+nx*(sp+1.6)*z,wy+ny*(sp+1.6)*z,2,1,LD)}}
+   for(const[r,al]of[[1.16,.75],[1.42,.35]])for(let i=-13;i<=13;i++){const t=st+Math.PI/2+i*.085;X.globalAlpha=al*f*(1-Math.abs(i)/15);R(X,x+Math.cos(t)*bw*r,y+Math.sin(t)*bh*r+1,2,1,LL)}X.globalAlpha=1}
+  // its shadow on the brew, then the bowl, then the handle resting on the lip
+  X.globalAlpha=.3;ell(X,x+2,y+4+K*2,bw*1.04,bh*1.04,'#12060f');X.globalAlpha=1;drawBowl(x,y,bw,bh,dx,dy,1-K,now);drawHandle(x,y,dx,dy,bw*.86,Math.max(W,H)*1.1)}
  // embers and flames peeking out from under the rim
  if(!calm)for(let i=0;i<(hot?44:26);i++){const a=i/(hot?44:26)*6.283+hash(i,2),f=(Math.sin(T*.35+i*2.1)+Math.sin(T*.21+i*1.3)+2)/4,l=(hot?8:4.4)*f;for(let k=0;k<l;k++)R(X,cx+Math.cos(a)*(Rx+1.5+k),cy+Math.sin(a)*(Ry+1.5+k),k<l*.4?2:1,k<l*.4?2:1,k<l*.35?'#ffd257':k<l*.7?'#f28a2c':'#b8321e')}
  if(hot){boom--;for(let i=0;i<4;i++){const a=Math.random()*6.283,s=1.6+Math.random()*2.6;parts.push({x:cx+Math.cos(a)*ix*.4,y:cy+Math.sin(a)*iy*.4,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:30,c:[LL,Lm,'#ffd257','#fff6e0'][(i+T)%4],s:1+i%3})}}
@@ -2403,7 +2441,7 @@ function act(cv,kind,talk,enter){const T=ACT[kind];if(!T||!cv)return;const R=ree
 /* ---------- The title room is alive: Soot has a life of his own, things happen by themselves, and most of what you can see answers a tap ---------- */
 let den=null;const rnd=(a,b)=>a+Math.random()*(b-a),pick1=a=>a[Math.random()*a.length|0],denOn=()=>T_()&&den&&!calm;
 const SO={dk:'#2b2148',md:'#453870',lt:'#6553a0',hi:'#8673bb',wm:'#b0604e',in:'#a85a86'};
-function denSet(o){const k=den&&den.cat;den={...o,flY:H-3,ob:[],bub:den?.bub||[],out:[0,0],wob:[],taps:[],next:T+140,lastE:den?.lastE||'',pet:0,look:null,cat:{x:o.perch[0],y:o.perch[1],d:1,pose:'sit',t:0,q:[],up:1,nap:k?.nap||0}}}
+function denSet(o){const k=den&&den.cat;den={...o,flY:H-3,ob:[],bub:den?.bub||[],out:[0,0],sn:[0,0],dim:0,rec:[],magic:0,wob:[],taps:[],next:T+140,lastE:den?.lastE||'',pet:0,look:null,cat:{x:o.perch[0],y:o.perch[1],d:1,pose:'sit',t:0,q:[],up:1,nap:k?.nap||0}}}
 /* Soot, drawn dot by dot. x is his middle, y is where his feet are, d is the way he faces */
 function soot(q,c){const{x,y,d,pose}=c,t=c.t,r=(a,b,w,h,k)=>R(q,d>0?x+a:x-a-w+1,y+b,w,h,k),e=(a,b,rx,ry,k)=>disc(q,x+d*a,y+b,rx,ry,k),
   ears=(a,b,back=0)=>{for(const s of[-3.4,2.4])for(let j=0;j<4;j++){r(a+s-j*.5+(back?-2+j*.6:0)+.6,b-4-3+j,1+j,1,SO.md);if(j>1)r(a+s+.6-(back?1:0),b-7+j,1,1,SO.in)}},
@@ -2440,10 +2478,12 @@ const scare=()=>den.cat.up?[cDo('puff',34),cDo('up',30),cDo('wash',50)]:[cDo('pu
 function mouse(from){const s=from||pick1([-1,1]),x0=from?den.bar[0]:s<0?-8:W+8,d=from?-1:-s;return add({x:x0,d,gone:0,cheese:Math.random()<.5,step(q){const stop=this.t>30&&this.t<62&&!this.run;if(!stop)this.x+=this.d*(this.run?2.9:1.5);const x=this.x,y=den.flY,b=stop?0:(this.t>>1)%2,r=(a,b_,w,h,c)=>R(q,this.d>0?x+a:x-a-w+1,y+b_,w,h,c);for(let i=0;i<6;i++)r(-5-i,-1-(i>3?1:0)-Math.round(Math.sin(this.t/3+i)*.6),1,1,'#d890a0');r(-4,-4-b,7,4,'#8a7d8c');r(-3,-5-b,5,1,'#a598a8');r(3,-3-b,2,2,'#8a7d8c');r(1,-6-b,2,2,'#e0a0b0');r(3,-3-b,1,1,'#1a0f1e');r(5,-2-b,1,1,'#f08aa6');r(-3+(b?1:0),0,1,1,'#d890a0');r(1-(b?1:0),0,1,1,'#d890a0');if(this.cheese){r(5,-5-b,4,3,'#ffd257');r(6,-4-b,1,1,'#c8901c')}if(stop&&this.t%8<4)r(5,-4,1,1,'#fff');return x>-14&&x<W+14}})}
 function chase(m){const c=den.cat;den.look=null;cSay(cDo('up',12,c=>{c.d=Math.sign(m.x-c.x)||1;glyph(BANG,c.x+c.d*5,c.y-26,'#fff2b0')}),...cDown(),cDo('crouch',12),()=>{m.run=1;m.d=Math.sign(m.x-c.x)||m.d;return 1},c=>{const live=den.ob.includes(m);c.pose='run';if(!live)return 1;const g=m.x-m.d*11;c.d=m.d;c.x+=Math.sign(g-c.x)*Math.min(2.7,Math.abs(g-c.x));c.x=Math.max(8,Math.min(W-8,c.x));return c.x<=8||c.x>=W-8},cDo('sit',22),cDo('sit',34,c=>glyph(HUH,c.x-2,c.y-26,'#ffe9bd')),cDo('wash',46),...cHome())}
 function moth(x,y){const L=lampAt[0]||[W*.8,H*.6],s=rnd(0,9);const o=add({x:x??-6,y:y??H*.4,step(q){const go=this.t<420,tx=go?L[0]+Math.sin(this.t/17+s)*15:W+20,ty=go?L[1]-7+Math.sin(this.t/9+s)*9:H*.2;this.x+=(tx-this.x)*.035+Math.sin(this.t/3)*.7;this.y+=(ty-this.y)*.05+Math.cos(this.t/2.3)*.8;const w=this.t%4<2?3:1;R(q,this.x-w,this.y-(w>1?1:0),w,2,'#e8dcc0');R(q,this.x+1,this.y-(w>1?1:0),w,2,'#cdbb98');R(q,this.x,this.y,1,3,'#6a5444');return this.x<W+12}});return o}
-function windowThing(){const[wx,wy,ww,wh]=shaft,k=Math.random();const clip=(q,f)=>{q.save();q.beginPath();q.rect(wx,wy,ww/2-1|0,wh/2-1|0);q.rect(wx+ww/2+2|0,wy,ww/2-2|0,wh/2-1|0);q.rect(wx,wy+wh/2+2|0,ww/2-1|0,wh/2-2|0);q.rect(wx+ww/2+2|0,wy+wh/2+2|0,ww/2-2|0,wh/2-2|0);q.clip();f();q.restore()};
- if(k<.4)add({step(q){const x=wx+ww-this.t*2.4,y=wy+4+this.t*1.3;clip(q,()=>{for(let i=0;i<9;i++){q.globalAlpha=1-i/9;R(q,x+i*2,y-i*1.1,i<2?2:1,1,i<3?'#fff':'#bcd8ff')}q.globalAlpha=1});return this.t<34}},1);
- else if(k<.75)add({step(q){const x=wx-6+this.t*.8,y=wy+wh*.3+Math.sin(this.t/7)*4,u=this.t%8<4;clip(q,()=>{R(q,x,y,3,2,'#0a0c1c');for(const s of[-1,1]){R(q,x+(s>0?3:-4),y+(u?-2:1),4,1,'#0a0c1c');R(q,x+(s>0?3:-2),y+(u?-1:0),2,1,'#0a0c1c')}});return x<wx+ww+8}},1);
- else add({step(q){const x=wx-12+this.t*.55,y=wy+wh*.26+Math.sin(this.t/14)*2;clip(q,()=>{const c='#0a0c1c';R(q,x-7,y+3,15,1,c);R(q,x-9,y+2,3,3,c);R(q,x-1,y-2,4,5,c);R(q,x,y-5,3,3,c);R(q,x-2,y-5,7,1,c);R(q,x,y-8,2,3,c);R(q,x-4,y,4,2,c)});return x<wx+ww+14}},1);den.look=[wx+ww/2,wy+wh/2,70]}
+function windowThing(){const[wx,wy,ww,wh]=shaft,k=Math.random();const sc=document.createElement('canvas');sc.width=ww;sc.height=wh;const sq=sc.getContext('2d');
+ // drawn on its own and trimmed to the glass, so the frame, the pot and the shelves stay in front
+ const clip=(q,f)=>{sq.setTransform(1,0,0,1,0,0);sq.globalCompositeOperation='source-over';sq.clearRect(0,0,ww,wh);sq.setTransform(1,0,0,1,-wx,-wy);f();sq.setTransform(1,0,0,1,0,0);sq.globalAlpha=1;sq.globalCompositeOperation='destination-in';sq.drawImage(pane,0,0);q.drawImage(sc,wx,wy)};
+ if(k<.4)add({step(q){const x=wx+ww-this.t*2.4,y=wy+4+this.t*1.3;clip(q,()=>{for(let i=0;i<9;i++){sq.globalAlpha=1-i/9;R(sq,x+i*2,y-i*1.1,i<2?2:1,1,i<3?'#fff':'#bcd8ff')}sq.globalAlpha=1});return this.t<34}},1);
+ else if(k<.75)add({step(q){const x=wx-6+this.t*.8,y=wy+wh*.3+Math.sin(this.t/7)*4,u=this.t%8<4;clip(q,()=>{R(sq,x,y,3,2,'#0a0c1c');for(const s of[-1,1]){R(sq,x+(s>0?3:-4),y+(u?-2:1),4,1,'#0a0c1c');R(sq,x+(s>0?3:-2),y+(u?-1:0),2,1,'#0a0c1c')}});return x<wx+ww+8}},1);
+ else add({step(q){const x=wx-12+this.t*.55,y=wy+wh*.26+Math.sin(this.t/14)*2;clip(q,()=>{const c='#0a0c1c';R(sq,x-7,y+3,15,1,c);R(sq,x-9,y+2,3,3,c);R(sq,x-1,y-2,4,5,c);R(sq,x,y-5,3,3,c);R(sq,x-2,y-5,7,1,c);R(sq,x,y-8,2,3,c);R(sq,x-4,y,4,2,c)});return x<wx+ww+14}},1);den.look=[wx+ww/2,wy+wh/2,70]}
 function spider(){const x=rnd(W*.3,W*.62)|0,m=rnd(24,Math.max(30,den.ty*.6)),ch=Math.random()<.5;add({step(q){const p=this.t<70?this.t/70:this.t<150?1:Math.max(0,1-(this.t-150)/40),y=10+m*p+(this.t>70&&this.t<150?Math.sin(this.t/5)*2:0);this.sx=x;this.sy=y;if(this.up){this.t=Math.max(this.t,150);this.up=0}R(q,x,9,1,y-9,'rgba(230,225,240,.45)');disc(q,x,y+1,2,2,'#1f1626');R(q,x-1,y+1,1,1,'#ff6a5a');R(q,x+1,y+1,1,1,'#ff6a5a');for(const s of[-1,1])for(let i=0;i<3;i++){R(q,x+s*3,y-1+i*2,1,1,'#1f1626');R(q,x+s*4,y+(this.t>>2)%2-1+i*2,1,1,'#1f1626')}return this.t<190}},1)}
 /* Things that happen on their own, one at a time, never the same twice in a row */
 const EV={mouse(){chase(mouse())},plop(){const L=Object.keys(CARD).filter(k=>IMG[k]&&levelOf(M.xp).l>=(UNLOCK[k]||1));plop(pick1(L))},
@@ -2453,15 +2493,32 @@ const EV={mouse(){chase(mouse())},plop(){const L=Object.keys(CARD).filter(k=>IMG
  candle(){const i=Math.random()*lampAt.length|0;snuff(i,150)},bubbles(){for(let i=0;i<5;i++)setTimeout(()=>denOn()&&orb(den.cx+rnd(-.7,.7)*den.rx,den.ty-2,rnd(2,7)|0),i*rnd(150,420))},
  herb(){const h=pick1(den.herbs);h&&shakeHerb(h)}};
 const EW=['mouse','mouse','plop','plop','plop','stroll','stroll','moth','window','window','spider','nap','candle','bubbles','bubbles','herb'],CATTY=['mouse','stroll','moth','nap'];
-function snuff(i,back){if(!lampAt[i]||den.out[i])return;den.out[i]=T+(back||1e9);const[x,y]=lampAt[i];for(let k=0;k<7;k++)parts.push({x:x+rnd(-1,1),y:y-1,vx:rnd(-.15,.15),vy:-.35-Math.random()*.3,l:58,st:1,c:[190,180,195],s:1})}
-function shakeHerb(h,hard){den.wob.push({x:h.x-9,y:9,w:18,h:h.L+22,t:0,a:hard?3:2,top:1});for(let i=0;i<(hard?3:1);i++){const c=pick1(['#7dbb4c','#efe3cd','#d8482f'].slice(h.k,h.k+1)),s=rnd(0,9),x=h.x+rnd(-4,4),y0=h.L+20;add({step(q){const y=y0+this.t*.55,X_=x+Math.sin(this.t/13+s)*7,sink=Math.abs(X_-den.cx)<den.rx*.85&&y>den.ty-1;if(sink){puffs(X_,den.ty-1,`rgb(${mix(liq,'#ffffff',.4).map(Math.round)})`,3,1);return 0}R(q,X_,y,2,1,c);R(q,X_+(this.t%20<10?1:-1),y+1,1,1,c);return y<den.flY}})}}
+function snuff(i,back){if(!lampAt[i]||den.out[i])return;den.out[i]=T+(back||1e9);den.sn[i]=T;const[x,y]=lampAt[i];for(let k=0;k<7;k++)parts.push({x:x+rnd(-1,1),y:y-1,vx:rnd(-.15,.15),vy:-.35-Math.random()*.3,l:58,st:1,c:[190,180,195],s:1})}
+function drawHerb(h){const g=h.gone?T-h.gone:0,y=g?g<230?-60:Math.min(0,(g-290)*.7):0;R(X,h.x,9,1,g&&g<230?3:Math.max(1,h.L+y+(y?0:1)),'#a8926c');if(g>=290)h.gone=0;if(g&&g<230)return;
+ const s=h.a?Math.sin((T-h.t)*.34)*h.a:Math.sin(T/46+h.x)*.7;if(h.a&&(h.a*=.955)<.6)h.a=0;X.save();X.beginPath();X.rect(0,9,W,60);X.clip();if(Math.abs(s)<.5)X.drawImage(h.c,h.x-10,y);else for(let j=9;j<h.h;j++)X.drawImage(h.c,0,j,20,1,h.x-10+Math.round(s*(j-9)/20),y+j,20,1);X.restore()}
+/* The recipe on the wall: garlic, two chillies, two greens. Any order lands in the pot, only one order is right */
+const RECIPE=[1,2,2,0,0],HC=['#7dbb4c','#efe3cd','#d8482f'];
+function dropHerb(h){if(h.gone)return;h.gone=T;h.a=0;const k=h.k,ok=RECIPE[den.rec.length]===k;den.rec=ok?[...den.rec,k]:k===RECIPE[0]?[k]:[];const n=den.rec.length,good=ok||n===1,done=n===RECIPE.length,N=30,x0=h.x,y0=2,x1=den.cx+rnd(-.35,.35)*den.rx,y1=den.ty-h.L-16;if(done)den.rec=[];tapS(good?3+n*2:1,.08);den.look=[x0,30,40];
+ add({step(q){const p=this.t/N;if(this.t<=N){const x=x0+(x1-x0)*p,y=y0+(y1-y0)*p*p*1.02-Math.sin(p*Math.PI)*7;den.look=[x,y+20,20];q.save();q.beginPath();q.rect(0,0,W,den.ty+1);q.clip();q.drawImage(h.c,0,9+h.L,20,h.h-9-h.L,Math.round(x-10),Math.round(y+9+h.L),20,h.h-9-h.L);q.restore();return 1}
+  want=hex(good?['#6fcf3f','#f2ead2','#e8502c'][k]:'#5c5a52');const c=HC[k];for(let i=0;i<14;i++)parts.push({x:x1+rnd(-8,8),y:den.ty,vx:rnd(-1.3,1.3),vy:-1.4-Math.random()*1.9,l:26,c:i%3?c:'#fff6e0',s:i%4?2:1,g:.13});den.calmAt=T+240;
+  if(done){magic();return 0}if(good){for(let i=0;i<n*2;i++)orb(den.cx+rnd(-.5,.5)*den.rx,den.ty-2,rnd(2,5)|0);tapS(5+n*2,.12)}else{for(let i=0;i<9;i++)parts.push({x:x1+rnd(-9,9),y:den.ty-2,vx:rnd(-.2,.2),vy:-.5-Math.random()*.4,l:58,st:1,c:[70,66,72],s:3});tapS(-6,.16)}return 0}})}
+/* It worked. The brew goes every color, and Soot goes up in a bubble */
+function magic(){den.magic=T+330;den.next=T+520;den.calmAt=0;boom=34;tune([3,5,8,10,12,15]);document.querySelectorAll('#title h1 i').forEach((e,i)=>setTimeout(()=>hopL(e,1),i*70));for(let i=0;i<14;i++)setTimeout(()=>den&&T_()&&orb(den.cx+rnd(-.7,.7)*den.rx,den.ty-2,rnd(3,9)|0),i*170);
+ const c=den.cat;let vy=0,k=0;c.up=0;cSay(cDo('puff',14),c=>{k++;c.pose=k<60?'puff':'happy';c.y-=k<20?.3:.75;c.x+=(den.cx+Math.sin(k/22)*den.rx*.7-c.x)*.02;const r=17,y=c.y-9;X.globalAlpha=.2;disc(X,c.x,y,r,r,'#bff5e0');X.globalAlpha=.9;for(let i=0;i<60;i++){const g=i/60*6.283;R(X,c.x+Math.cos(g)*r,y+Math.sin(g)*r,1,1,`hsl(${(i*6+T*6)%360} 90% 75%)`)}R(X,c.x-9,y-11,5,2,'#fff');R(X,c.x-12,y-7,2,3,'#fff');X.globalAlpha=1;if(y<40||den.popCat){den.popCat=0;puffs(c.x,y,'#d8fff0',26,3);tapS(12,.05);return 1}return 0},c=>{c.pose='air';vy+=.2;c.y+=vy;if(c.y>=den.flY){c.y=den.flY;return 1}return 0},cDo('puff',22),cDo('sit',34,c=>glyph(HUH,c.x-2,c.y-26,'#ffe9bd')),cDo('wash',60),...cHome());
+ const got=opt.ach??={};if(!got.recipe){got.recipe=Date.now();write(KEY+'o',opt);setTimeout(()=>{feed.push('recipe');toast()},1500);featSync()}}
+function shakeHerb(h,hard){h.a=hard?5:3;h.t=T;for(let i=0;i<(hard?3:1);i++){const c=pick1(['#7dbb4c','#efe3cd','#d8482f'].slice(h.k,h.k+1)),s=rnd(0,9),x=h.x+rnd(-4,4),y0=h.L+20;add({step(q){const y=y0+this.t*.55,X_=x+Math.sin(this.t/13+s)*7,sink=Math.abs(X_-den.cx)<den.rx*.85&&y>den.ty-1;if(sink){puffs(X_,den.ty-1,`rgb(${mix(liq,'#ffffff',.4).map(Math.round)})`,3,1);return 0}R(q,X_,y,2,1,c);R(q,X_+(this.t%20<10?1:-1),y+1,1,1,c);return y<den.flY}})}}
 /* The brew: bubbles come up wherever they like, some let go and drift away behind the name of the game */
 const newBub=fast=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random());return{a:Math.cos(a)*r,b:Math.sin(a)*r,m:pick1([1,1,2,2,3,3,4,5]),g:rnd(.05,.16)*(fast?2:1),r:0,h:rnd(4,30),dx:rnd(-.012,.012)}};
 function brewTop(L,LL,LD,cx,ty,lx,ly,hot){const B=den.bub,busy=.09+.09*Math.sin(T/70)+.06*Math.sin(T/23);if(!calm&&B.length<(hot?26:15)&&Math.random()<(hot?.8:busy+.05))B.push(newBub(hot));
  den.bub=B.filter(b=>{b.a+=b.dx;if(b.r<b.m)b.r+=b.g;else b.h--;const x=cx+b.a*(lx-4),y=ty+1+b.b*(ly-1.4)-(b.r*.5),r=Math.max(1,Math.round(b.r));if(b.h<=0||Math.abs(b.a)>1){if(!calm&&b.m>2&&Math.random()<.34)orb(x,y,b.m);else for(const d of[-r-1,0,r+1])R(X,x+d,y-r-(d?0:1),1,1,LL);return 0}disc(X,x,y,r+1,r,LD);disc(X,x,y,r,Math.max(1,r-(r>2?1:0)),L);R(X,x-r+1,y-r+1,Math.max(1,r-1),1,LL);return 1})}
-function denBack(bg){den.wob=den.wob.filter(w=>{const p=1-w.t/34,s=Math.sin(w.t*.75)*w.a*p;w.t++;for(let j=0;j<w.h;j++){const o=Math.round(s*(w.top?j/w.h:1-j/w.h));if(o)X.drawImage(bg,w.x|0,(w.y|0)+j,w.w,1,(w.x|0)+o,(w.y|0)+j,w.w,1)}return w.t<34});}
+function denBack(bg){
+ // take the light of the candles that are out back out of the picture
+ const off=lampAt.length?den.out.filter(o=>o>T).length/lampAt.length:0;den.dim+=Math.max(-.12,Math.min(.12,off-den.dim));if(den.dim>.01){den.gl??=den.glow();X.globalCompositeOperation='difference';X.globalAlpha=den.dim;X.drawImage(den.gl,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over'}
+ for(const h of den.herbs)drawHerb(h);
+den.wob=den.wob.filter(w=>{const p=1-w.t/34,s=Math.sin(w.t*.75)*w.a*p;w.t++;for(let j=0;j<w.h;j++){const o=Math.round(s*(w.top?j/w.h:1-j/w.h));if(o)X.drawImage(bg,w.x|0,(w.y|0)+j,w.w,1,(w.x|0)+o,(w.y|0)+j,w.w,1)}return w.t<34});}
 const denRun=b=>{const L=den.ob;den.ob=[];const k=L.filter(o=>{if(!!o.b!==b)return 1;o.t++;return o.step(X)});den.ob=k.concat(den.ob)};
-function denFront(){const c=den.cat;if(den.look&&den.look[2]--<=0)den.look=null;if(den.calmAt&&T>den.calmAt){den.calmAt=0;want=hex('#6fbf3f')}for(const i in den.out)if(den.out[i]&&T>den.out[i]){den.out[i]=0;const l=lampAt[i];l&&puffs(l[0],l[1],'#ffd257',5,1)}
+function denFront(){const c=den.cat;if(den.look&&den.look[2]--<=0)den.look=null;if(den.magic>T){const h=T*7%360,f=n=>{const k=(n+h/30)%12;return 255*(.6-.38*Math.max(-1,Math.min(k-3,9-k,1)))};want=[f(0),f(8),f(4)];if(T%5===0)parts.push({x:rnd(0,W),y:-2,vx:rnd(-.3,.3),vy:rnd(.7,1.5),l:150,c:`hsl(${rnd(0,360)|0} 90% 72%)`,s:2})}else if(den.magic){den.magic=0;want=hex('#6fbf3f')}
+ if(den.calmAt&&T>den.calmAt){den.calmAt=0;want=hex('#6fbf3f')}for(const i in den.out)if(den.out[i]&&T>den.out[i]){den.out[i]=0;const l=lampAt[i];l&&puffs(l[0],l[1],'#ffd257',5,1)}
  if(!calm){c.t++;if(c.q.length){if(c.q[0](c)){c.q.shift();c.t=0}}else c.pose=T-den.poke<40?'up':'sit';
   if(c.pose==='sleep'&&T%46===0)glyph(ZED,c.x+8*c.d,c.y-15,'#d8ccf0',.12);
   if(T>den.next&&!document.hidden){den.next=T+rnd(190,430);let e,n=0;do e=pick1(EW);while((e===den.lastE||c.q.length&&CATTY.includes(e))&&n++<12);if(!(c.q.length&&CATTY.includes(e))){den.lastE=e;EV[e]()}}}
@@ -2472,7 +2529,7 @@ function denTap(x,y){if(!denOn())return;const c=den.cat,near=(a,b,w,h)=>x>=a&&x<
  const o=den.ob.find(o=>o.r&&Math.hypot((o.X??o.x)-x,o.y-y)<o.r+7);if(o){o.pop=1;return tapS(9)}
  const sp=den.ob.find(o=>o.sx&&Math.hypot(o.sx-x,o.sy-y)<9);if(sp){sp.up=1;return tapS(2)}
  const m=den.ob.find(o=>o.cheese!=null&&Math.abs(o.x-x)<10&&y>den.flY-14);if(m){m.run=1;return tapS(11,.04)}
- if(Math.abs(c.x-x)<14&&y>c.y-22&&y<c.y+4){if(c.pose==='sleep'){cSay(cDo('up',26),cDo('wash',40));return tapS(3)}if(c.pose==='run'||c.pose==='air')return;den.pet=T-(den.petT||0)<90?den.pet+1:1;den.petT=T;tapS(4+den.pet%3,.08);if(den.pet>5){den.pet=0;return cSay(...scare())}glyph(HEART,c.x-2+rnd(-5,5),c.y-24,'#ff7a9a');if(!c.q.length||c.pose==='happy')c.q=[cDo('happy',40)];return}
+ if(Math.abs(c.x-x)<14&&y>c.y-22&&y<c.y+4){if(c.pose==='sleep'){cSay(cDo('up',26),cDo('wash',40));return tapS(3)}if(c.pose==='run'||c.pose==='air')return;if(den.magic>T&&c.y<den.flY-20&&c.y!==den.perch[1]){den.popCat=1;return}den.pet=T-(den.petT||0)<90?den.pet+1:1;den.petT=T;tapS(4+den.pet%3,.08);if(den.pet>5){den.pet=0;return cSay(...scare())}glyph(HEART,c.x-2+rnd(-5,5),c.y-24,'#ff7a9a');if(!c.q.length||c.pose==='happy')c.q=[cDo('happy',40)];return}
  for(let i=0;i<lampAt.length;i++){const[a,b]=lampAt[i];if(near(a-6,b-7,12,18)){if(den.out[i])den.out[i]=T;else snuff(i);return tapS(den.out[i]>T?1:7)}}
  const{cx,ty,rx,h,fy}=den;
  if(Math.abs(x-cx)<rx*.95&&y>ty-9&&y<ty+9){den.taps.push(T);for(let i=0;i<3;i++)den.bub.push(newBub(1));orb(x,ty-2,rnd(3,7)|0);tapS(den.taps.length,.06);if(den.taps.length>5){den.taps=[];boom=22;for(let i=0;i<8;i++)orb(cx+rnd(-.6,.6)*rx,ty-2,rnd(2,7)|0);if(!c.q.length)cSay(...scare())}return}
@@ -2480,10 +2537,16 @@ function denTap(x,y){if(!denOn())return;const c=den.cat,near=(a,b,w,h)=>x>=a&&x<
  if(Math.abs(x-cx)<rx*1.2&&y>=fy-16){for(let i=0;i<16;i++)parts.push({x:x+rnd(-7,7),y:fy-6,vx:rnd(-.9,.9),vy:-1.3-Math.random()*1.7,l:34,c:pick1(['#ffb347','#ff7a3c','#ffe08a']),s:1+(i%4===0),g:.01});return tapS(0,.07)}
  const[wx,wy,ww,wh]=shaft;if(near(wx-3,wy-3,ww+6,wh+6)){if(!den.ob.some(o=>o.win)){const n=den.ob.length;windowThing();if(den.ob[n])den.ob[n].win=1}return tapS(8,.05)}
  const bo=den.bottles.find(b=>near(b[0]-1,b[1]-b[3]-5,b[2]+3,b[3]+6));if(bo){den.wob.push({x:bo[0]-1,y:bo[1]-bo[3]-6,w:bo[2]+3,h:bo[3]+6,t:0,a:2});glyph(NOTE_,bo[0],bo[1]-bo[3]-12,'#fff2b0',.1);return tapS(5+(den.bottles.indexOf(bo)*3)%8,.09)}
- const he=den.herbs.find(q=>Math.abs(q.x-x)<9&&y<q.L+24);if(he){shakeHerb(he,1);return tapS(6,.04)}
+ const he=den.herbs.filter(q=>Math.abs(q.x-x)<W*.07&&y<q.L+34).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0];if(he)return dropHerb(he);
  if(near(den.bar[0]-13,den.bar[1]-32,27,34)){den.wob.push({x:den.bar[0]-14,y:den.bar[1]-31,w:29,h:31,t:0,a:1});tapS(-5,.09);if(!den.ob.some(o=>o.cheese!=null)&&Math.random()<.4){const m=mouse(1);if(!c.q.length)chase(m)}return}
  if(near(den.crate[0]-5,den.crate[1]-15,30,16)){den.wob.push({x:den.crate[0]-6,y:den.crate[1]-15,w:32,h:15,t:0,a:1});for(let i=0;i<5;i++)parts.push({x,y,vx:rnd(-.5,.5),vy:-.4-Math.random()*.5,l:22,c:'#c9a884',s:1,g:.02});return tapS(-4,.07)}}
-document.addEventListener('pointerdown',e=>{if(view!=='title'||e.button>0||!e.target.closest?.('#title')||e.target.closest('button,a,input,.chip,.xp'))return;const L=e.target.closest('h1 i');if(L){L.classList.remove('hop');void L.offsetWidth;L.classList.add('hop');return tapS([1,3,5,6,8,10,12,13][[...L.parentNode.children].indexOf(L)]||3,.09)}const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H;if(y<H)denTap(x,y)});
+// the letters of the name: tap one, or slide across them like a xylophone
+let swipe=null,hopT=0;const hopQ=[],hopN=()=>{if(hopT||!hopQ.length)return;hopL(hopQ.shift());hopT=setTimeout(()=>{hopT=0;hopN()},hopQ.length>8?14:32)};const hopL=(L,q)=>{L.classList.remove('hop');void L.offsetWidth;L.classList.add('hop');if(!q)tapS([1,3,5,6,8,10,12,13][[...L.parentNode.children].indexOf(L)]||3,.09)};
+document.addEventListener('pointermove',e=>{if(!swipe)return;const H1=document.querySelector('#title h1');if(!H1||view!=='title')return swipe=null;const r=H1.getBoundingClientRect();if(e.clientY<r.top-46||e.clientY>r.bottom+46)return;let L=null;for(const i of H1.children){const b=i.getBoundingClientRect();if(e.clientX>=b.left&&e.clientX<b.right)L=i}if(!L||L===swipe)return;
+ // a quick swipe can jump letters between two reports, so play the ones it passed over too
+ const K=[...H1.children],a=K.indexOf(swipe),z=K.indexOf(L),d=Math.sign(z-a);for(let i=a+d;d>0?i<=z:i>=z;i+=d)hopQ.push(K[i]);hopN();swipe=L});
+for(const ev of['pointerup','pointercancel','blur'])addEventListener(ev,()=>{swipe=null});
+document.addEventListener('pointerdown',e=>{if(view!=='title'||e.button>0||!e.target.closest?.('#title')||e.target.closest('button,a,input,.chip,.xp'))return;const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H,L=e.target.closest('h1 i');if(L&&!(denOn()&&den.herbs.some(q=>!q.gone&&Math.abs(q.x-x)<10&&y<q.L+27))){swipe=L;return hopL(L)}if(y<H)denTap(x,y)});
 
 /* ---------- Start ---------- */
 const okay=g=>g&&g.v===2&&Array.isArray(g.loop)&&g.loop.every(c=>!c||CARD[c.id])&&g.tr.every(t=>TRK[t.id])&&g.shop&&g.loop.every(c=>!c||c.rn.every(x=>RUNE[x]))&&(!g.bag||g.bag.every(c=>!c||CARD[c.id]))&&(!g.ev||!!VISIT[g.ev.k])&&(g.pouch||[]).every(k=>RUNE[k])&&(!g.tw||!g.tw.k||!!TWIST[g.tw.k])&&(!g.boss||!!BOSS[g.boss])&&(!g.boss2||!!BOSS[g.boss2])&&(!g.gift||Array.isArray(g.gift.ids))&&(!g.map||Array.isArray(g.map.rows)&&g.map.rows.length===7&&Array.isArray(g.map.at))&&!(g.way&&(!g.map||g.map.n!==g.night));
