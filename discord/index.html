@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Overbrew</title>
+<meta name="claude:search" content="Overbrew is a pixel art roguelike deckbuilder about alchemy. The player builds a loop of cards, sticks runes on them and collects trinkets, then lights the fire and watches a ladle stir round the loop. Cards set each other off and drip into the cauldron, where the mix brews potions that feed back into the loop. Turn based, plays on a phone, with a guided hands-on tutorial, in a candlelit potion shop. For people who like Balatro or The Loopler.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="app-version" content="3.7-e22ff1b"><meta name="description" content="Build a loop of cards, brew potions and set off huge chain reactions. A pixel art roguelike deckbuilder.">
+<meta name="theme-color" content="#4d2816"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Overbrew">
+
+
+
+<link rel="stylesheet" href="game.css?v=3.7-e22ff1b"></head><body><div id="app">
+
+<header id="top"><div><div id="who"></div><div id="rule"></div></div><div class="tr"><span id="lives"></span><span id="gold" class="num"></span><button id="menu" data-a="menu">Menu</button></div>
+<div id="bar"><div id="fill"></div><span class="num" id="goal"></span></div></header>
+<div id="srow"><div id="shelf" aria-label="Your trinkets"></div><div id="bag" aria-label="Your bag"></div></div>
+
+
+<section id="scene"><canvas id="cv" aria-hidden="true"></canvas><div id="slots" class="raft"></div><canvas id="fx" aria-hidden="true"></canvas><button id="potb" data-a="pot" aria-label="The pot. See how potions work"><span id="drops"></span></button><div id="big"></div><div id="pois" aria-hidden="true"></div></section>
+
+
+<div id="panel"><div id="tray"><h4><span id="fh"></span><button id="vw" data-a="vw"><i></i><i></i><i></i></button><span id="lim"></span><button class="btn alt" id="roll" data-a="roll"></button></h4><div id="stage"></div><div id="info" aria-live="polite"></div><button class="btn" id="go" data-a="go">Light the fire</button></div>
+<div id="live" class="hide"><div id="calc"><div id="pts"><small>Points</small><span class="num" id="pv">0</span></div>×<div id="mul"><small>Mult</small><span class="num" id="mv">1</span></div></div><div id="chain"></div><button class="btn alt" id="ff" data-a="ff">Skip to the end</button></div></div>
+
+
+
+<section id="visit" class="over"></section><section id="ws" class="over"></section><section id="end" class="over"></section><section id="title" class="over"></section><section id="sheet" class="over"></section>
+
+<div id="tut"><div id="ring"></div><div id="say" role="dialog" aria-label="Tutorial" aria-live="polite"></div></div>
+</div>
+
+<script src="engine.js?v=3.7-e22ff1b"></script>
+
+<script src="sdk.js?v=3.7-e22ff1b"></script><script src="game.js?v=3.7-e22ff1b"></script>
+</body></html>
