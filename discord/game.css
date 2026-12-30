@@ -57,7 +57,7 @@ img,canvas{image-rendering:pixelated}
 #spark{position:absolute;width:20px;height:20px;margin:-10px;background:#fff6c8;box-shadow:0 0 0 5px #ffd257,0 0 0 9px #f0672cb0,0 0 22px 14px #ff9a3c90;border-radius:4px;display:none;z-index:3;pointer-events:none}
 #big{position:absolute;left:25%;right:25%;top:27%;text-align:center;z-index:4;pointer-events:none;font:400 calc(30px*var(--tz,1))/.9 "Jersey 10",monospace;color:#fff;text-shadow:2px 2px 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
 .pop{position:absolute;z-index:5;font:400 calc(28px*var(--tz,1))/1 "Jersey 10",monospace;text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink);pointer-events:none;white-space:nowrap;transform:translateX(-50%);animation:up .7s steps(12) forwards}
-@keyframes up{0%{margin-top:10px}25%{margin-top:-10px}100%{margin-top:-24px;opacity:0}}
+@keyframes up{0%{transform:translate(-50%,10px)}25%{transform:translate(-50%,-10px)}100%{transform:translate(-50%,-24px);opacity:0}}
 .shake{animation:sh .3s steps(6)}@keyframes sh{20%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}80%{transform:translate(-3px,-2px)}}
 
 
@@ -454,5 +454,8 @@ body.dk.t #app{display:block;padding:0;background:#1a0a16}body.dk.t #scene{inset
 .dk #install,.dk #update{position:fixed;left:3.6vw;right:auto;top:auto;bottom:1.7rem;width:17.5rem;transform:none;z-index:30;margin:0}body.dk:not(.t) #install{display:none}body.dk:not(.t) #update{left:50%;transform:translateX(-50%);bottom:auto;top:1.2rem;width:24rem}
 .dk .signs{transform:translateY(-46%)}
 @media(min-width:900px) and (max-aspect-ratio:4/3){.dk #app{grid-template-columns:18rem minmax(0,1fr) 24rem}}
+
+/* a computer paints a lot of dots, so keep each change to its own corner */
+.dk #top,.dk #panel,.dk #shelf,.dk #bag,.dk #calc div,.dk #chain,.dk #big{contain:layout style}.dk .raft .card>img,.dk .raft .card .rn img,.dk #shelf img{filter:none}.dk .pop,.dk #ghost{will-change:transform}
 
 body.dsc{padding:var(--discord-safe-area-inset-top,env(safe-area-inset-top,0)) var(--discord-safe-area-inset-right,env(safe-area-inset-right,0)) var(--discord-safe-area-inset-bottom,env(safe-area-inset-bottom,0)) var(--discord-safe-area-inset-left,env(safe-area-inset-left,0))}.dsc #ways [data-w=google]{display:none}

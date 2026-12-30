@@ -3,7 +3,7 @@
 <title>Overbrew</title>
 <meta name="claude:search" content="Overbrew is a pixel art roguelike deckbuilder about alchemy. The player builds a loop of cards, sticks runes on them and collects trinkets, then lights the fire and watches a ladle stir round the loop. Cards set each other off and drip into the cauldron, where the mix brews potions that feed back into the loop. Turn based, plays on a phone, with a guided hands-on tutorial, in a candlelit potion shop. For people who like Balatro or The Loopler.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="4.0-ed0fc74"><meta name="description" content="Build a loop of cards, brew potions and set off huge chain reactions. A pixel art roguelike deckbuilder.">
+<meta name="app-version" content="4.1-44d9685"><meta name="description" content="Build a loop of cards, brew potions and set off huge chain reactions. A pixel art roguelike deckbuilder.">
 <meta name="theme-color" content="#4d2816"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Overbrew">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192-63e45a7d.png"><link rel="apple-touch-icon" href="icon-192-63e45a7d.png">
 <style>body{padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);overscroll-behavior:none}.appchip{position:absolute!important;top:10px;right:12px;z-index:40;min-height:40px!important;padding:4px 14px 9px!important;font-size:16px!important}body.t #app>.appchip{visibility:visible!important}body:not(.t) #install{display:none}</style>
@@ -69,7 +69,7 @@ img,canvas{image-rendering:pixelated}
 #spark{position:absolute;width:20px;height:20px;margin:-10px;background:#fff6c8;box-shadow:0 0 0 5px #ffd257,0 0 0 9px #f0672cb0,0 0 22px 14px #ff9a3c90;border-radius:4px;display:none;z-index:3;pointer-events:none}
 #big{position:absolute;left:25%;right:25%;top:27%;text-align:center;z-index:4;pointer-events:none;font:400 calc(30px*var(--tz,1))/.9 "Jersey 10",monospace;color:#fff;text-shadow:2px 2px 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
 .pop{position:absolute;z-index:5;font:400 calc(28px*var(--tz,1))/1 "Jersey 10",monospace;text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink);pointer-events:none;white-space:nowrap;transform:translateX(-50%);animation:up .7s steps(12) forwards}
-@keyframes up{0%{margin-top:10px}25%{margin-top:-10px}100%{margin-top:-24px;opacity:0}}
+@keyframes up{0%{transform:translate(-50%,10px)}25%{transform:translate(-50%,-10px)}100%{transform:translate(-50%,-24px);opacity:0}}
 .shake{animation:sh .3s steps(6)}@keyframes sh{20%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}80%{transform:translate(-3px,-2px)}}
 </style>
 <section id="scene"><canvas id="cv" aria-hidden="true"></canvas><div id="slots" class="raft"></div><canvas id="fx" aria-hidden="true"></canvas><button id="potb" data-a="pot" aria-label="The pot. See how potions work"><span id="drops"></span></button><div id="big"></div><div id="pois" aria-hidden="true"></div></section>
@@ -472,6 +472,9 @@ body.dk.t #app{display:block;padding:0;background:#1a0a16}body.dk.t #scene{inset
 .dk #install,.dk #update{position:fixed;left:3.6vw;right:auto;top:auto;bottom:1.7rem;width:17.5rem;transform:none;z-index:30;margin:0}body.dk:not(.t) #install{display:none}body.dk:not(.t) #update{left:50%;transform:translateX(-50%);bottom:auto;top:1.2rem;width:24rem}
 .dk .signs{transform:translateY(-46%)}
 @media(min-width:900px) and (max-aspect-ratio:4/3){.dk #app{grid-template-columns:18rem minmax(0,1fr) 24rem}}
+
+/* a computer paints a lot of dots, so keep each change to its own corner */
+.dk #top,.dk #panel,.dk #shelf,.dk #bag,.dk #calc div,.dk #chain,.dk #big{contain:layout style}.dk .raft .card>img,.dk .raft .card .rn img,.dk #shelf img{filter:none}.dk .pop,.dk #ghost{will-change:transform}
 </style>
 <div id="tut"><div id="ring"></div><div id="say" role="dialog" aria-label="Tutorial" aria-live="polite"></div></div>
 </div>
@@ -1611,7 +1614,7 @@ const setOf={cards:CARD,runes:RUNE,trs:TRK},priceOf=(k,id)=>cost(G,k,id);
 function can(i){if(!sel||(i<100&&i>=G.open)||G.draft)return false;const c=cardAt(i);
  if(sel.k==='cards')return true;if(sel.k==='pouch')return!!c&&c.rn.length<3;if(sel.k==='runes')return(c?c.rn.length<3:i>99)&&G.coins>=priceOf('runes',G.shop.runes[sel.i].id);return !G.draft&&sel.k==='slot'&&i!==sel.i}
 function goal(s,q){$('goal').textContent=`${fmt(s)} / ${fmt(q)}`;$('fill').style.width=Math.min(100,s/q*100)+'%';$('fill').style.setProperty('--gp',Math.min(1,s/q))}
-function slots(){if(DK())dkTip();const fc=G.phase==='build'&&!busy?focus_():null,lk=fc!=null?linksOf(fc):[],th_=sel?.k==='tr'&&G.tr[sel.i]?trinketHits(G.tr[sel.i].id):[];$('slots').classList.toggle('mv',sel?.k==='slot');setAims();$('slots').innerHTML=AT.slice(0,G.open).map((p,i)=>{const c=G.loop[i],a=`data-a="slot" data-i="${i}"`;
+function slots(){rects.clear();szD=1;if(DK())dkTip();const fc=G.phase==='build'&&!busy?focus_():null,lk=fc!=null?linksOf(fc):[],th_=sel?.k==='tr'&&G.tr[sel.i]?trinketHits(G.tr[sel.i].id):[];$('slots').classList.toggle('mv',sel?.k==='slot');setAims();$('slots').innerHTML=AT.slice(0,G.open).map((p,i)=>{const c=G.loop[i],a=`data-a="slot" data-i="${i}"`;
  return`<button class="slot ${c?'full':''} ${can(i)?'can':''} ${sel?.k==='slot'&&sel.i===i||fc===i?'on':''} ${lk.some(o=>o.to===i)?'lkd':th_.includes(i)?'lkd':''}" ${(o=>o?`style="--lk:${LK[o.k][1]}"`:'')(lk.find(o=>o.to===i))} ${a} aria-label="${c?CARD[c.id].n+(blocked(G,i)?', blocked by the boss':''):'Empty space'}">${c?face(c)+(blocked(G,i)?'<span class="blk">Blocked</span>':'')+(o=>o?`<span class="tg">${LK[o.k][0]}</span>`:'')(lk.find(o=>o.to===i)):`<span>${i+1}</span>`}</button>`}).join('');size();placeSlots()}
 function shelf(){$('shelf').innerHTML=G.tr.map((t,i)=>`<button data-a="tr" data-i="${i}" class="${sel?.k==='tr'&&sel.i===i?'on':''}" aria-label="${TRK[t.id].n}">${pic(t.id)}${t.n>1?`<span class="ct">${t.n}</span>`:''}</button>`).join('')||'<p>Trinkets go here</p>';
  $('bag').innerHTML=`<button class="sat ${sel?.k==='runes'&&can(100+G.bag.length)?'can':''}" data-a="pouch" aria-label="Your bag, ${(G.pouch||[]).length} spare runes">${pic('satchel')}${G.pouch?.length?`<span class="ct">${G.pouch.length}</span>`:''}</button>`+G.bag.map((c,j)=>`<button data-a="slot" data-i="${100+j}" class="${c?'full':''} ${can(100+j)?'can':''} ${sel?.k==='slot'&&sel.i===100+j?'on':''}" ${c?`style="--f:var(--${CARD[c.id].f})"`:''} aria-label="Bag: ${c?CARD[c.id].n:'empty'}">${c?pic(c.id)+(c.n>1?`<span class="ct">${c.n}</span>`:'')+(c.rn.length?'<span class="rd"></span>':''):''}</button>`).join('')}
@@ -1703,7 +1706,7 @@ function sheet(t,body,foot=''){if(DK()){body=clicky(body);foot=clicky(foot)}$('s
 const shut=()=>$('sheet').classList.remove('on');
 const HOW=`<div class="lines"><p>Your cards sit in a loop. When you press Brew, a ladle stirs round it, setting off every card it passes. You start with three laps. Nights 3, 5 and 7 add one each, and so do some items. You don't do anything during a brew. The game is in what you build.</p><p>Cards add <b>points</b> and <b>mult</b>, which keep growing for the whole brew. At the end of every lap, points × mult is added to your score.</p><p>Every card that goes off also <b>drips into the pot</b>. Six drops make a potion, and the mix decides which. Ember makes Dragonfire for mult, Tide makes Deep tonic for points, Root makes Wildgrowth, which sets off your first card, Moon makes Moonshine, which multiplies, and a real mix makes a Strange brew. Tap the pot any time to check.</p><p>Cards can <b>set each other off</b>, so where you put them matters. Every ${CAP} reactions in one chain, the pot <b>overbrews</b> and doubles your mult, once per lap for each mark. Your <b>chain limit</b> is how long a chain can get before it breaks. It starts at ${CAP}, grows by 5 every night, and items raise it.</p><p>Some runes and cards work by <b>chance</b>. Stack the same rune on one card for better odds, and look for lucky items. Past 100% it always works, and sometimes works twice.</p><p>A <b>× bonus</b> is at full strength the first ${FADE} times it goes off in a brew, then it slowly fades. Every card, rune and trinket keeps its own count, so a few different × bonuses beat one on repeat.</p><p><b>Cards</b>: take one free before every brew. Put it on a matching card to stack them.<br><b>Runes</b>: stick up to three on a card.<br><b>Trinkets</b>: work on everything, and matching ones stack.<br><b>Bag</b>: holds three spare cards. Swap them in when a boss blocks what you have. Runes from cards you sell wait here too.<br><b>Rarity</b>: one bronze gem is common, two silver are uncommon, three gold are rare.<br>A rune costs 1 more coin for every copy you already have.<br>The market sells runes and trinkets. It opens at the start of every night, and again if you miss a target.</p><p>Miss a target and you lose a candle, then try that target again. Lose all three and it's over. Every third brew is a boss with a nasty rule. Beat eight nights to win, and you unlock a hotter, harder version.</p><p>Each night is a road on the <b>map</b>: two stops, a brew, a stop, a brew, a stop, then a boss. Roads split and join, and some spots only have one way on, so look ahead before you pick where to start. Faces are people you can visit. Red spots have a catch, and tell you what it is before you go. Some brews have a twist. A grudge match is twice as hard and pays a good trinket. At the end you choose which boss to face.</p><p><b>Venom</b> cards build poison. At the end of every lap, poison gives that much mult, and it stays. <b>Frost</b> cards like quiet turns, when the ladle hits a card and nothing else goes off.</p><p>A lit door on the map means somebody is home. Hear them out, then pick what to do.</p><p>The <b>daily brew</b> deals everyone the same cards and gives you one try a day.</p><p>Every run earns XP. Each level unlocks new items, and some unlock a new pot. You also earn glimmer to improve your pot's parts in the <b>workshop</b>.</p></div>`;
 const POTS=Object.fromEntries(Object.values(POT).map(p=>[p.pic,p]));
-const VER='4.0';
+const VER='4.1';
 // plain text a tester can paste into a message
 const report=()=>{const g=G,L=g.loop.slice(0,g.open).map((c,i)=>`${i+1}. ${c?CARD[c.id].n+(c.n>1?' x'+c.n:'')+(c.rn.length?' ['+c.rn.map(k=>RUNE[k].n).join(', ')+']':''):'empty'}`);
  return[`Overbrew test ${VER}${g.daily?', daily '+g.daily:''}`,`Night ${g.night}, brew ${g.rd+1}${g.heat?', heat '+g.heat:''}${g.phase==='build'?'':', '+(g.phase==='won'?'won':'game over')}, ${s_(g.candles,'candle')} left`,...(rule(g).n?[`${g.rd===2?'Boss':'Twist'}: ${rule(g).n} (${rule(g).d})`]:[]),`Target ${fmt(quota(g))}, last brew ${g.last==null?'none':fmt(g.last)}, best ${fmt(g.best)}`,`Chain limit ${limitOf(g)}, luck +${Math.round(100*luckOf(g))}%`,'Loop:',...L,'Trinkets: '+(g.tr.map(t=>TRK[t.id].n+(t.n>1?' x'+t.n:'')).join(', ')||'none'),`Bag: ${(g.bag||[]).filter(Boolean).map(c=>CARD[c.id].n+(c.n>1?' x'+c.n:'')).join(', ')||'empty'}`,...(g.pouch?.length?[`Spare runes: ${g.pouch.map(k=>RUNE[k].n).join(', ')}`]:[]),`Pot: ${POTS_[g.pot||'iron'].n}, level ${levelOf(M.xp).l}`,'What I thought: '].join('\n')};
@@ -1735,7 +1738,9 @@ function records(){const r=opt.rec||{},ds=Object.keys(opt.daily||{}).sort().reve
 
 /* ---------- The brew plays itself ---------- */
 const COL={p:'#ffc163',m:'#ff8fbb',x:'#fff27a',y:'#ffd9a0',1:'#ffffff',v:'#d9f06a'};
-function pop(el,t,c,k=0){const box=$('app'),b=box.getBoundingClientRect(),a=el.getBoundingClientRect();if(box.querySelectorAll('.pop').length>12)return;let ox=0,oy=0;if(el.classList.contains('slot')){const s=$('scene').getBoundingClientRect(),dx=s.left+s.width/2-a.left-a.width/2,dy=s.top+s.height/2-a.top-a.height/2,d=Math.hypot(dx,dy)||1;ox=dx/d*a.width*.8;oy=dy/d*a.width*.8}const d=document.createElement('div');d.className='pop';d.textContent=t;d.style.cssText=`left:${Math.max(40,Math.min(b.width-40,a.left-b.left+a.width/2+ox))}px;top:${a.top-b.top+a.height*.3+oy+k*19}px;color:${c}`;box.append(d);setTimeout(()=>d.remove(),700)}
+// where things are hardly changes while a brew runs, so it is only looked up twice a second
+let pops=0,rT=0;const rects=new Map(),rOf=e=>{const n=performance.now();if(n-rT>500){rT=n;rects.clear()}let r=rects.get(e);if(!r)rects.set(e,r=e.getBoundingClientRect());return r};addEventListener('resize',()=>rects.clear());
+function pop(el,t,c,k=0){if(pops>12)return;const box=$('app'),b=rOf(box),a=rOf(el);let ox=0,oy=0;if(el.classList.contains('slot')){const s=rOf($('scene')),dx=s.left+s.width/2-a.left-a.width/2,dy=s.top+s.height/2-a.top-a.height/2,d=Math.hypot(dx,dy)||1;ox=dx/d*a.width*.8;oy=dy/d*a.width*.8}const d=document.createElement('div');d.className='pop';d.textContent=t;d.style.cssText=`left:${Math.max(40,Math.min(b.width-40,a.left-b.left+a.width/2+ox))}px;top:${a.top-b.top+a.height*.3+oy+k*19}px;color:${c}`;box.append(d);pops++;setTimeout(()=>{d.remove();pops--},700)}
 const sign=l=>typeof l[1]==='number'&&l[0].length===1?({x:'×',y:'×'}[l[0]]||'+')+fmt(l[1])+(l[0]==='y'?' pts':l[0]==='v'?' poison':''):l[0]==='coin'?'+1 coin':l[0];
 const kick=(el,z)=>{if(!calm)el?.firstElementChild?.animate?.([{transform:'none'},{transform:`scale(${z}) rotate(${Math.random()<.5?-5:5}deg)`},{transform:'none'}],{duration:260,easing:'steps(6)'})};
 const chainBreak=n=>{document.querySelector('.brk')?.remove();const d=document.createElement('div');d.className='brk';d.innerHTML=`Chain break!<small>Limit ${n}</small>`;$('scene').append(d);setTimeout(()=>d.remove(),1100)};
@@ -2310,9 +2315,9 @@ var DKK=1;function DK(){return(DK.q??=matchMedia('(min-width:900px) and (min-hei
 function dkScale(){const on=DK();DKK=on?Math.max(.66,Math.min(2.4,innerWidth/1600,innerHeight/860)):1;document.documentElement.style.fontSize=on?16*DKK+'px':'';window.__dk=on?DKK*1.1:0;window.__tzf?.()}
 function clicky(t){return String(t??'').replace(/\bTap\b/g,'Click').replace(/\btap\b/g,'click').replace(/\btapping\b/g,'clicking').replace(/\btapped\b/g,'clicked')}
 // the space between the panels, where the pot goes
-function dkBox(){const s=$('scene').getBoundingClientRect(),q=id=>$(id).getBoundingClientRect(),a=q('top'),b=q('panel'),c=q('shelf'),d=q('bag');return[a.right-s.left+6,c.bottom-s.top+6,b.left-s.left-6,d.top-s.top-6]}
+function dkBox(){const a=$('top'),b=$('panel'),c=$('shelf'),d=$('bag');return[a.offsetLeft+a.offsetWidth+6,c.offsetTop+c.offsetHeight+6,b.offsetLeft-6,d.offsetTop-6]} // not getBoundingClientRect: the table shakes, and the pot must not be built again for that
 // parts of the page that sit somewhere else on a computer
-function dkMode(){const on=DK();document.body.classList.toggle('dk',on);dkScale();key='';$('bossb')?.remove();
+function dkMode(){const on=DK();document.body.classList.toggle('dk',on);dkScale();key='';szD=1;$('bossb')?.remove();
  if(on){if(!$('dside')){const e=document.createElement('div');e.id='dside';e.innerHTML='<div id="dboss"></div><div id="dstat"></div><div id="dbtn"></div>';$('top').append(e)}$('dside').before($('calc'))}
  else{$('live').prepend($('calc'));$('dside')?.remove();dkTip()}}
 function dkSide(){const l=luckOf(G),R=rule(G);$('dstat').innerHTML=[['laps','Laps',lapsOf(G),'How many times the ladle goes round your loop in one brew.'],['chain','Chain limit',limitOf(G),'How many cards can set each other off in one chain before it is cut short.'],['luck','Luck',l?`+${Math.round(100*l)}%`:'0%','Makes every chance on your cards, runes and trinkets that much better.'],...(G.last?[['last','Last brew',fmt(G.last),'What your last brew scored.'],['best','Best brew',fmt(G.best||0),'The biggest brew of this run.']]:[])].map(a=>`<div data-tip="${a[3]}" data-tn="${a[1]}"><span>${a[1]}</span><b>${a[2]}</b></div>`).join('');
@@ -2380,7 +2385,7 @@ const METAL={iron:['#7b7190',.6],copper:['#d07a40',1],glass:['#7fd6da',1.3],clay
 const GAP=18,cauld=()=>{if(T_()&&DK()){const h=Math.max(40,Math.min(112,H*.34,W*.17))|0;return{h,rx:Math.round(h*.74)}}if(T_()){const h=Math.max(24,Math.min(69,H*.345,W*.41,H-12-GAP-TE-W*.05))|0;return{h,rx:Math.round(Math.max(h*.72,Math.min(29,W*.19)))}}const h=Math.max(20,Math.min(62,Math.round(H*.29)));return{h,rx:Math.min(Math.round(h*.76),Math.round(W*.19))}};
 // half width of the pot at t (0 under the rim, 1 at the bottom), and the size of its mouth
 const prof=t=>t<.42?.84+.16*Math.sin(t/.42*1.571):Math.sqrt(Math.max(0,1-((t-.42)/.58)**2.3)),prof_=(d,rx)=>{let a=.42,b=1;const k=Math.abs(d)/rx;if(k>=1)return 0;for(let i=0;i<9;i++){const m=(a+b)/2;prof(m)>k?a=m:b=m}return a},mouth_=rx=>({ox:Math.round(rx*.97),oy:Math.max(4,Math.round(rx*.17)),ix:Math.round(rx*.97)-Math.max(3,Math.round(rx*.09)),iy:Math.max(3,Math.round(rx*.17)-2),lt:Math.max(2,Math.round(rx*.09))});
-function size(){const s=$('scene'),cw=s.clientWidth,ch=s.clientHeight,u=DK()?Math.max(2,Math.min(7,Math.round(ch/300))):Math.max(2,Math.min(4,Math.ceil(ch/300))),w=Math.ceil(cw/u),h=Math.ceil(ch/u),k=[w,h,view==='title',potId(),DK()&&!T_()?dkBox().map(v=>Math.round(v/u)):''].join();if(!cw||!ch||k===key)return;key=k;U=u;W=cv.width=w;H=cv.height=h;T_()?back():backPot()}
+function size(){const s=$('scene'),cw=s.clientWidth,ch=s.clientHeight,u=DK()?Math.max(2,Math.min(7,Math.round(ch/300))):Math.max(2,Math.min(4,Math.ceil(ch/300))),w=Math.ceil(cw/u),h=Math.ceil(ch/u),k=[w,h,view==='title',potId(),DK()&&!T_()?dkBox().map(v=>Math.round(v/u)):''].join();if(!cw||!ch||k===key)return;key=k;U=u;W=cv.width=w;H=cv.height=h;T_()?back():backPot();bgs.pot=!T_()}
 // where the name ends, so nothing on the wall hides behind it
 const titleEnd=()=>{if(DK())return 0;const e=document.querySelector('#title h1');if(!e||!U)return 0;const a=e.getBoundingClientRect(),c=cv.getBoundingClientRect();const p=document.querySelector('#title p'),d=p&&p.offsetHeight?p.getBoundingClientRect().bottom:0;return a.width<c.width*.6?0:(Math.max(a.bottom+6*U,d)-c.top)/U};
 function back(){TE=titleEnd();const b=lit(W,H),f=floor(),big=T_(),cx=Math.round(W/2),{h,rx}=cauld(),fy=f+10,cy=Math.round(fy-GAP-h/2),lamps=[],herbs=[],bottles=[];
@@ -2472,8 +2477,8 @@ function flames(cv_,N,tall,wide,m,sd,t){const{w,h}=fire,q=cv_.getContext('2d',{w
   for(let k=0;k<ht;k++){const v=k/ht,y=h-1-k,c=bx+Math.sin(t*.19-v*3.6+ph)*v*3.4-u*v*wide*.16,hw=wb*Math.pow(1-v,.62)*(.66+.46*Math.sin(Math.min(1,v*2.4)*3.14))*Math.min(1,.45+v*5);for(let x=Math.max(0,Math.ceil(c-hw));x<=Math.min(w-1,c+hw);x++){const z=(1-((x-c)/hw)**2)*(1.12-v*.86);if(z>E[y*w+x])E[y*w+x]=z}}}
  for(let j=0,i=0;j<h;j++)for(let x=0;x<w;x++,i++){const z=E[i],o=i*4;if(z<.1||m&&m[i]){D[o+3]=0;continue}const p=HEAT[Math.min(5,Math.floor(z*5.4+(BAY[(j&3)*4+(x&3)]-.5)*.45))]||HEAT[0];D[o]=p[0];D[o+1]=p[1];D[o+2]=p[2];D[o+3]=z<.2?185:255}q.putImageData(I,0,0)}
 function burn(){const hot=boom>0,{w,h}=fire,rx=w/2.1;flames(fire.b,7,h*(hot?1:.8),rx*(hot?.8:.52),fire.m,1,T);flames(fire.f,5,hot?30:15,rx*.33,fire.n,5,T*1.13)}
-let SUB=0,fxOn=1;
-function frame(){if(!SUB)T++;size();if(!W||!bgs.length)return;if(!T_())return framePot();const f=floor(),fy=f+10,cx=Math.round(W/2),{h,rx}=cauld(),ty=Math.round(fy-GAP-h),hot=boom>0;
+let fxOn=1,szD=1;addEventListener('resize',()=>szD=1);
+function frame(){if(szD||T%20===0||bgs.pot!==!T_()){szD=0;size()}if(!W||!bgs.length)return;if(!T_())return framePot();T++;const f=floor(),fy=f+10,cx=Math.round(W/2),{h,rx}=cauld(),ty=Math.round(fy-GAP-h),hot=boom>0;
  const bg_=bgs[hot?3:calm?0:[0,1,0,2,0,0,1,2][(T>>2)%8]];X.drawImage(bg_,0,0);if(den)denBack(bg_);
  for(let i=0;i<3;i++)liq[i]+=(want[i]-liq[i])*.12;const v=liq.map(Math.round),L=`rgb(${v})`,LL=`rgb(${mix(v,'#ffffff',.5).map(Math.round)})`,LD=`rgb(${mix(v,'#1c0a1c',.45).map(Math.round)})`;
  // the brew lights up the wall behind it
@@ -2496,7 +2501,7 @@ function frame(){if(!SUB)T++;size();if(!W||!bgs.length)return;if(!T_())return fr
  if(hot){boom--;for(let i=0;i<4;i++)parts.push({x:cx+(Math.random()-.5)*rx*1.4,y:ty,vx:(Math.random()-.5)*4.2,vy:-2.8-Math.random()*3.4,l:36,c:[L,LL,'#ffd257','#fff6e0'][(i+T)%4],s:1+i%3,g:.13})}
  parts=parts.filter(p=>p.l-->0).slice(-320);for(const p of parts){p.x+=p.vx;p.y+=p.vy;if(p.st)continue;p.vy+=p.g||0;if(p.d){disc(X,p.x,p.y,2,2,p.c);R(X,p.x-1,p.y-1,1,1,'#fff')}else R(X,p.x,p.y,p.s,p.s,p.c)}if(den)denFront()}
 /* ---------- The game screen: looking straight down into the pot. Your loop floats in a ring and a ladle stirs past it ---------- */
-let geo=null,lad={u:0,a:0,b:0,t0:0,d:1,on:0},rips=[],zaps=[],ph=0,liqC=null;const BC={},fx=$('fx'),FX=fx.getContext('2d',{willReadFrequently:true});
+let geo=null,lad={u:0,a:0,b:0,t0:0,d:1,on:0},rips=[],zaps=[],ph=0,liqC=null;const BC={},fx=$('fx'),FX_=fx.getContext('2d',{willReadFrequently:true});
 const ell=(q,x,y,rx,ry,c)=>{q.fillStyle=c;for(let j=-Math.ceil(ry);j<=ry;j++){const w=rx*Math.sqrt(Math.max(0,1-(j/(ry+.35))**2));q.fillRect(Math.round(x-w),Math.round(y+j),Math.round(w*2),1)}};
 // how many spaces the pot is showing
 const nS=()=>$('slots').children.length||5;
@@ -2524,15 +2529,29 @@ function backPot(){const id=key;geo=geom(W,H,U);fx.width=W;fx.height=H;if(BC[id]
  const sun={x:-.6,y:-.52,z:.6,c:[.3,.32,.46]};
  bgs=[1,.84,1.14,1.75].map(k=>b.render([.31,.26,.42],Array.from({length:8},(_,i)=>{const a=i/8*Math.PI*2+.4;return{x:cx+Math.cos(a)*(Rx+5),y:cy+Math.sin(a)*(Ry+5),z:7,r:20,c:[.85*k,.36*k,.1*k],soft:1}}).concat([{x:cx,y:cy,z:44,r:Math.max(ix,iy),c:[.4*k,.5*k,.32*k],soft:1}]),sun));
  // the liquid: work out each pixel's place in the swirl once
- const w=Math.floor(ix)*2+1,h=Math.floor(iy)*2+1,c=document.createElement('canvas');c.width=w;c.height=h;const n=w*h,A=new Float32Array(n),B=new Float32Array(n),D=new Uint8Array(n);
+ const w=Math.floor(ix)*2+1,h=Math.floor(iy)*2+1,n=w*h,A=new Float32Array(n),B=new Float32Array(n),D=new Uint8Array(n);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=(i-(w>>1))/ix*78,y=(j-(h>>1))/iy*78,d=Math.hypot(x,y),k=j*w+i;if(d<78.4){D[k]=1+Math.min(1,Math.floor(d/70));const an=Math.atan2(y,x);A[k]=an*3-Math.log(d+6)*5.5;B[k]=an*5+d*.16}}
- liqC={w,h,c,q:c.getContext('2d',{willReadFrequently:true}),A,B,D,I:new ImageData(w,h)};BC[id]={bgs,liqC};const ks=Object.keys(BC);if(ks.length>5)delete BC[ks[0]];placeSlots()}
+ const I=new ImageData(w,h),sp=new Int32Array(h*2);for(let j=0;j<h;j++){let a=0,e=w;while(a<w&&!D[j*w+a])a++;while(e>a&&!D[j*w+e-1])e--;sp[j*2]=a;sp[j*2+1]=e}
+ // the same pictures as plain numbers, ready to copy
+ bgs.b=bgs.map(c=>new Uint32Array(c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data.buffer));liqC={w,h,A,B,D,I,L:new Uint32Array(I.data.buffer),sp};BC[id]={bgs,liqC};const ks=Object.keys(BC);if(ks.length>5)delete BC[ks[0]];placeSlots()}
 const SINE=Float32Array.from({length:1024},(_,i)=>Math.sin(i/1024*Math.PI*2)),sn=v=>SINE[(v*162.97|0)&1023];
 let stirAt=null;
 const brewP=v=>[mix(v,'#1c0a1c',.5),mix(v,'#1c0a1c',.3),v,mix(v,'#ffffff',.28),mix(v,'#ffffff',.55)];
-function swirl(){const{w,h,A,B,D,I,q}=liqC,d=I.data,v=liq,P=brewP(v),S=stirAt,R2=S?S[2]*S[2]:1;
- for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k++){if(!D[k])continue;let f=0;if(S){const e=1-((i-S[0])**2+(j-S[1])**2)/R2;if(e>0)f=e*e*S[3]} // the brew gets dragged along by the ladle
-  const z=sn(A[k]-ph*3+1000+f)+.5*sn(B[k]-ph*5+1000+f*1.6)+BAY[(j&3)*4+(i&3)]*.7-.35,p=P[D[k]>1?(z>1?2:z>.1?1:0):z>1.45?4:z>1.02?3:z>.05?2:z>-.8?1:0],o=k*4;d[o]=p[0];d[o+1]=p[1];d[o+2]=p[2];d[o+3]=255}q.putImageData(I,0,0)}
+/* Everything in the pot is drawn into plain memory and put on the screen in one go. That is many times quicker than
+ thousands of little drawing commands, above all on computers. It understands just enough of a canvas for what is drawn here */
+const pxC=new Map(),pxCol=c=>{let v=pxC.get(c);if(v===undefined){X.fillStyle='#000';X.fillStyle=c;const h=X.fillStyle,n=h[0]==='#'?parseInt(h.slice(1),16):(m=>m[1]<<16|m[2]<<8|m[3])(h.match(/(\d+), (\d+), (\d+)/));v=(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0;if(pxC.size>3000)pxC.clear();pxC.set(c,v)}return v};
+class Px{constructor(q){this.q=q;this.w=this.h=0;this.a=1;this.f=0}
+ size(w,h){if(this.w===w&&this.h===h)return;this.w=w;this.h=h;this.I=new ImageData(w,h);this.b=new Uint32Array(this.I.data.buffer)}
+ set fillStyle(c){this.f=pxCol(c)}set globalAlpha(a){this.a=a}
+ clearRect(){this.b.fill(0)}
+ fillRect(x,y,w,h){let x0=Math.round(x),y0=Math.round(y),x1=x0+Math.max(1,Math.round(w)),y1=y0+Math.max(1,Math.round(h));if(x0<0)x0=0;if(y0<0)y0=0;if(x1>this.w)x1=this.w;if(y1>this.h)y1=this.h;if(x0>=x1||y0>=y1||this.a<=0)return;const b=this.b,W=this.w,f=this.f;
+  if(this.a>=1){for(let j=y0;j<y1;j++)for(let k=j*W+x0,e=j*W+x1;k<e;k++)b[k]=f;return}
+  const A=this.a*256|0,N=256-A,fr=(f&255)*A,fg=(f>>8&255)*A,fb=(f>>16&255)*A;for(let j=y0;j<y1;j++)for(let k=j*W+x0,e=j*W+x1;k<e;k++){const d=b[k];b[k]=d>>>24?(255<<24|((d>>16&255)*N+fb>>8)<<16|((d>>8&255)*N+fg>>8)<<8|(d&255)*N+fr>>8)>>>0:((A>255?255:A)<<24|f&0xffffff)>>>0}}
+ show(){this.q.putImageData(this.I,0,0)}}
+const PX=new Px(X),rgb32=p=>(255<<24|Math.round(p[2])<<16|Math.round(p[1])<<8|Math.round(p[0]))>>>0;
+function swirl(){const{w,h,A,B,D,L,sp}=liqC,P=brewP(liq).map(rgb32),S=stirAt,R2=S?S[2]*S[2]:1,p3=1000-ph*3,p5=1000-ph*5;
+ for(let j=0;j<h;j++){const e_=sp[j*2+1],dy=S?(j-S[1])**2:0,by=(j&3)*4,near=S&&dy<R2;for(let i=sp[j*2],k=j*w+i;i<e_;i++,k++){let f=0;if(near){const e=1-((i-S[0])**2+dy)/R2;if(e>0)f=e*e*S[3]} // the brew gets dragged along by the ladle
+  const z=SINE[((A[k]+p3+f)*162.97|0)&1023]+.5*SINE[((B[k]+p5+f*1.6)*162.97|0)&1023]+BAY[by+(i&3)]*.7-.35;L[k]=P[D[k]>1?(z>1?2:z>.1?1:0):z>1.45?4:z>1.02?3:z>.05?2:z>-.8?1:0]}}}
 /* The bowl of the ladle, worked out dot by dot: a round lip, a wall going down, and brew sitting at the bottom.
  hx,hy: which way the handle goes. dip: how much of it is under the brew, 1 when stirring and 0 when lifted under a card */
 const WOOD=['#2e1610','#552d18','#844f28','#b57a40','#dba566','#f6cf94'].map(hex),spoon=document.createElement('canvas'),spQ=spoon.getContext('2d',{willReadFrequently:true});let spI=null;
@@ -2550,10 +2569,10 @@ function drawBowl(x,y,bw,bh,hx,hy,dip,now){const m=5,w=Math.ceil(bw)*2+m*2+1,h=M
   // under the brew it takes on the color of the brew
   const al=a*hx+b*hy,s=line+al+(a*hy-b*hx)**2*.16,gx=lx+i,gy=ly+j;if(s<0&&gx>=0&&gy>=0&&gx<lw&&gy<lh){const p=(gy*lw+gx)*4;if(LQ[p+3]){const k=d>1?(s<-.5?1:.8):Math.min(.86,.52+Math.floor(-s*4)*.12),foam=s>-.1&&d<1.02&&d>.78;c=foam?P[4]:[0,1,2].map(n=>c[n]*(1-k)+LQ[p+n]*k)}}
   D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}
- spQ.putImageData(spI,0,0);X.drawImage(spoon,X0,Y0)}
+ const S32=spI.b32??=new Uint32Array(D.buffer),b=PX.b;for(let j=0;j<h;j++){const y=Y0+j;if(y<0||y>=H)continue;for(let i=0;i<w;i++){const x=X0+i,v=S32[j*w+i];if(v&&x>=0&&x<W)b[y*W+x]=v}}}
 /* The handle, thicker the closer it comes to you */
 function drawHandle(x,y,dx,dy,from,len){const st=Math.abs(dy)>Math.abs(dx),M=st?Math.abs(dy):Math.abs(dx),px=st?1/M:0,py=st?0:1/M;
- const lay=(ox,oy,al,f)=>{X.globalAlpha=al;for(let k=from;k<len;k+=1/M){const w=(3.6+k/len*3)*(k<from+3?.8:1),X_=Math.round(x+dx*k+ox),Y_=Math.round(y+dy*k+oy);f(X_,Y_,w,k)}X.globalAlpha=1},bar=(X_,Y_,a,b,c)=>{X.fillStyle=c;const n=Math.max(1,Math.round((b-a)));st?X.fillRect(Math.round(X_+a),Y_,n,1):X.fillRect(X_,Math.round(Y_+a),1,n)};
+ const lay=(ox,oy,al,f)=>{PX.globalAlpha=al;for(let k=from;k<len;k+=1/M){const w=(3.6+k/len*3)*(k<from+3?.8:1),X_=Math.round(x+dx*k+ox),Y_=Math.round(y+dy*k+oy);if(X_<-12||Y_<-12||X_>W+12||Y_>H+12)break;f(X_,Y_,w,k)}PX.globalAlpha=1},bar=(X_,Y_,a,b,c)=>{PX.fillStyle=c;const n=Math.max(1,Math.round((b-a)));st?PX.fillRect(Math.round(X_+a),Y_,n,1):PX.fillRect(X_,Math.round(Y_+a),1,n)};
  lay(4,6,.3,(X_,Y_,w)=>bar(X_,Y_,-w/2*px-w/2*py,w/2*px+w/2*py,'#12060f'));
  lay(0,0,1,(X_,Y_,w,k)=>{const h=w/2*(px||py);bar(X_,Y_,-h-1,h+1,'#1a0a14');bar(X_,Y_,-h,h,'#8a5329');bar(X_,Y_,-h,h*.45,hash(Math.floor(k/7),3)>.8?'#a86c38':'#ba7f44');bar(X_,Y_,-h,-h*.35,'#e6b274')})}
 // the ladle heads for slot i, the short way round
@@ -2564,35 +2583,43 @@ let ladK={a:0,b:0,t0:0,d:1};const ladKv=t=>{const p=Math.min(1,(t-ladK.t0)/ladK.
 function ladMix(b,d){if(ladK.b===b)return;const n=performance.now();ladK={a:ladKv(n),b,t0:n,d};if(b)lad.a=lad.b=null}
 let ladBack=0;const ladU=t=>lad.a+(lad.b-lad.a)*Math.min(1,(t-lad.t0)/lad.d);
 const rip=(i,c)=>{if(rips.length<14)rips.push({i,c,l:14})},zap=(a,b,c)=>{if(zaps.length<5&&a!==b)zaps.push({a,b,c,l:9,s:Math.random()*99|0})};
+let FR=0,DT=1,swT=-1,swL=null;const FX=new Px(FX_);
+/* One tick of the clock, 30 a second however fast or slow the pictures come. A slow computer shows fewer pictures, but nothing falls behind */
+function tickPot(){T++;for(let i=0;i<3;i++)liq[i]+=(want[i]-liq[i])*.12;rips=rips.filter(r=>r.l-->0);zaps=zaps.filter(z=>z.l-->0);
+ if(boom>0){boom--;if(geo&&!calm){const{cx,cy,ix,iy}=geo,v=liq.map(Math.round),c=[`rgb(${mix(v,'#ffffff',.6).map(Math.round)})`,`rgb(${mix(v,'#ffffff',.22).map(Math.round)})`,'#ffd257','#fff6e0'];for(let i=0;i<4;i++){const a=Math.random()*6.283,s=1.6+Math.random()*2.6;parts.push({x:cx+Math.cos(a)*ix*.4,y:cy+Math.sin(a)*iy*.4,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:30,c:c[(i+T)%4],s:1+i%3})}}}
+ parts=parts.filter(p=>p.l-->0).slice(-320);for(const p of parts){p.x+=p.vx;p.y+=p.vy;if(!p.d&&!p.st){p.vx*=.95;p.vy*=.95}}}
 function framePot(){const{cx,cy,Rx,Ry,ix,iy,th}=geo,hot=boom>0,now=performance.now(),u=ladU(now),busy_=lad.on;
- X.drawImage(bgs[hot?3:calm?0:[0,1,0,2,0,0,1,2][(T>>2)%8]],0,0);if(!SUB)for(let i=0;i<3;i++)liq[i]+=(want[i]-liq[i])*.12;const T1=T+(SUB?.5:0),half=DK()&&weak<40?.5:1;
- if(!calm)ph+=(hot?.05:busy_?.028:.009)*half;if(DK()&&weak<40?!SUB:T%2||calm)swirl();X.drawImage(liqC.c,Math.round(cx-ix),Math.round(cy-iy));
+ const T1=T+FR;PX.size(W,H);PX.a=1;PX.b.set(bgs.b[hot?3:calm?0:[0,1,0,2,0,0,1,2][(T>>2)%8]]);
+ if(!calm)ph+=(hot?.05:busy_?.028:.009)*DT;if(swT!==T||swL!==liqC){swT=T;swL=liqC;swirl()}{const{w,h,L,sp}=liqC,x0=Math.round(cx-ix),y0=Math.round(cy-iy),b=PX.b;for(let j=0;j<h;j++){const a=sp[j*2],e=sp[j*2+1];if(e>a)b.set(L.subarray(j*w+a,j*w+e),(y0+j)*W+x0+a)}}
  const v=liq.map(Math.round),LL=`rgb(${mix(v,'#ffffff',.6).map(Math.round)})`,LD=`rgb(${mix(v,'#1c0a1c',.4).map(Math.round)})`,Lm=`rgb(${mix(v,'#ffffff',.22).map(Math.round)})`;
  // bubbles
- for(let i=0;i<(hot?20:9);i++){const t=((T1*(.008+i*.0011)+hash(i,3))%1),k=Math.floor(T1*(.008+i*.0011)+hash(i,3)),a=hash(i,k)*6.283,r=Math.sqrt(hash(k,i+7)),x=cx+Math.cos(a)*r*(ix-4),y=cy+Math.sin(a)*r*(iy-4);if(t<.8){const z=1+Math.round(t*(hot?4:2.6));ell(X,x,y,z+1,z+1,LD);ell(X,x,y,z,z,Lm);R(X,x-z+1,y-z+1,Math.max(1,z-1),1,LL)}else for(const[dx,dy]of[[-3,0],[3,0],[0,-3],[0,3]])R(X,x+dx,y+dy,1,1,LL)}
+ for(let i=0;i<(hot?20:9);i++){const t=((T1*(.008+i*.0011)+hash(i,3))%1),k=Math.floor(T1*(.008+i*.0011)+hash(i,3)),a=hash(i,k)*6.283,r=Math.sqrt(hash(k,i+7)),x=cx+Math.cos(a)*r*(ix-4),y=cy+Math.sin(a)*r*(iy-4);if(t<.8){const z=1+Math.round(t*(hot?4:2.6));ell(PX,x,y,z+1,z+1,LD);ell(PX,x,y,z,z,Lm);R(PX,x-z+1,y-z+1,Math.max(1,z-1),1,LL)}else for(const[dx,dy]of[[-3,0],[3,0],[0,-3],[0,3]])R(PX,x+dx,y+dy,1,1,LL)}
  // shadows of the rafts on the brew
- X.globalAlpha=.42;if(G)G.loop.forEach((c,i)=>{if(!c)return;const[x,y]=at(i);ell(X,x+1.5,y+2.5,th*.98,th*.96,'#12060f')});X.globalAlpha=1;
- if(!SUB)rips=rips.filter(r=>r.l-->0);for(const r of rips){const[x,y]=at(r.i),k=1-r.l/14,n=44;X.globalAlpha=1-k*.8;for(let i=0;i<n;i++){const a=i/n*6.283;R(X,x+Math.cos(a)*(th+k*th*.9),y+Math.sin(a)*(th+k*th*.8),2,2,r.c)}}X.globalAlpha=1;
+ PX.globalAlpha=.42;if(G)G.loop.forEach((c,i)=>{if(!c)return;const[x,y]=at(i);ell(PX,x+1.5,y+2.5,th*.98,th*.96,'#12060f')});PX.globalAlpha=1;
+ for(const r of rips){const[x,y]=at(r.i),k=1-r.l/14,n=44;PX.globalAlpha=1-k*.8;for(let i=0;i<n;i++){const a=i/n*6.283;R(PX,x+Math.cos(a)*(th+k*th*.9),y+Math.sin(a)*(th+k*th*.8),2,2,r.c)}}PX.globalAlpha=1;
  // where the ladle is, and which way its handle leans
  {const K=ladKv(now),st=calm?.6:now/1500,qx=cx+Math.cos(st)*ix*.3,qy=cy+Math.sin(st)*iy*.3,[lx,ly]=at(u),x=qx+(lx-qx)*K,y=qy+(ly-qy)*K,a0=Math.atan2(cy-Ry*1.9-qy,cx+Rx*.75-qx),a1=Math.atan2((ly-cy)/iy,(lx-cx)/ix)+.42,a=a0+Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0))*K,dx=Math.cos(a),dy=Math.sin(a),bw=th*(.86+.36*K),bh=th*(.8+.34*K);
   stirAt=calm?null:[x-Math.round(cx-ix),y-Math.round(cy-iy),bw*2.3,2.6*(1-K*.5)];
   // the wake: two ripples that spread out behind it, and the brew piling up in front
-  if(!calm&&K<.7){const f=1-K/.7,q=t=>[cx+Math.cos(t)*ix*.3,cy+Math.sin(t)*iy*.3];for(let i=3;i<40;i++){const t=st-i*.055,[wx,wy]=q(t),nx=Math.cos(t),ny=Math.sin(t),sp=bw*.72+i*.34+Math.sin(i*.5+T*.2)*.8,k=1-i/40;for(const z of[1,-.8]){if(wx+nx*sp*z<cx-ix+3||wx+nx*sp*z>cx+ix-3)continue;X.globalAlpha=k*.75*f;R(X,wx+nx*sp*z,wy+ny*sp*z,i<16?2:1,1,LL);X.globalAlpha=k*.4*f;R(X,wx+nx*(sp+1.6)*z,wy+ny*(sp+1.6)*z,2,1,LD)}}
-   for(const[r,al]of[[1.16,.75],[1.42,.35]])for(let i=-13;i<=13;i++){const t=st+Math.PI/2+i*.085;X.globalAlpha=al*f*(1-Math.abs(i)/15);R(X,x+Math.cos(t)*bw*r,y+Math.sin(t)*bh*r+1,2,1,LL)}X.globalAlpha=1}
+  if(!calm&&K<.7){const f=1-K/.7,q=t=>[cx+Math.cos(t)*ix*.3,cy+Math.sin(t)*iy*.3];for(let i=3;i<40;i++){const t=st-i*.055,[wx,wy]=q(t),nx=Math.cos(t),ny=Math.sin(t),sp=bw*.72+i*.34+Math.sin(i*.5+T*.2)*.8,k=1-i/40;for(const z of[1,-.8]){if(wx+nx*sp*z<cx-ix+3||wx+nx*sp*z>cx+ix-3)continue;PX.globalAlpha=k*.75*f;R(PX,wx+nx*sp*z,wy+ny*sp*z,i<16?2:1,1,LL);PX.globalAlpha=k*.4*f;R(PX,wx+nx*(sp+1.6)*z,wy+ny*(sp+1.6)*z,2,1,LD)}}
+   for(const[r,al]of[[1.16,.75],[1.42,.35]])for(let i=-13;i<=13;i++){const t=st+Math.PI/2+i*.085;PX.globalAlpha=al*f*(1-Math.abs(i)/15);R(PX,x+Math.cos(t)*bw*r,y+Math.sin(t)*bh*r+1,2,1,LL)}PX.globalAlpha=1}
   // its shadow on the brew, then the bowl, then the handle resting on the lip
-  X.globalAlpha=.3;ell(X,x+2,y+4+K*2,bw*1.04,bh*1.04,'#12060f');X.globalAlpha=1;drawBowl(x,y,bw,bh,dx,dy,1-K,now);drawHandle(x,y,dx,dy,bw*.86,Math.max(W,H)*1.1)}
+  PX.globalAlpha=.3;ell(PX,x+2,y+4+K*2,bw*1.04,bh*1.04,'#12060f');PX.globalAlpha=1;drawBowl(x,y,bw,bh,dx,dy,1-K,now);drawHandle(x,y,dx,dy,bw*.86,Math.max(W,H)*1.1)}
  // embers and flames peeking out from under the rim
- if(!calm)for(let i=0;i<(hot?44:26);i++){const a=i/(hot?44:26)*6.283+hash(i,2),f=(Math.sin(T1*.35+i*2.1)+Math.sin(T1*.21+i*1.3)+2)/4,l=(hot?8:4.4)*f;for(let k=0;k<l;k++)R(X,cx+Math.cos(a)*(Rx+1.5+k),cy+Math.sin(a)*(Ry+1.5+k),k<l*.4?2:1,k<l*.4?2:1,k<l*.35?'#ffd257':k<l*.7?'#f28a2c':'#b8321e')}
- if(hot&&!SUB){boom--;for(let i=0;i<4;i++){const a=Math.random()*6.283,s=1.6+Math.random()*2.6;parts.push({x:cx+Math.cos(a)*ix*.4,y:cy+Math.sin(a)*iy*.4,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:30,c:[LL,Lm,'#ffd257','#fff6e0'][(i+T)%4],s:1+i%3})}}
- if(!SUB)parts=parts.filter(p=>p.l-->0).slice(-320);for(const p of parts){p.x+=p.vx*half;p.y+=p.vy*half;if(p.st)continue;if(!SUB){p.vx*=p.d?1:.95;p.vy*=p.d?1:.95}if(p.d){disc(X,p.x,p.y,2,2,p.c);R(X,p.x-1,p.y-1,1,1,'#fff')}else R(X,p.x,p.y,p.s,p.s,p.c)}
+ if(!calm)for(let i=0;i<(hot?44:26);i++){const a=i/(hot?44:26)*6.283+hash(i,2),f=(Math.sin(T1*.35+i*2.1)+Math.sin(T1*.21+i*1.3)+2)/4,l=(hot?8:4.4)*f;for(let k=0;k<l;k++)R(PX,cx+Math.cos(a)*(Rx+1.5+k),cy+Math.sin(a)*(Ry+1.5+k),k<l*.4?2:1,k<l*.4?2:1,k<l*.35?'#ffd257':k<l*.7?'#f28a2c':'#b8321e')}
+ 
+ for(const p of parts){if(p.st)continue;const x=p.x+p.vx*FR,y=p.y+p.vy*FR;if(p.d){disc(PX,x,y,2,2,p.c);R(PX,x-1,y-1,1,1,'#fff')}else R(PX,x,y,p.s,p.s,p.c)}
+ PX.show();
  // lightning from a card to the one it set off, over the top of everything
- const fxN=aims.length||zaps.length;if(fxN||fxOn)FX.clearRect(0,0,W,H);fxOn=fxN;if(aims.length)drawAims();if(!SUB)zaps=zaps.filter(z=>z.l-->0);for(const z of zaps){const[x1,y1]=at(z.a),[x2,y2]=at(z.b),n=Math.max(5,Math.hypot(x2-x1,y2-y1)/7|0),pt=[[x1,y1]],pull=n>8?.18:0;for(let i=1;i<n;i++){const t=i/n,o=(hash(i,z.s+(z.l>>1))-.5)*9,k=Math.sin(t*Math.PI)*pull;pt.push([x1+(x2-x1)*t+o+(cx-(x1+x2)/2)*k,y1+(y2-y1)*t+(hash(i+9,z.s+(z.l>>1))-.5)*9+(cy-(y1+y2)/2)*k])}pt.push([x2,y2]);FX.globalAlpha=Math.min(1,z.l/4);
-  for(const[w,c]of[[5,'#1a0a14'],[3,z.c],[1,'#ffffff']]){FX.fillStyle=c;for(let i=1;i<pt.length;i++){const[a,b]=pt[i-1],[c2,d]=pt[i],m=Math.max(Math.abs(c2-a),Math.abs(d-b),1);for(let k=0;k<=m;k++)FX.fillRect(Math.round(a+(c2-a)*k/m-w/2),Math.round(b+(d-b)*k/m-w/2),w,w)}}}FX.globalAlpha=1}
+ const fxN=aims.length||zaps.length;if(fxN||fxOn){FX.size(W,H);FX.a=1;FX.clearRect()}const fxS=fxN||fxOn;fxOn=fxN;if(aims.length)drawAims();for(const z of zaps){const[x1,y1]=at(z.a),[x2,y2]=at(z.b),n=Math.max(5,Math.hypot(x2-x1,y2-y1)/7|0),pt=[[x1,y1]],pull=n>8?.18:0;for(let i=1;i<n;i++){const t=i/n,o=(hash(i,z.s+(z.l>>1))-.5)*9,k=Math.sin(t*Math.PI)*pull;pt.push([x1+(x2-x1)*t+o+(cx-(x1+x2)/2)*k,y1+(y2-y1)*t+(hash(i+9,z.s+(z.l>>1))-.5)*9+(cy-(y1+y2)/2)*k])}pt.push([x2,y2]);FX.globalAlpha=Math.min(1,z.l/4);
+  for(const[w,c]of[[5,'#1a0a14'],[3,z.c],[1,'#ffffff']]){FX.fillStyle=c;for(let i=1;i<pt.length;i++){const[a,b]=pt[i-1],[c2,d]=pt[i],m=Math.max(Math.abs(c2-a),Math.abs(d-b),1);for(let k=0;k<=m;k++)FX.fillRect(Math.round(a+(c2-a)*k/m-w/2),Math.round(b+(d-b)*k/m-w/2),w,w)}}}FX.globalAlpha=1;if(fxS)FX.show()}
 // a raft for each family: a slice of pale wood with a coloured rim
 const RAFT={};for(const[f,c]of Object.entries(FC)){const b=lit(30,30);for(let y=0;y<30;y++)for(let x=0;x<30;x++){const i=x-14.5,j=y-14.5,d=Math.hypot(i,j),a=Math.atan2(j,i);if(d>14.6)continue;if(d>13.5||(d<10.4&&d>9.5))b.put(x,y,[34,15,28]);else if(d>9.5){const m=(d-12)/2*.85;b.put(x,y,hex(c),Math.cos(a)*m,Math.sin(a)*m,.6)}else b.put(x,y,mix('#fbeccb','#e3c894',Math.sin(d*2.1+hash(x>>2,y>>2))*.3+.35),-i*.02,-j*.02)}RAFT[f]=b.render([.52,.48,.56],[],{x:-.55,y:-.6,z:.58,c:[.62,.6,.5]},12).toDataURL()}
 {const st=document.createElement('style');st.textContent=Object.entries(RAFT).map(([f,u])=>`.raft .card.f${f}{background:url(${u}) center/100% 100% no-repeat}`).join('');document.head.append(st)}
 // weak: how often a computer has been too slow for 60 pictures a second. Too often, and it goes back to 30
-let weak=0,tt=0;let lt=0;const loop=t=>{requestAnimationFrame(loop);const two=DK()&&!T_()&&!calm&&weak<40,dt_=t-tt;tt=t;if(two&&!document.hidden)weak=Math.max(0,weak+(dt_>26&&dt_<400?1:-.25));const g=calm?200:two?16.6:33;if(t-lt<g-3)return;lt=t-lt>g*2?t:lt+g;SUB=two?1-SUB:0;frame()};
+let weak=0,tt=0,tk=0,lf=0;
+let lt=0;const loop=t=>{requestAnimationFrame(loop);const pot=!T_(),two=DK()&&pot&&!calm&&weak<60,dt=t-tt;tt=t;if(two&&!document.hidden&&dt<400)weak=Math.max(0,weak+(dt>26?1:-.2));
+ const g=calm?200:two?16.6:33;if(t-lt<g-3)return;const e=Math.min(250,t-lf);lf=t;lt=t-lt>g*2?t:lt+g;if(pot){tk+=e;let n=0;while(tk>=33&&n++<8){tk-=33;tickPot()}FR=calm?0:Math.min(1,tk/33);DT=e/33}frame()};
 /* ---------- Faces: the shop cat and everyone who drops by at night ---------- */
 /* ---------- Everyone who visits, each drawn on their own 96x96 grid. Same drawing words as the item pictures, plus | which draws a part and its mirror image.
  bg: the colour behind them. rim: the light on their right side. d: the drawing. c and o: mouth closed and open. crop: the square shown when small ---------- */
