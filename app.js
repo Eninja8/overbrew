@@ -11,7 +11,7 @@
   let ask = null;
   addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); ask = e;
-    chip('install', 'Install app', async b => { b.remove(); ask.prompt(); ask = null; });
+    chip('install', document.body.classList.contains('dk') ? 'Install on this computer' : 'Install app', async b => { b.remove(); ask.prompt(); ask = null; });
   });
   addEventListener('appinstalled', () => document.getElementById('install')?.remove());
   // look for a newer version when the game is opened again
