@@ -9,7 +9,7 @@ on:
     inputs:
       which: { description: 'game or beta', default: 'game', type: choice, options: [game, beta] }
 permissions: { contents: read }
-concurrency: { group: 'windows-${{ github.ref }}', cancel-in-progress: true }
+concurrency: { group: 'windows-${{ github.ref }}', cancel-in-progress: false }
 jobs:
   build:
     runs-on: windows-latest
