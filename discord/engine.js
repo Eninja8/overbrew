@@ -3,12 +3,14 @@
    A spark runs round the loop. Every card it passes goes off, and cards can set each other off.
    Points and mult build up all brew long. At the end of each lap, points x mult is added to the score. */
 const FAM={e:'Ember',t:'Tide',r:'Root',m:'Moon',v:'Venom',i:'Frost',w:'Wild'},FAMS='etrmvi'.split(''),SLOTS=12,CAP=30;
-const s_=(n,w)=>n+' '+w+(n===1?'':'s'),times=n=>n===1?'':n===2?' twice':` ${n} times`;
+const s_=(n,w)=>n+' '+w+(n===1?'':'s'),times=n=>n===1?'':n===2?' twice':` ${n} times`,higher=L=>L>1?`. A × card is copied ${L-1} level${L>2?'s':''} higher instead`:'';
 // Copying skips over other copying cards, so two of them can't chase each other
 const COPIES=['petal','dream','homun'];
 // copying a x card adds the two stacks together. Multiplying them (14 petals on 10 scales = 140 scales) is what made runs endless
 let MULC=null;const isMul=id=>(MULC??=new Set(Object.keys(CARD).filter(k=>/×/.test(CARD[k].d(2,{}))))).has(id);
-function copy(x,i,L,c,way){let j=x[way](i),g=0;while(j!=null&&COPIES.includes(x.G.loop[j].id)&&g++<SLOTS)j=x[way](j);const o=j!=null&&x.G.loop[j];if(o&&!COPIES.includes(o.id))CARD[o.id].fx(x,i,isMul(o.id)?L+o.n-1:L*o.n,c)}
+function copy(x,i,L,c,way){let j=x[way](i),g=0;while(j!=null&&COPIES.includes(x.G.loop[j].id)&&g++<SLOTS)j=x[way](j);const o=j!=null&&x.G.loop[j];if(o&&!COPIES.includes(o.id))CARD[o.id].fx(x,i,asLevel(o,L),c)}
+// a copy acts like the card it copies, at this level
+function asLevel(o,L){return isMul(o.id)?L+o.n-1:L*o.n}
 // hear(x,me,L,i,dep) runs whenever any card i goes off. end(x,me,L) runs at the end of every lap.
 // L is the card's strength: how many are stacked, doubled by some runes. fx may queue other cards with x.go(slot).
 const CARD={
@@ -31,7 +33,7 @@ const CARD={
  ginseng:{n:'Ginseng',f:'r',c:1,d:L=>`+${15*L} points, or +${75*L} on the last lap`,fx:(x,i,L)=>x.pt((x.lap===x.laps?75:15)*L)},
  vine:{n:'Loop vine',f:'r',c:2,d:L=>`+${5*L} mult. Adds ${s_(L,'extra lap')} to every brew`,fx:(x,i,L)=>x.mu(5*L)},
  moth:{n:'Moth dust',f:'m',c:0,d:L=>`+${L} mult, or +${3*L} if a Moon card went off just before it`,fx:(x,i,L)=>x.mu((x.was==='m'||x.was==='w'?3:1)*L)},
- petal:{n:'Moon petal',f:'m',c:0,d:L=>`Copies the card before it${times(L)}${L>1?'. On a × card, the stacks add up instead':''}`,fx:(x,i,L,c)=>copy(x,i,L,c,'prev')},
+ petal:{n:'Moon petal',f:'m',c:0,d:L=>`Copies the card before it${times(L)}${higher(L)}`,fx:(x,i,L,c)=>copy(x,i,L,c,'prev')},
  bat:{n:'Bat wing',f:'m',c:1,d:L=>`+${L} mult. Flies across and sets off the card opposite${times(L)}`,fx:(x,i,L)=>{x.mu(L);const j=x.opp(i);if(j!=null)for(let k=0;k<L;k++)x.go(j)}},
  bone:{n:'Bone dust',f:'m',c:1,d:L=>`+${2*L} mult. The first time on the last lap, ×${1+.5*L} mult instead`,fx:(x,i,L,c)=>{if(x.lap===x.laps&&!x.once[c.k]){x.once[c.k]=1;x.tm(1+.5*L)}else x.mu(2*L)}},
  star:{n:'Stardust',f:'w',c:1,d:L=>`+${10*L} points and +${L} mult. Counts as every family`,fx:(x,i,L)=>{x.pt(10*L);x.mu(L)}},
@@ -57,7 +59,7 @@ const CARD={
  raven:{n:'Raven',f:'m',c:1,d:L=>`+${L} mult. Sets off the card before it, up to ${3*L} times a lap`,fx:(x,i,L,c)=>{x.mu(L);if(x.lapCnt[c.k]<=3*L)x.go(x.prev(i))}},
  ghost:{n:'Ghost',f:'m',c:1,d:L=>`+${2*L} mult. Comes back at the end of every lap and goes off again${times(L)}`,fx:(x,i,L)=>x.mu(2*L),end:(x,me,L)=>{for(let k=0;k<L;k++)x.go(me)}},
  web:{n:'Spider web',f:'m',c:1,d:L=>`+${L} mult, and +${L} more whenever a card is set off by another card`,fx:(x,i,L)=>x.mu(L),hear:(x,me,L,i,dep)=>dep>0&&x.mu(L)},
- dream:{n:'Dreamcatcher',f:'m',c:1,d:L=>`Copies the card after it${times(L)}${L>1?'. On a × card, the stacks add up instead':''}`,fx:(x,i,L,c)=>copy(x,i,L,c,'next')},
+ dream:{n:'Dreamcatcher',f:'m',c:1,d:L=>`Copies the card after it${times(L)}${higher(L)}`,fx:(x,i,L,c)=>copy(x,i,L,c,'next')},
  moonstone:{n:'Moonstone',f:'m',c:2,d:L=>`×${(1+.02*L).toFixed(2)} mult, and stronger the later it is in a chain`,fx:(x,i,L)=>x.tm(1+.02*L*x.chain)},
  bubble:{n:'Soap bubble',f:'t',c:1,d:L=>`+${12*L} points. Raises your chain limit by ${8*L}`,fx:(x,i,L)=>x.pt(12*L)},
  flip:{n:'Trick coin',f:'e',c:1,d:L=>`50% chance of +${8*L} mult, otherwise +${L}`,fx:(x,i,L)=>x.roll(.5)?x.mu(8*L):x.mu(L)},
@@ -65,7 +67,7 @@ const CARD={
  rabbit:{n:'Rabbit',f:'r',c:1,d:L=>`+${12*L} points. While it's in your loop, every chance is ${15*L}% better`,fx:(x,i,L)=>x.pt(12*L)},
  flask:{n:'Leaky flask',f:'w',c:1,d:L=>`+${10*L} points, and drips ${s_(2*L,'extra drop')} into the pot. Counts as every family`,fx:(x,i,L)=>{x.pt(10*L);x.more+=2*L}},
  slime:{n:'Slime',f:'w',c:1,d:L=>`+${5*L} points and +${L} mult for each family in your loop. Counts as every family`,fx:(x,i,L)=>{const n=FAMS.filter(f=>x.ring.some(j=>j!==i&&x.is(j,f))).length;x.pt(5*L*n);x.mu(L*n)}},
- homun:{n:'Homunculus',f:'w',c:2,d:L=>`Copies the card before it and the card after it${times(L)}${L>1?' (× cards add up instead)':''}. Counts as every family`,fx:(x,i,L,c)=>{copy(x,i,L,c,'prev');copy(x,i,L,c,'next')}},
+ homun:{n:'Homunculus',f:'w',c:2,d:L=>`Copies the card before it and the card after it${times(L)}${higher(L)}. Counts as every family`,fx:(x,i,L,c)=>{copy(x,i,L,c,'prev');copy(x,i,L,c,'next')}},
  // Venom builds poison. At the end of every lap, poison gives that much mult, and it stays for the next lap.
  shade:{n:'Nightshade',f:'v',c:0,d:L=>`+${3*L} poison`,fx:(x,i,L)=>x.po(3*L)},
  viper:{n:'Viper',f:'v',c:0,d:L=>`+${5*L} poison when the ladle hits it, but only +${L} when another card does`,fx:(x,i,L)=>x.po((x.dep?1:5)*L)},
