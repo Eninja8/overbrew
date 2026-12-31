@@ -254,31 +254,33 @@ const ROAD=['stop','stop','brew','stop','brew','stop','boss'];
 // What can be waiting at a stop. go() may leave a choice of gifts in G.gift.
 // something that lasts for the rest of the night. Several can add up.
 const tonight=(G,o)=>{const b=G.nite&&G.nite.n===G.night?{...G.nite}:{n:G.night};for(const k in o)b[k]=+((b[k]||0)+o[k]).toFixed(2);G.nite=b};
+// w: how often a stop turns up. The better it is on average, the lower the number
 const STOP={
  road:{n:'Open road',pic:'boots',d:'Nothing here but a nice walk. Look where it leads',w:0},
  door:{n:'A lit door',pic:'lantern',d:'Somebody is home. Who knows who',w:0,go:G=>visit(G)},
- stall:{n:'Night market',pic:'purse',d:'The market opens for your next brew',w:2,go:G=>{G.shop.open=1}},
- forge:{n:'Forge',pic:'anvil',d:'Three of your cards, at random. Make one stronger',w:2,go:G=>{const l=shuf([...mine(G)]).slice(0,3);if(l.length)G.gift={k:'forge',t:'Which card should be stronger?',ids:l.map(c=>c.k)}}},
- library:{n:'Library',pic:'recipe',d:'Pick one of three runes, free',w:1.5,go:G=>gift(G,'runes','Pick a rune',r=>r<.55?0:r<.9?1:2)},
- attic:{n:'Attic',pic:'kite',d:'Pick one of three trinkets, free',w:1.5,go:G=>gift(G,'trs','Pick a trinket',r=>r<.65?0:r<.95?1:2)},
- grove:{n:'Grove',pic:'acorn',d:'Pick a family. Your next three card offers are all from it',w:1.5,go:G=>{const p=shuf(FAMS.filter(f=>Object.keys(CARD).filter(k=>CARD[k].f===f&&open_(G,k)).length>3)).slice(0,3);G.gift={k:'fam',t:'Which family do you want more of?',ids:p}}},
- vault:{n:'Old vault',pic:'pig',d:'5 coins, just lying there',w:2,go:G=>{G.coins+=5}},
- spring:{n:'Hot spring',pic:'whirl',d:'One extra lap in your next brew',w:1,go:G=>{G.tw={lap:(G.tw?.lap||0)+1}}},
- shrine:{n:'Shrine',pic:'candle',d:'Relights a candle, or 6 coins if they are all lit',w:1,go:G=>{if(G.candles<(G.maxc||3))G.candles++;else G.coins+=6}},
- carver:{n:'Rune carver',pic:'carver',d:'Pick one of your runes and get a second copy',w:1.4,can:G=>runesIn(G).length>1,go:G=>{const l=runesIn(G);if(!l.length){G.coins+=4;return'You have no runes to copy, so the carver gives you 4 coins.'}G.gift={k:'copyr',t:'Which rune should be copied?',ids:l}}},
- polisher:{n:'Trinket polisher',pic:'polisher',d:'Three of your trinkets, at random. Make one stronger',w:1.4,can:G=>trksUp(G).length>1,go:G=>{const l=shuf([...trksUp(G)]).slice(0,3);if(!l.length){G.coins+=4;return'You have no trinket to polish, so you get 4 coins.'}G.gift={k:'polish',t:'Which trinket should be stronger?',ids:l}}},
+ stall:{n:'Night market',pic:'purse',d:'The market opens for your next brew',w:2.6,go:G=>{G.shop.open=1}},
+ forge:{n:'Forge',pic:'anvil',d:'Three of your cards, at random. Make one stronger',w:1.2,go:G=>{const l=shuf([...mine(G)]).slice(0,3);if(l.length)G.gift={k:'forge',t:'Which card should be stronger?',ids:l.map(c=>c.k)}}},
+ library:{n:'Library',pic:'recipe',d:'Pick one of three runes, free',w:0.95,go:G=>gift(G,'runes','Pick a rune',r=>r<.55?0:r<.9?1:2)},
+ attic:{n:'Attic',pic:'kite',d:'Pick one of three trinkets, free',w:1,go:G=>gift(G,'trs','Pick a trinket',r=>r<.65?0:r<.95?1:2)},
+ grove:{n:'Grove',pic:'acorn',d:'Pick a family. Your next three card offers are all from it',w:2,go:G=>{const p=shuf(FAMS.filter(f=>Object.keys(CARD).filter(k=>CARD[k].f===f&&open_(G,k)).length>3)).slice(0,3);G.gift={k:'fam',t:'Which family do you want more of?',ids:p}}},
+ vault:{n:'Old vault',pic:'pig',d:'5 coins, just lying there',w:2.6,go:G=>{G.coins+=5}},
+ spring:{n:'Hot spring',pic:'whirl',d:'One extra lap in your next brew',w:1.2,go:G=>{G.tw={lap:(G.tw?.lap||0)+1}}},
+ shrine:{n:'Shrine',pic:'candle',d:'Relights a candle, or 6 coins if they are all lit',w:0.8,go:G=>{if(G.candles<(G.maxc||3))G.candles++;else G.coins+=6}},
+ carver:{n:'Rune carver',pic:'carver',d:'Pick one of your runes and get a second copy',w:0.8,can:G=>runesIn(G).length>1,go:G=>{const l=runesIn(G);if(!l.length){G.coins+=4;return'You have no runes to copy, so the carver gives you 4 coins.'}G.gift={k:'copyr',t:'Which rune should be copied?',ids:l}}},
+ polisher:{n:'Trinket polisher',pic:'polisher',d:'Three of your trinkets, at random. Make one stronger',w:0.65,can:G=>trksUp(G).length>1,go:G=>{const l=shuf([...trksUp(G)]).slice(0,3);if(!l.length){G.coins+=4;return'You have no trinket to polish, so you get 4 coins.'}G.gift={k:'polish',t:'Which trinket should be stronger?',ids:l}}},
+ puller:{n:'Rune puller',pic:'puller',d:'Take a rune off one of your cards. It goes in your bag, ready to use again',w:.5,can:G=>runed(G).length>0,go:G=>{const l=runed(G);if(!l.length){G.coins+=4;return'None of your cards has a rune, so you get 4 coins.'}G.gift={k:'pull',t:'Which card should lose a rune?',ids:l.map(c=>c.k)}}},
  // stops with a catch
- swamp:{n:'Sticky swamp',pic:'swamp',good:'12 coins from the mud',bad:'Targets are 60% higher tonight',w:.9,hz:1,go:G=>{G.coins+=12;tonight(G,{q:.6});return'You wade out with 12 coins and very wet socks.'}},
- idol:{n:'Cursed idol',pic:'idol',good:'Pick one of three great trinkets',bad:'Targets are doubled tonight',w:.8,hz:1,go:G=>{tonight(G,{q:1});gift(G,'trs','The idol grins. Pick a trinket',()=>2)}},
- altar:{n:'Candle altar',pic:'altar',good:'Pick one of three great runes',bad:'It costs a candle, unless it is your last',w:.8,hz:1,go:G=>{if(G.candles<2)return'The altar will not take your last candle.';G.candles--;gift(G,'runes','The altar takes a candle. Pick a rune',()=>2)}},
- thorns:{n:'Thorny path',pic:'thorns',bad:'You lose 4 coins on the way through',good:'Nothing here, but look where it leads',w:.7,hz:1,go:G=>{const n=Math.min(4,G.coins);G.coins-=n;return n?`Ouch. The thorns took ${s_(n,'coin')}.`:'Ouch. At least you had no coins to lose.'}},
- gremlin:{n:'Gremlin nest',pic:'gremlin',good:'They leave 14 coins behind',bad:'They break one of your trinkets',w:.8,hz:1,can:G=>G.tr.length>0,go:G=>{if(!G.tr.length){return'The gremlins find nothing to break, and sulk.'}const t=pick(G.tr);if(--t.n<1)G.tr.splice(G.tr.indexOf(t),1);G.coins+=14;return`Crunch. There goes a ${TRK[t.id].n}. You find 14 coins.`}},
- meadow:{n:'Sleepy meadow',pic:'meadow',good:'Relights a candle, or 10 coins if they are all lit',bad:'You oversleep: one lap fewer tonight',w:.8,hz:1,go:G=>{tonight(G,{laps:-1});if(G.candles<(G.maxc||3)){G.candles++;return'A lovely nap. One of your candles is lit again.'}G.coins+=10;return'A lovely nap. You wake up with 10 coins in your pocket.'}},
+ swamp:{n:'Sticky swamp',pic:'swamp',good:'12 coins from the mud',bad:'Targets are 60% higher tonight',w:1.1,hz:1,go:G=>{G.coins+=12;tonight(G,{q:.6});return'You wade out with 12 coins and very wet socks.'}},
+ idol:{n:'Cursed idol',pic:'idol',good:'Pick one of three great trinkets',bad:'Targets are doubled tonight',w:0.45,hz:1,go:G=>{tonight(G,{q:1});gift(G,'trs','The idol grins. Pick a trinket',()=>2)}},
+ altar:{n:'Candle altar',pic:'altar',good:'Pick one of three great runes',bad:'It costs a candle, unless it is your last',w:0.45,hz:1,go:G=>{if(G.candles<2)return'The altar will not take your last candle.';G.candles--;gift(G,'runes','The altar takes a candle. Pick a rune',()=>2)}},
+ thorns:{n:'Thorny path',pic:'thorns',bad:'You lose 4 coins on the way through',good:'Nothing here, but look where it leads',w:1,hz:1,go:G=>{const n=Math.min(4,G.coins);G.coins-=n;return n?`Ouch. The thorns took ${s_(n,'coin')}.`:'Ouch. At least you had no coins to lose.'}},
+ gremlin:{n:'Gremlin nest',pic:'gremlin',good:'They leave 14 coins behind',bad:'They break one of your trinkets',w:0.9,hz:1,can:G=>G.tr.length>0,go:G=>{if(!G.tr.length){return'The gremlins find nothing to break, and sulk.'}const t=pick(G.tr);if(--t.n<1)G.tr.splice(G.tr.indexOf(t),1);G.coins+=14;return`Crunch. There goes a ${TRK[t.id].n}. You find 14 coins.`}},
+ meadow:{n:'Sleepy meadow',pic:'meadow',good:'Relights a candle, or 10 coins if they are all lit',bad:'You oversleep: one lap fewer tonight',w:0.9,hz:1,go:G=>{tonight(G,{laps:-1});if(G.candles<(G.maxc||3)){G.candles++;return'A lovely nap. One of your candles is lit again.'}G.coins+=10;return'A lovely nap. You wake up with 10 coins in your pocket.'}},
 };
 // Everyone who used to turn up at random has a home on the map
 const HOME={merchant:'Sells a trinket and a card you can look at first',witch:'Can make a card stronger, or a lot stronger if you are lucky',rat:'Has something shiny to swap for coins',gambler:'Will bet you some or all of your coins',sage:'Gives you a rune, on a card he picks',ghost:'Can relight a candle for 8 coins, or bring you luck tonight',storm:'Two extra laps tonight, if you dare: targets go up too',taxman:'Wants money. You can pay, argue, or offer a drink',kitten:'Feed it and it may bring you a card',chest:'Probably treasure, possibly teeth',cook:'Trades one of your cards for a rare one',smith:'Raises your chain limit',rain:'Potions need fewer drops tonight, or 4 coins',bard:'Pays you for the brews you have beaten, or adds a lap tonight'};
-const homes=()=>{for(const k in HOME)STOP['v_'+k]??={n:VISIT[k].n,face:k,d:HOME[k],w:.6,vis:1,go:G=>visit(G,k)}};
-const runesIn=G=>[...new Set([...mine(G).flatMap(c=>c.rn),...(G.pouch||[])])].filter(k=>k!=='tag'),trksUp=G=>G.tr.filter(t=>!(TRK[t.id].max&&t.n>=TRK[t.id].max)).map(t=>t.id);
+const homes=()=>{for(const k in HOME)STOP['v_'+k]??={n:VISIT[k].n,face:k,d:HOME[k],w:{witch:.35,smith:.4,sage:.45,merchant:.5,chest:.5}[k]||.75,vis:1,go:G=>visit(G,k)}};
+const runed=G=>mine(G).filter(c=>c.rn.length),runesIn=G=>[...new Set([...mine(G).flatMap(c=>c.rn),...(G.pouch||[])])].filter(k=>k!=='tag'),trksUp=G=>G.tr.filter(t=>!(TRK[t.id].max&&t.n>=TRK[t.id].max)).map(t=>t.id);
 // A twist changes one brew. Most stops have none.
 const TWIST={
  grudge:{n:'Grudge match',d:()=>'The target is doubled. Beat it to pick a good trinket',q:1,win:1,w:1},
@@ -333,6 +335,9 @@ function take(G,i){const g=G.gift,id=g&&g.ids[i];if(id==null)return'';G.gift=nul
  if(g.k==='forge'){const c=mine(G).find(c=>c.k===id),n=G.night>4?2:1;c.n+=n;return`Your ${CARD[c.id].n} is now ${c.n} strong.`}
  if(g.k==='fam'){G.lean={f:id,n:3};if(!G.shop.picked)seeded(G,`lean${G.night}.${G.rd}`,()=>{G.shop.cards=some(G,CARD,trk(G,'net')?4:3)});return`${FAM[id]} it is.`}
  if(g.k==='copyr'){G.pouch=[...(G.pouch||[]),id];return`A second ${RUNE[id].n} is in your bag.`}
+ // first the card, then which of its runes
+ if(g.k==='pull'){const c=mine(G).find(c=>c.k===id),l=[...new Set(c.rn)];G.gift={k:'pull2',c:c.k,t:`Which rune comes off your ${CARD[c.id].n}?`,ids:l};return l.length>1?'':take(G,0)}
+ if(g.k==='pull2'){const c=mine(G).find(c=>c.k===g.c);c.rn.splice(c.rn.indexOf(id),1);G.pouch=[...(G.pouch||[]),id];return`The ${RUNE[id].n} is off your ${CARD[c.id].n} and in your bag.`}
  if(g.k==='polish'){giveT(G,id);return`Your ${TRK[id].n} is now ${trk(G,id)} strong.`}
  if(g.k==='runes'){G.pouch=[...(G.pouch||[]),id];return`The ${RUNE[id].n} is in your bag.`}
  if(g.k==='trs'){giveT(G,id);return`The ${TRK[id].n} is on your shelf.`}
@@ -411,7 +416,9 @@ const oddsOf=(G,c,id)=>ODDS[id][Math.min(3,c.rn.filter(r=>r===id).length)]*(1+lu
 // Is tonight's rule switching this card off right now?
 const blocked=(G,i)=>{const R=rule(G),c=G.loop[i];return!!c&&!(!R.norune&&c.rn.includes('iron'))&&(!!(R.no&&R.no.includes(CARD[c.id].f))||!!(R.clog&&i===G.loop.findIndex(Boolean)))};
 // the card straight across the pot from i, or the nearest one to it if that space is empty
-const across=(ring,i,n)=>{let b=null,bd=0;for(let k=1;k<n;k++){const j=(i+k)%n,d=Math.min(k,n-k);if(d>bd&&ring.includes(j)){b=j;bd=d}}return b};
+// With an odd number of spaces two of them are equally far. Then it takes the one that sends something back across, so the pair always point at each other.
+const across=(ring,i,n,back)=>{let b=null,bd=0;for(let k=1;k<n;k++){const j=(i+k)%n,d=Math.min(k,n-k);if(ring.includes(j)&&(d>bd||d===bd&&back&&back(j)&&!back(b))){b=j;bd=d}}return b},
+ sendsBack=(G,nr)=>j=>G.loop[j].id==='bat'||!nr&&G.loop[j].rn.includes('bridge');
 const FADE=5;
 function run(G,fast){
  let sd=(G.seed||G.uid*7919)|0;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -425,7 +432,7 @@ function run(G,fast){
   // how many times a chance comes up. Past 100% it is certain, and the rest can hit twice.
   roll(p,quiet){p*=1+luck;let n=Math.floor(p);if(rnd()<p-n)n++;if(!n&&!quiet)for(const a of T)if(a.D.miss)a.D.miss(x,a.t.n);return Math.min(3,n)},made:{},potions:0,cnt:{},lapCnt:{},grow:{},sprout:{},runes:R.norune?0:G.loop.reduce((a,c)=>a+(c?c.rn.length:0),0),get M(){return M},once:{},lap:0,laps:lapsOf(G),lapN:0,n:0,chain:0,coin:0,was:'',overs:0,longest:0,
   pt(v){if(v){if(R.halfp)v=Math.ceil(v/2);P=Math.min(BIG,P+v);log.push(['p',v])}},mu(v){if(v){if(R.half)v/=2;M=Math.min(BIG,M+v);log.push(['m',v])}},tp(v){v=x.fade(v);P=Math.min(BIG,Math.floor(P*v));log.push(['y',+v.toFixed(2)])},beside:(a,b)=>a!==b&&(x.prev(a)===b||x.next(a)===b),
-  opp:i=>across(ring,i,G.open),
+  opp:i=>across(ring,i,G.open,sendsBack(G,R.norune)),
   // a x bonus is at full strength the first FADE times it goes off in a brew, then slowly fades. Every card, rune and trinket keeps its own count
   src:'',tmN:{},fade(v){if(v<=1)return v;const n=x.tmN[x.src]=(x.tmN[x.src]||0)+1;return n<=FADE?v:1+(v-1)*FADE/n},
   tm(v){v=x.fade(v);M=Math.min(BIG,M*v);if(v>1&&v<1.005)return;log.push(['x',+v.toFixed(2)])},say(t){log.push([t,1])},
