@@ -1,0 +1,61 @@
+# Every time the game or its test version is updated, this makes the Windows version, starts it once on a real Windows machine,
+# and sends it to Steam when Steam is set up (see STEAM below). Nothing goes to players by itself: builds land on a branch.
+name: Windows
+on:
+  push:
+    branches: [main]
+    paths: ['version.json', 'beta/version.json', 'windows/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+    inputs:
+      which: { description: 'game or beta', default: 'game', type: choice, options: [game, beta] }
+permissions: { contents: read }
+concurrency: { group: windows-${{ github.ref }}, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    outputs: { which: '${{ steps.w.outputs.which }}', ver: '${{ steps.w.outputs.ver }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: w
+        shell: bash
+        run: |
+          W="${{ inputs.which }}"; if [ -z "$W" ]; then if git diff --name-only HEAD~1 HEAD | grep -qx version.json; then W=game; elif git diff --name-only HEAD~1 HEAD | grep -qx beta/version.json; then W=beta; else W=game; fi; fi
+          D=.; [ "$W" = beta ] && D=beta; echo "which=$W" >> $GITHUB_OUTPUT; echo "dir=$D" >> $GITHUB_OUTPUT; echo "ver=$(node -p "require('./$D/version.json').version")" >> $GITHUB_OUTPUT
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+        working-directory: windows
+      - run: node build.mjs ../Overbrew
+        working-directory: windows
+        env: { GAME: '${{ github.workspace }}/${{ steps.w.outputs.dir }}', DISCORD_APP: '${{ vars.DISCORD_APP }}' }
+      - name: Start it once
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force check | Out-Null; $env:OB_OUT = "$pwd/check"
+          $p = Start-Process -FilePath "$pwd/Overbrew/Overbrew.exe" -ArgumentList '--smoke' -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); throw 'it did not close by itself' }
+          Get-Content check/smoke.txt; $t = Get-Content check/smoke.txt -Raw
+          foreach ($w in 'intro true','intro gone true','map true','save file true','other sites blocked') { if (-not $t.Contains($w)) { throw "missing: $w" } }; if ($t.Contains('ERR ')) { throw 'errors' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'check', path: check, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'Overbrew-Windows-${{ steps.w.outputs.ver }}', path: Overbrew, retention-days: 14 }
+  # STEAM. Set these in the repository settings once the Steam page exists:
+  # variables STEAM_APP_ID and STEAM_DEPOT_ID, and secrets STEAM_USER and STEAM_CONFIG (a build-only Steam account)
+  steam:
+    needs: build
+    if: vars.STEAM_APP_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: 'Overbrew-Windows-${{ needs.build.outputs.ver }}', path: content }
+      - name: Send to Steam
+        env: { U: '${{ secrets.STEAM_USER }}', C: '${{ secrets.STEAM_CONFIG }}', APP: '${{ vars.STEAM_APP_ID }}', DEPOT: '${{ vars.STEAM_DEPOT_ID }}', B: "${{ needs.build.outputs.which == 'beta' && 'test' || 'next' }}", V: '${{ needs.build.outputs.ver }}' }
+        run: |
+          sudo dpkg --add-architecture i386 && sudo apt-get update -qq && sudo apt-get install -y -qq lib32gcc-s1 lib32stdc++6
+          mkdir -p sc && curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar xz -C sc; mkdir -p "$HOME/Steam/config" out; echo "$C" | base64 -d > "$HOME/Steam/config/config.vdf"
+          printf '"AppBuild"\n{\n "AppID" "%s"\n "Desc" "%s"\n "SetLive" "%s"\n "ContentRoot" "%s"\n "BuildOutput" "%s"\n "Depots" { "%s" { "FileMapping" { "LocalPath" "*" "DepotPath" "." "recursive" "1" } } }\n}\n' "$APP" "$V" "$B" "$PWD/content" "$PWD/out" "$DEPOT" > app.vdf
+          sc/steamcmd.sh +login "$U" +run_app_build "$PWD/app.vdf" +quit; rm -f "$HOME/Steam/config/config.vdf"
