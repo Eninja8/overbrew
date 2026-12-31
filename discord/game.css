@@ -354,6 +354,13 @@ body:has(#visit.on) :is(.toast,.said){left:50%;right:auto;top:4px;bottom:auto;tr
 #paln.ask{background:#e0457f}.frq{display:flex;gap:8px;align-items:center;justify-content:center;margin:2px 0 8px;font-size:calc(17px*var(--tz,1));color:#b9e88f}.frq img{width:26px;height:26px}
 .askr .ab{display:flex;gap:9px}.askr .btn{min-height:40px;padding:3px 13px 7px;font-size:calc(17px*var(--tz,1))}
 
+/* character creator */
+.mk2{display:grid;gap:10px}.mkl2{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;position:sticky;top:-1px;z-index:2;background:#2c1420;padding:8px;margin:-4px -4px 0;box-shadow:0 0 0 3px #a5653a}#mkp{width:118px;height:118px;box-shadow:0 0 0 3px var(--ink);display:block;image-rendering:pixelated}.mkb{display:grid;gap:12px}
+.mkt{display:flex;gap:6px;overflow-x:auto;padding:4px 3px 8px;scrollbar-width:none}.mkt button{flex:none;min-height:42px;padding:4px 13px 8px;font-size:calc(17px*var(--tz,1));color:#e8cfae;background:#47251a;box-shadow:inset 0 2px 0 #83492e,0 0 0 2px var(--ink)}.mkt button.on{background:var(--gold);color:var(--ink);box-shadow:inset 0 2px 0 #fff0b0,0 0 0 2px var(--ink)}
+#mko h3{margin:10px 0 7px}.mkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:9px;padding:3px}.mkg button{padding:4px 2px 6px;min-height:0;background:#1a0a14a0;color:#e8cfae;box-shadow:0 0 0 2px #6b3f2c;display:grid;justify-items:center;gap:3px;font-size:calc(14px*var(--tz,1));line-height:1.05}.mkg img{width:64px;height:64px;image-rendering:pixelated;background:#0003}.mkg img:not([src]){visibility:hidden}.mkg button.on{box-shadow:0 0 0 3px var(--gold);color:var(--gold)}
+.mkc{display:flex;flex-wrap:wrap;gap:12px;padding:4px}.mkc button{width:42px;height:42px;min-height:0;padding:0;box-shadow:inset 0 3px 0 #fff4,inset 0 -4px 0 #0003,0 0 0 2px var(--ink)}.mkc button.on{box-shadow:inset 0 3px 0 #fff4,0 0 0 3px var(--ink),0 0 0 6px var(--gold)}
+#sheet[data-t="Make your own"] [data-a=close]{display:none}
+
 
 /* ---------- The computer version. 1rem is 16 dots on a 1600 wide window and grows with it ---------- */
 .dk{overflow:hidden;--fr:inset 0 0 0 .22rem #a5653a,inset 0 0 0 .34rem #d59a62,inset 0 0 0 .62rem #6b3a22,inset 0 0 0 .75rem #1a0a14,0 0 0 .2rem var(--ink),0 .55rem 0 .2rem #0007,0 1rem 1.6rem .3rem #0006}
@@ -472,5 +479,20 @@ body.dk.t #app{display:block;padding:0;background:#1a0a16}body.dk.t #scene{inset
 .dk #bag .pr{width:3.2rem;height:3.2rem;background:none;box-shadow:none;padding:0}.dk #bag .pr img{width:3rem;height:3rem}.dk #bag .pr:hover img{transform:translateY(-.2rem)}.dk #bag .pr.on{opacity:.35}
 .dk .nd.can{cursor:pointer}.dk .nd:not(.can){cursor:default}.dk #sheet[data-t^="How much"] .foot{display:none}
 .dk #mkt.cmp{gap:.8rem}.dk #mkt.cmp img:not(.cost img){width:3.9rem;height:3.9rem}.dk #mkt.cmp .tile{padding-bottom:.6rem;gap:0}.dk #mkt.cmp .kd{margin-bottom:.2rem}.dk #mkt.cmp .cost{font-size:calc(25px*var(--tz))}.dk #mkt.cmp .rt{margin-top:.2rem}.dk #info{min-height:4.4rem!important}
+/* coins sit in the market, next to what they buy */
+.dk #tray #gold{order:0;margin-left:auto;background:none;padding:0;font-size:calc(34px*var(--tz));gap:.35rem;line-height:1}.dk #tray #gold img,.dk #tray #gold .coin{flex:none}.dk #tray h4{gap:.9rem}
+
+/* character creator: you on the left, choices on the right, nothing out of sight */
+.dk #sheet[data-t="Make your own"]>div{width:min(82rem,100%);height:min(50rem,94vh);display:flex;flex-direction:column}.dk #sheet[data-t="Make your own"] .body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}.dk .mk2{flex:1;min-height:0;grid-template-columns:22rem minmax(0,1fr);gap:2.4rem}.dk .mkl2{position:static;grid-template-columns:1fr;align-content:center;gap:1.6rem;padding:1.3rem;margin:0;background:#1a0a14b0;box-shadow:0 0 0 .2rem #6b3a22}.dk #mkp{width:100%;height:auto;aspect-ratio:1;box-shadow:0 0 0 .2rem var(--ink),0 0 0 .45rem #c98b56}.dk .mkb{grid-template-columns:1.5fr 1fr;gap:1.1rem}.dk .mkb .btn{padding-inline:.3rem}
+.dk .mkr2{min-height:0;display:flex;flex-direction:column}.dk .mkt{gap:.6rem;padding:.2rem .2rem .9rem;flex-wrap:wrap}.dk .mkt button{min-height:2.7rem;padding:.2rem 1.15rem .5rem;font-size:calc(19px*var(--tz))}.dk #mko{flex:1;min-height:0;overflow:hidden auto;padding:0 .5rem .5rem .1rem;scrollbar-width:thin;scrollbar-color:#a5653a #0000}.dk #mko h3{margin:.5rem 0 .6rem}.dk .mkg{grid-template-columns:repeat(auto-fill,minmax(6.9rem,1fr));gap:.8rem;padding:.25rem}.dk .mkg button{font-size:calc(15px*var(--tz));padding:.4rem .2rem .55rem;gap:.3rem}.dk .mkg img{width:5.6rem;height:5.6rem}.dk .mkg button:hover{filter:brightness(1.25)}.dk .mkc{gap:.95rem;padding:.4rem}.dk .mkc button{width:3rem;height:3rem}.dk .mkc button:hover{transform:translateY(-.15rem)}
+/* your plate on the title screen opens your profile */
+.dk .dpb{grid-column:1/-1;position:relative;display:grid;grid-template-columns:5rem minmax(0,1fr);gap:.5rem 1rem;align-items:center;background:none;border:0;box-shadow:none;padding:0;min-height:0;color:inherit;font:inherit;text-align:left;width:100%}.dk .dpb>img{width:5rem;height:5rem;box-shadow:0 0 0 .15rem var(--ink),0 0 0 .3rem #c98b56;image-rendering:pixelated}.dk .dpb em{grid-column:1/-1;font-style:normal;font-size:calc(17px*var(--tz));color:#ffcf4d;text-align:right;line-height:1}.dk .dpb:hover>img{box-shadow:0 0 0 .15rem var(--ink),0 0 0 .34rem var(--gold)}.dk .dpb:hover em{color:#fff}
+
+/* the boss always has a clear spot of its own in the score panel */
+.dk #scene>#bossb{display:none}.dk #dboss:has(#bossb){min-height:7.4rem}.dk #dboss{container-type:size}.dk #dboss #bossb>img{width:min(8.6rem,92cqh);height:min(8.6rem,92cqh)}
+.dk #sheet[data-t="Last brew"]>div{width:min(60rem,100%)}
+.dk #top:has(#bossb){gap:.5rem}.dk #top:has(#bossb) #dboss{min-height:5.6rem}.dk #top:has(#bossb) .hk{min-height:1.95rem}.dk #top:has(#bossb) #dstat{gap:.2rem}.dk #top:has(#bossb) #dstat>div{padding:.15rem .75rem .25rem}.dk #top:has(#bossb) #menu{min-height:1.95rem;margin-top:-.45rem}.dk #top:has(#bossb) #lives{margin:0;padding:.35rem}.dk #top:has(#bossb) #bar{gap:.25rem}
+.dk #mko{display:flex;flex-wrap:wrap;gap:.2rem 2rem;align-content:flex-start}.dk #mko section{max-width:100%}.dk .mkg{display:flex;flex-wrap:wrap;gap:.7rem}.dk .mkg button{width:6.4rem}.dk .mkg img{width:5.2rem;height:5.2rem}
+.dk #end .body{max-width:none;padding-inline:max(2rem,calc(50% - 32rem))}
 
 body.dsc{padding:var(--discord-safe-area-inset-top,env(safe-area-inset-top,0)) var(--discord-safe-area-inset-right,env(safe-area-inset-right,0)) var(--discord-safe-area-inset-bottom,env(safe-area-inset-bottom,0)) var(--discord-safe-area-inset-left,env(safe-area-inset-left,0))}.dsc #ways [data-w=google]{display:none}

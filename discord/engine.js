@@ -6,7 +6,9 @@ const FAM={e:'Ember',t:'Tide',r:'Root',m:'Moon',v:'Venom',i:'Frost',w:'Wild'},FA
 const s_=(n,w)=>n+' '+w+(n===1?'':'s'),times=n=>n===1?'':n===2?' twice':` ${n} times`;
 // Copying skips over other copying cards, so two of them can't chase each other
 const COPIES=['petal','dream','homun'];
-function copy(x,i,L,c,way){let j=x[way](i),g=0;while(j!=null&&COPIES.includes(x.G.loop[j].id)&&g++<SLOTS)j=x[way](j);const o=j!=null&&x.G.loop[j];if(o&&!COPIES.includes(o.id))CARD[o.id].fx(x,i,L*o.n,c)}
+// copying a x card adds the two stacks together. Multiplying them (14 petals on 10 scales = 140 scales) is what made runs endless
+let MULC=null;const isMul=id=>(MULC??=new Set(Object.keys(CARD).filter(k=>/×/.test(CARD[k].d(2,{}))))).has(id);
+function copy(x,i,L,c,way){let j=x[way](i),g=0;while(j!=null&&COPIES.includes(x.G.loop[j].id)&&g++<SLOTS)j=x[way](j);const o=j!=null&&x.G.loop[j];if(o&&!COPIES.includes(o.id))CARD[o.id].fx(x,i,isMul(o.id)?L+o.n-1:L*o.n,c)}
 // hear(x,me,L,i,dep) runs whenever any card i goes off. end(x,me,L) runs at the end of every lap.
 // L is the card's strength: how many are stacked, doubled by some runes. fx may queue other cards with x.go(slot).
 const CARD={
@@ -29,7 +31,7 @@ const CARD={
  ginseng:{n:'Ginseng',f:'r',c:1,d:L=>`+${15*L} points, or +${75*L} on the last lap`,fx:(x,i,L)=>x.pt((x.lap===x.laps?75:15)*L)},
  vine:{n:'Loop vine',f:'r',c:2,d:L=>`+${5*L} mult. Adds ${s_(L,'extra lap')} to every brew`,fx:(x,i,L)=>x.mu(5*L)},
  moth:{n:'Moth dust',f:'m',c:0,d:L=>`+${L} mult, or +${3*L} if a Moon card went off just before it`,fx:(x,i,L)=>x.mu((x.was==='m'||x.was==='w'?3:1)*L)},
- petal:{n:'Moon petal',f:'m',c:0,d:L=>`Copies the card before it${times(L)}`,fx:(x,i,L,c)=>copy(x,i,L,c,'prev')},
+ petal:{n:'Moon petal',f:'m',c:0,d:L=>`Copies the card before it${times(L)}${L>1?'. On a × card, the stacks add up instead':''}`,fx:(x,i,L,c)=>copy(x,i,L,c,'prev')},
  bat:{n:'Bat wing',f:'m',c:1,d:L=>`+${L} mult. Flies across and sets off the card opposite${times(L)}`,fx:(x,i,L)=>{x.mu(L);const j=x.opp(i);if(j!=null)for(let k=0;k<L;k++)x.go(j)}},
  bone:{n:'Bone dust',f:'m',c:1,d:L=>`+${2*L} mult. The first time on the last lap, ×${1+.5*L} mult instead`,fx:(x,i,L,c)=>{if(x.lap===x.laps&&!x.once[c.k]){x.once[c.k]=1;x.tm(1+.5*L)}else x.mu(2*L)}},
  star:{n:'Stardust',f:'w',c:1,d:L=>`+${10*L} points and +${L} mult. Counts as every family`,fx:(x,i,L)=>{x.pt(10*L);x.mu(L)}},
@@ -55,7 +57,7 @@ const CARD={
  raven:{n:'Raven',f:'m',c:1,d:L=>`+${L} mult. Sets off the card before it, up to ${3*L} times a lap`,fx:(x,i,L,c)=>{x.mu(L);if(x.lapCnt[c.k]<=3*L)x.go(x.prev(i))}},
  ghost:{n:'Ghost',f:'m',c:1,d:L=>`+${2*L} mult. Comes back at the end of every lap and goes off again${times(L)}`,fx:(x,i,L)=>x.mu(2*L),end:(x,me,L)=>{for(let k=0;k<L;k++)x.go(me)}},
  web:{n:'Spider web',f:'m',c:1,d:L=>`+${L} mult, and +${L} more whenever a card is set off by another card`,fx:(x,i,L)=>x.mu(L),hear:(x,me,L,i,dep)=>dep>0&&x.mu(L)},
- dream:{n:'Dreamcatcher',f:'m',c:1,d:L=>`Copies the card after it${times(L)}`,fx:(x,i,L,c)=>copy(x,i,L,c,'next')},
+ dream:{n:'Dreamcatcher',f:'m',c:1,d:L=>`Copies the card after it${times(L)}${L>1?'. On a × card, the stacks add up instead':''}`,fx:(x,i,L,c)=>copy(x,i,L,c,'next')},
  moonstone:{n:'Moonstone',f:'m',c:2,d:L=>`×${(1+.02*L).toFixed(2)} mult, and stronger the later it is in a chain`,fx:(x,i,L)=>x.tm(1+.02*L*x.chain)},
  bubble:{n:'Soap bubble',f:'t',c:1,d:L=>`+${12*L} points. Raises your chain limit by ${8*L}`,fx:(x,i,L)=>x.pt(12*L)},
  flip:{n:'Trick coin',f:'e',c:1,d:L=>`50% chance of +${8*L} mult, otherwise +${L}`,fx:(x,i,L)=>x.roll(.5)?x.mu(8*L):x.mu(L)},
@@ -63,7 +65,7 @@ const CARD={
  rabbit:{n:'Rabbit',f:'r',c:1,d:L=>`+${12*L} points. While it's in your loop, every chance is ${15*L}% better`,fx:(x,i,L)=>x.pt(12*L)},
  flask:{n:'Leaky flask',f:'w',c:1,d:L=>`+${10*L} points, and drips ${s_(2*L,'extra drop')} into the pot. Counts as every family`,fx:(x,i,L)=>{x.pt(10*L);x.more+=2*L}},
  slime:{n:'Slime',f:'w',c:1,d:L=>`+${5*L} points and +${L} mult for each family in your loop. Counts as every family`,fx:(x,i,L)=>{const n=FAMS.filter(f=>x.ring.some(j=>j!==i&&x.is(j,f))).length;x.pt(5*L*n);x.mu(L*n)}},
- homun:{n:'Homunculus',f:'w',c:2,d:L=>`Copies the card before it and the card after it${times(L)}. Counts as every family`,fx:(x,i,L,c)=>{copy(x,i,L,c,'prev');copy(x,i,L,c,'next')}},
+ homun:{n:'Homunculus',f:'w',c:2,d:L=>`Copies the card before it and the card after it${times(L)}${L>1?' (× cards add up instead)':''}. Counts as every family`,fx:(x,i,L,c)=>{copy(x,i,L,c,'prev');copy(x,i,L,c,'next')}},
  // Venom builds poison. At the end of every lap, poison gives that much mult, and it stays for the next lap.
  shade:{n:'Nightshade',f:'v',c:0,d:L=>`+${3*L} poison`,fx:(x,i,L)=>x.po(3*L)},
  viper:{n:'Viper',f:'v',c:0,d:L=>`+${5*L} poison when the ladle hits it, but only +${L} when another card does`,fx:(x,i,L)=>x.po((x.dep?1:5)*L)},
@@ -254,7 +256,7 @@ const STOP={
  road:{n:'Open road',pic:'boots',d:'Nothing here but a nice walk. Look where it leads',w:0},
  door:{n:'A lit door',pic:'lantern',d:'Somebody is home. Who knows who',w:0,go:G=>visit(G)},
  stall:{n:'Night market',pic:'purse',d:'The market opens for your next brew',w:2,go:G=>{G.shop.open=1}},
- forge:{n:'Forge',pic:'anvil',d:'Make one card stronger',w:2,go:G=>{const l=mine(G);if(l.length)G.gift={k:'forge',t:'Which card should be stronger?',ids:l.map(c=>c.k)}}},
+ forge:{n:'Forge',pic:'anvil',d:'Three of your cards, at random. Make one stronger',w:2,go:G=>{const l=shuf([...mine(G)]).slice(0,3);if(l.length)G.gift={k:'forge',t:'Which card should be stronger?',ids:l.map(c=>c.k)}}},
  library:{n:'Library',pic:'recipe',d:'Pick one of three runes, free',w:1.5,go:G=>gift(G,'runes','Pick a rune',r=>r<.55?0:r<.9?1:2)},
  attic:{n:'Attic',pic:'kite',d:'Pick one of three trinkets, free',w:1.5,go:G=>gift(G,'trs','Pick a trinket',r=>r<.65?0:r<.95?1:2)},
  grove:{n:'Grove',pic:'acorn',d:'Pick a family. Your next three card offers are all from it',w:1.5,go:G=>{const p=shuf(FAMS.filter(f=>Object.keys(CARD).filter(k=>CARD[k].f===f&&open_(G,k)).length>3)).slice(0,3);G.gift={k:'fam',t:'Which family do you want more of?',ids:p}}},
@@ -262,7 +264,7 @@ const STOP={
  spring:{n:'Hot spring',pic:'whirl',d:'One extra lap in your next brew',w:1,go:G=>{G.tw={lap:(G.tw?.lap||0)+1}}},
  shrine:{n:'Shrine',pic:'candle',d:'Relights a candle, or 6 coins if they are all lit',w:1,go:G=>{if(G.candles<(G.maxc||3))G.candles++;else G.coins+=6}},
  carver:{n:'Rune carver',pic:'carver',d:'Pick one of your runes and get a second copy',w:1.4,can:G=>runesIn(G).length>1,go:G=>{const l=runesIn(G);if(!l.length){G.coins+=4;return'You have no runes to copy, so the carver gives you 4 coins.'}G.gift={k:'copyr',t:'Which rune should be copied?',ids:l}}},
- polisher:{n:'Trinket polisher',pic:'polisher',d:'Make one of your trinkets stronger',w:1.4,can:G=>trksUp(G).length>1,go:G=>{const l=trksUp(G);if(!l.length){G.coins+=4;return'You have no trinket to polish, so you get 4 coins.'}G.gift={k:'polish',t:'Which trinket should be stronger?',ids:l}}},
+ polisher:{n:'Trinket polisher',pic:'polisher',d:'Three of your trinkets, at random. Make one stronger',w:1.4,can:G=>trksUp(G).length>1,go:G=>{const l=shuf([...trksUp(G)]).slice(0,3);if(!l.length){G.coins+=4;return'You have no trinket to polish, so you get 4 coins.'}G.gift={k:'polish',t:'Which trinket should be stronger?',ids:l}}},
  // stops with a catch
  swamp:{n:'Sticky swamp',pic:'swamp',good:'12 coins from the mud',bad:'Targets are 60% higher tonight',w:.9,hz:1,go:G=>{G.coins+=12;tonight(G,{q:.6});return'You wade out with 12 coins and very wet socks.'}},
  idol:{n:'Cursed idol',pic:'idol',good:'Pick one of three great trinkets',bad:'Targets are doubled tonight',w:.8,hz:1,go:G=>{tonight(G,{q:1});gift(G,'trs','The idol grins. Pick a trinket',()=>2)}},
@@ -359,7 +361,7 @@ function takePart(M){const o=M.offer;if(!o)return;if(o.keep){const old=M.parts[o
 function payRun(M,G){const x=runXp(G),g=runGl(G),dx=x-(G.px||0),dg=g-(G.pg||0),a=levelOf(M.xp);if(dx<=0)return null;G.px=x;G.pg=g;M.xp+=dx;M.gl+=dg;const b=levelOf(M.xp);let bonus=0;for(let l=a.l+1;l<=b.l;l++)bonus+=l<PACKS.length?5:20;M.gl+=bonus;
  const items=[],pots=[];for(let l=a.l+1;l<=b.l;l++){items.push(...(PACKS[l]||[]));for(const k in POTS_)if(POTS_[k].l===l)pots.push(k)}
  if(!M.offer&&(G.done||0)>=3)M.offer=findPart(G.night);return{dx,dg:dg+bonus,from:a,to:b,items,pots}}
-const NIGHTS=8,BIG=1e300,BASE=[1200,8000,75000,1.2e6,6e7,1.2e10,8e12,8e15];
+const NIGHTS=8,BIG=1e300,BASE=[3000,20000,4e5,8e6,5e8,1.6e12,2e17,3e22],OLD_=[1200,8000,75000,1.2e6,6e7,1.2e10,8e12,8e15];
 // All chance goes through RND. In a daily brew it is reset from the date before each thing that is dealt, so everyone sees the same offers whatever they chose before.
 let RND=Math.random;
 const mul=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -374,13 +376,17 @@ const rule=G=>{if(G.rd<2){const t=twistOf(G),l=G.tw&&G.tw.lap;if(!t)return l?{la
  const a=G.night===NIGHTS?FINAL:BOSS[G.boss],b=BOSS[G.boss2];return b&&b!==a?{...both(a,b),n:a.n,d:`${a.d}. Also, ${b.d[0].toLowerCase()+b.d.slice(1)}`}:a};
 const nice=q=>{const m=10**Math.max(0,Math.floor(Math.log10(q))-1);return Math.round(q/m)*m};
 const heatQ=G=>{const h=G.heat||0;return(h>0?1.5:1)*(h>2&&G.rd===2?2:1)*(h>7?1.3**(Math.min(G.night,20)-1):1)};
-const quota=G=>G.goal||Math.min(BIG,nice(8**Math.min(5,Math.max(0,G.night-3))*(G.night<=NIGHTS?BASE[G.night-1]:BASE[NIGHTS-1]*6**(G.night-NIGHTS)*1.6**((G.night-NIGHTS)**2))*[1,1.7,1.7][G.rd]*(G.pot==='moon'?3:1)*(1+nite(G,'q')+(rule(G).q||0))*heatQ(G)));
+// after the Moon King every night is a bigger jump than the last: about 9 more zeros, then 14, 18, 22
+const past=k=>Math.min(BIG,BASE[NIGHTS-1]*10**(7*k+2.2*k*k));
+// a run that started before 4.4 finishes with the targets it started with
+const before=G=>8**Math.min(5,Math.max(0,G.night-3))*(G.night<=NIGHTS?OLD_[G.night-1]:OLD_[NIGHTS-1]*6**(G.night-NIGHTS)*1.6**((G.night-NIGHTS)**2))*[1,1.7,1.7][G.rd];
+const quota=G=>G.goal||Math.min(BIG,nice((G.hard?(G.night<=NIGHTS?BASE[G.night-1]:past(G.night-NIGHTS))*[1,1.8,2.2][G.rd]:before(G))*(G.pot==='moon'?3:1)*(1+nite(G,'q')+(rule(G).q||0))*heatQ(G)));
 const trk=(G,id)=>G.tr.find(t=>t.id===id)?.n||0;
 const power=c=>c.n*2**c.rn.filter(r=>r==='amp'||r==='heavy').length*3**c.rn.filter(r=>r==='shatter').length;
 const lapsOf=G=>{const R=rule(G);// 3 laps to start with, and one more on nights 3, 5 and 7
  return Math.max(1,3+Math.min(3,Math.floor((G.night-1)/2))+(R.norune?0:runesOf(G,'spiral'))+(G.pot==='moon'?1:0)+nite(G,'laps')+(R.laps||0)+(R.notrk?0:trk(G,'glass'))+G.loop.reduce((a,c)=>a+(c&&c.id==='vine'?(R.norune?c.n:power(c)):0),0))};
 const mk=(G,id)=>({k:G.uid++,id,n:1,rn:[]});
-function newRun(M,daily,heat){const G={v:2,daily:daily||undefined,seed:0,night:1,rd:0,boss:'',coins:5,candles:3,open:5,loop:Array(SLOTS).fill(null),tr:[],uid:1,phase:'build',roll:2,lastWin:null,last:null,best:0,most:0,pay:null};
+function newRun(M,daily,heat){const G={v:2,hard:1,daily:daily||undefined,seed:0,night:1,rd:0,boss:'',coins:5,candles:3,open:5,loop:Array(SLOTS).fill(null),tr:[],uid:1,phase:'build',roll:2,lastWin:null,last:null,best:0,most:0,pay:null};
  if(M){G.lvl=levelOf(M.xp).l;G.pot=M.pot;G.gear=gearOf(M);G.coins+=Math.floor(G.gear.coins||0)+(M.pot==='gold'?8:0)}G.seed=seeded(G,'seed0',()=>RND()*2**31|0);if(heat){G.heat=heat;if(heat>3){G.candles=2;G.maxc=2}}
  newBoss(G);stock(G);G.bag=[null,null,null];makeMap(G);G.way=1;G.draft={lock:[0,0,0],left:1};hand(G);return G}
 // Random, but always a hand that can score something and never one that wins the night by itself
