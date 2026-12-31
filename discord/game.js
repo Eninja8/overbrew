@@ -1081,28 +1081,36 @@ const WA={news(){news()},words(){words()},word(b){sheet(WORDS[b.dataset.w].n,wor
 // the first run spells out what to tap. After that, descriptions only say what things are
 const newbie=()=>!!tut||!(opt.runs||[]).length;
 
-/* ---------- Patch notes. Newest first, written for players. Add a block here with every release ---------- */
+/* ---------- Patch notes. Newest first. Plain dev log: what was added, changed or fixed, no slogans. Add a block with every release ---------- */
 const NEWS=[
- ['4.5','Dec 30','Patch notes',['This page! Find it in the menu. A dot shows up when there is something new.','The bard got a proper thumb.']],
- ['4.4','Dec 30','Harder, and it ends',['The first three nights are much tougher. Night 5 is a bit kinder.','After the Moon King, targets climb a lot faster every night.','Copying a × card adds the stacks together now, so runs can\'t go on forever.','The Forge and the Trinket polisher offer three random choices.','New character creator. You can see your character the whole time.','On a computer: coins sit in the market, and pointing at something lights up the cards it affects.','Click your picture on the title screen to open your profile.']],
- ['4.3','Dec 30','Computer controls',['Point at anything to read it. Click once to buy it, or to go there on the map.','New keys: Space goes on, D rerolls, E sells, W moves a card to your bag and back.']],
- ['4.2','Dec 30','Smooth again',['The game no longer slows down when animation effects are turned off on your computer.','Choose full or calm effects in the menu.']],
- ['4.1','Dec 30','Faster',['Brewing is much smoother, and lightning keeps up with the ladle.']],
- ['4.0','Dec 30','Made for computers',['A whole new layout for big screens, with dragging and keys.']],
- ['3.10','Dec 29','Friends and upgrades',['Upgrades show the old number and the new one.','Send friend requests from the leaderboard.']],
- ['3.9','Dec 28','Fresh paint',['Soot, the pot and the fire were redrawn, and the app got a new icon.']],
- ['3.8','Dec 28','Meet the bosses',['Every boss is a character now.']],
- ['3.7','Dec 28','Discord',['Play Overbrew inside Discord.']],
- ['3.5','Dec 28','The shop comes alive',['Soot wanders about, and there are secrets to find on the title screen.']],
- ['3.2','Dec 28','Sign in',['Sign in with Google or Discord to save your game online.','Invite links for friends.']],
- ['3.0','Dec 28','Faces',['Visitors move and have new art. Make your own character for your picture.']],
- ['2.6','Dec 27','New art',['Every card, trinket, potion and pot was redrawn.']],
- ['2.2','Dec 27','Friends',['Add friends, see their profiles and watch them play live.']],
- ['2.0','Dec 27','The road',['A map between brews, Venom and Frost cards, 51 new items, achievements and heat levels.']],
- ['1.1','Dec 26','Leaderboards',['See how your biggest brew compares.']],
- ['1.0','Dec 26','Hello!',['The first version of Overbrew.']]],
+ ['4.5','Dec 30',['Added patch notes to the menu','Redrew the bard\'s strumming hand']],
+ ['4.4','Dec 30',['Raised targets on nights 1-3 and 6-8','Lowered the night 5 target','Endless targets now scale much faster','Copy cards (Moon petal, Dreamcatcher, Homunculus) add their stacks to × cards instead of multiplying them','Forge and Trinket polisher offer 3 random picks instead of everything you own','Runs started before 4.4 keep the old targets','Rebuilt the character creator','PC: coins moved to the market','PC: hovering a card or trinket highlights what it affects','PC: click your picture on the title screen to open your profile','Fixed the boss portrait showing up behind the score panel','Fixed arrowheads in Last brew']],
+ ['4.3','Dec 30',['PC: hover for info, one click to buy or travel','PC: new keys. Space to continue, D reroll, E sell, W bag','PC: removed the Buy, Place and Sell buttons']],
+ ['4.2','Dec 30',['Fixed the game running at 5 fps when Windows animation effects are off','Added an effects setting: full or calm']],
+ ['4.1','Dec 30',['Fixed freezes when the pot shakes','Effects no longer fall behind on slow computers']],
+ ['4.0','Dec 30',['New PC layout','Drag and drop for cards, runes and trinkets','Added keyboard controls']],
+ ['3.10','Dec 29',['Upgrades show old and new values','Friend requests from the leaderboard','Fixed the ladle idling at the start of a brew']],
+ ['3.9','Dec 28',['Redrew Soot and the burners','New app icon','Fixed text overflowing in Discord']],
+ ['3.8','Dec 28',['Added art for all 17 bosses','Redrew the fire and the pot']],
+ ['3.7','Dec 28',['Added the Discord version']],
+ ['3.6','Dec 28',['Google and Discord can be unlinked']],
+ ['3.5','Dec 28',['Title screen can be swiped','More title screen events','Redrew the ladle']],
+ ['3.3','Dec 28',['Google and Discord can be linked to one account','Added invite links']],
+ ['3.2','Dec 28',['Added Google and Discord sign-in','Added cloud saves']],
+ ['3.1','Dec 28',['Added a glossary','Added a poison counter','Shortened item descriptions']],
+ ['3.0','Dec 28',['Animated visitors','Added the character creator']],
+ ['2.8','Dec 28',['Added profile pictures','Spectating follows the player\'s speed and skips']],
+ ['2.7','Dec 27',['New branching map','Added risky stops, the Rune carver and the Trinket polisher','Runes can be bought into the bag']],
+ ['2.6','Dec 27',['Redrew all cards, trinkets, potions and pots']],
+ ['2.4','Dec 27',['× bonuses fade after 5 uses in a brew','Raised targets','Repeat runes cost more']],
+ ['2.2','Dec 27',['Added friends, profiles and spectating']],
+ ['2.1','Dec 27',['Arrows show what each card affects']],
+ ['2.0','Dec 27',['Added the map','Added Venom and Frost cards','51 new items','Added achievements and heat levels','Added the brew breakdown']],
+ ['1.2','Dec 27',['Added run history']],
+ ['1.1','Dec 26',['Added leaderboards']],
+ ['1.0','Dec 26',['First release']]],
  newsNew=()=>!!opt.tut&&opt.nw!==VER,newsDot=()=>newsNew()?'<i class="dot" aria-label="new"></i>':'';
-function news(){const was=opt.nw,n=NEWS.findIndex(x=>x[0]===was),fresh=newsNew()?n<0?1:n:0;opt.nw=VER;write(KEY+'o',opt);sheet('Patch notes',`<div class="news">${NEWS.map((x,i)=>`<section><h3><b>${x[0]}</b><span>${x[2]}</span>${i<fresh?'<span class="new">New</span>':''}<small>${x[1]}</small></h3><ul>${x[3].map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')}</div>`,'<button class="btn alt" data-a="menu">Menu</button>');if(view==='title')draw()}
+function news(){const was=opt.nw,n=NEWS.findIndex(x=>x[0]===was),fresh=newsNew()?n<0?1:n:0;opt.nw=VER;write(KEY+'o',opt);sheet('Patch notes',`<div class="news">${NEWS.map((x,i)=>`<section><h3><b>${x[0]}</b>${i<fresh?'<span class="new">New</span>':''}<small>${x[1]}</small></h3><ul>${x[2].map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')}</div>`,'<button class="btn alt" data-a="menu">Menu</button>');if(view==='title')draw()}
 /* ---------- Cloud saves: sign in with Google or Discord and the game follows you to any device. Nobody has to: guests play everything ---------- */
 let CLs={run:0,ask:null,again:0,back:'cloud',msg:''};
 const cloudApp=()=>netReady()&&netApp(),cloudOn=()=>cloudApp()&&!!opt.net&&!!opt.net.in,
