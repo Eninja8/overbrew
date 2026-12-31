@@ -382,6 +382,8 @@ body:has(#visit.on) :is(.toast,.said){left:50%;right:auto;top:4px;bottom:auto;tr
 .upfx>u{position:absolute;inset:0;border-radius:50%;opacity:0;box-shadow:0 0 0 4px #fff3c0;animation:rng_ .42s steps(7)}.upfx.up>u{box-shadow:0 0 0 6px #ffcf4d,0 0 26px 8px #ffcf4d;animation-duration:.6s}
 @keyframes spk_{0%{opacity:1}60%{opacity:1}100%{opacity:0;left:var(--x);top:var(--y)}}@keyframes rng_{0%{opacity:1;scale:.9}100%{opacity:0;scale:1.28}}
 .upfx>b{position:absolute;left:50%;top:0;translate:-50% 0;font:400 calc(44px*var(--tz,1))/1 "Jersey 10",monospace;color:#a6ec58;opacity:0;text-shadow:3px 0 #1a0a14,-3px 0 #1a0a14,0 3px #1a0a14,0 -3px #1a0a14,2px 2px #1a0a14,-2px -2px #1a0a14,2px -2px #1a0a14,-2px 2px #1a0a14;animation:upnum .85s steps(14)}@keyframes upnum{0%{opacity:0;top:26%}15%{opacity:1}75%{opacity:1}100%{opacity:0;top:-34%}}
+#title h1 i.lit{filter:brightness(1.28)}#title h1 i.gd{filter:brightness(1.12) hue-rotate(38deg) saturate(1.35)}#title h1 i{transition:filter .16s steps(3)}
+.tun{position:fixed;z-index:60;translate:-50% 0;pointer-events:none;visibility:visible!important;background:#2a1226;color:#ffcf4d;padding:7px 16px 9px;font-size:calc(19px*var(--tz,1));white-space:nowrap;box-shadow:inset 0 0 0 2px #7a5aa8,0 0 0 3px var(--ink);animation:tun_ .3s steps(5)}@keyframes tun_{0%{opacity:0;margin-top:14px}}
 
 
 /* ---------- The computer version. 1rem is 16 dots on a 1600 wide window and grows with it ---------- */
@@ -545,5 +547,6 @@ body.dk.t #app{display:block;padding:0;background:#1a0a16}body.dk.t #scene{inset
 .dk .frf{border-top:.15rem solid #6b3a22;margin-top:.6rem;padding:.7rem .3rem 0}.dk .frf #bm{margin:0 0 .5rem;font-size:calc(16px*var(--tz));min-height:0}.dk .frf #bm:empty{display:none}.dk .fad{display:flex;gap:.6rem;align-items:center}.dk .fad input{flex:1;min-width:0;height:2.3rem;padding:0 .7rem;border:0;background:var(--paper);color:var(--ink);font:inherit;font-size:calc(16.5px*var(--tz));box-shadow:0 0 0 .13rem var(--ink)}.dk .fad .btn,.dk .fme .btn{width:auto;min-height:2.3rem;padding:.05rem .9rem .35rem;font-size:calc(16.5px*var(--tz));margin:0}.dk .fme{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.65rem;font-size:calc(16px*var(--tz));color:#d9c3ad}.dk .fme .cd{font-weight:400;color:#ffcf4d;user-select:text;-webkit-user-select:text}
 .dk #tip,.dk #tip2{visibility:visible!important}
 .dk .tcn .tcx.on::before{background:linear-gradient(90deg,#ffcf4d var(--p,0%),#a8783a var(--p,0%))}.dk .tcm.nx,.dk .tcm.pv{animation-fill-mode:none}
+.dk .tun{font-size:calc(22px*var(--tz))}
 
 body.dsc{padding:var(--discord-safe-area-inset-top,env(safe-area-inset-top,0)) var(--discord-safe-area-inset-right,env(safe-area-inset-right,0)) var(--discord-safe-area-inset-bottom,env(safe-area-inset-bottom,0)) var(--discord-safe-area-inset-left,env(safe-area-inset-left,0))}.dsc #ways [data-w=google]{display:none}

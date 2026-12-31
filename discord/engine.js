@@ -620,6 +620,8 @@ const ACH={
  daily:{n:'Daily grind',d:'Beat a brew in the daily',pic:'calendar',t:c=>c.win&&!!c.g.daily},
  heat1:{n:'Turn it up',d:'Win on heat 1 or more',pic:'lava',t:c=>c.G.phase==='won'&&c.g.heat>=1},
  heat4:{n:'Out of the frying pan',d:'Win on heat 4 or more',pic:'volcano',t:c=>c.G.phase==='won'&&c.g.heat>=4},
+ tune:{n:'Play it by ear',d:'The title screen has been humming to you this whole time. Hum some of it back',pic:'bell',t:()=>false},
+ encore:{n:'Encore',d:'The song has five parts you can play back to it. Find them all',pic:'chalice',t:()=>false},
  recipe:{n:'The recipe on the wall',d:'Keep the vampires out. Turn up the heat, twice. Then two bits of green. It all goes in the pot at home',pic:'ladle',t:()=>false},
  heat8:{n:'Into the fire',d:'Win on heat 8',pic:'phoenix',t:c=>c.G.phase==='won'&&c.g.heat>=8},
 };
