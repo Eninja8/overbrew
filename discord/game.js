@@ -1781,8 +1781,8 @@ function introShow(){return new Promise(end=>{const e=document.createElement('di
  const cv_=e.querySelector('canvas'),q=cv_.getContext('2d'),L=[...e.querySelectorAll('i')],U_=Math.max(2,Math.round(Math.min(innerWidth/200,innerHeight/125))),W_=cv_.width=Math.ceil(innerWidth/U_),H_=cv_.height=Math.ceil(innerHeight/U_);
  const run_=racPic(1),top_=racPic(2),idle=racPic(0),KW_=16,n=9,x0=Math.round(W_/2-n*KW_/2),y0=Math.round(H_*.72),HOP=[0,1,2,3,4,5,6,7],T0=.45,B_=.36,at=HOP.map(i=>T0+(i>>1)*B_+(i%2)*B_*.62),hit=T0+4*B_,stop=hit+1.55,C=['#ff8a4a','#ffd257','#a6ec58','#5cc8f0','#b58af0','#f07ab0','#ffd257','#ff8a4a'];
  let ac=null,t0=performance.now(),done=0,bits=[],last=-1,out=null;
- try{if(opt.snd||opt.mus){if(window.desk&&!AC)wake();if(AC&&AC.state==='running'){ac=AC;out=ac.createGain();out.gain.value=3;out.connect(ac.destination);const s=ac.currentTime+.02,no=(t,p,d,v)=>{voice(ac,out,s+t,p,d,v,'triangle');voice(ac,out,s+t,p,d*.5,v*.18,'square')};
-  [0,4,7,9,10,9,7,4].forEach((p,i)=>no(at[i],p-21,.3,.075));[1,3,5,7].forEach(i=>[3,7,13].forEach(p=>no(at[i],p,.13,.022)));[12,15].forEach((p,i)=>no(hit-.09+i*.045,p+3,.08,.03));[-21,-9,3,7,13,19].forEach(p=>no(hit,p,1.3,p<0?.08:.034));hiss(ac,out,s+hit,.18,.05)}}}catch{}
+ const play=()=>{try{if(opt.snd||opt.mus){if(window.desk&&!AC)wake();if(AC&&AC.state==='running'){ac=AC;out=ac.createGain();out.gain.value=3;out.connect(ac.destination);const s=ac.currentTime+.02,no=(t,p,d,v)=>{voice(ac,out,s+t,p,d,v,'triangle');voice(ac,out,s+t,p,d*.5,v*.18,'square')};
+  [0,4,7,9,10,9,7,4].forEach((p,i)=>no(at[i],p-21,.3,.075));[1,3,5,7].forEach(i=>[3,7,13].forEach(p=>no(at[i],p,.13,.022)));[12,15].forEach((p,i)=>no(hit-.09+i*.045,p+3,.08,.03));[-21,-9,3,7,13,19].forEach(p=>no(hit,p,1.3,p<0?.08:.034));hiss(ac,out,s+hit,.18,.05)}}}catch{}};
  const fin=()=>{if(done)return;done=1;removeEventListener('keydown',fin,true);e.classList.add('bye');if(out)try{out.gain.linearRampToValueAtTime(0,ac.currentTime+.25)}catch{}introOn=0;setTimeout(()=>e.remove(),calm?0:260);end()};e.addEventListener('pointerdown',v=>{v.stopPropagation();fin()});addEventListener('keydown',v=>{v.preventDefault();v.stopImmediatePropagation();fin()},{capture:true,once:true});
  const draw_=t=>{const cx=W_/2;q.fillStyle='#160a1c';q.fillRect(0,0,W_,H_);
   // a spotlight, in dots like the rest of the game
@@ -1796,8 +1796,9 @@ function introShow(){return new Promise(end=>{const e=document.createElement('di
   bits=bits.filter(b=>b.l-->0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.07;const x=Math.round(b.x),y=Math.round(b.y);q.fillStyle=b.c;if(b.n){q.fillRect(x,y,3,2);q.fillRect(x+2,y-5,1,6);q.fillRect(x+2,y-5,3,1)}else q.fillRect(x,y,2,2)}
   const pr=t>=hit?3:i>=0&&t-at[i]<.2?3:0;if(X>x0-33)q.drawImage(P_,Math.round(X-11),Math.round(ky-23-Y+(Y<1?pr:0)))};
  if(calm){L.forEach(l=>l.classList.add('in'));e.classList.add('hit');draw_(hit+1);setTimeout(fin,1300);return}
- // the first drawn frame starts the clock, so the picture and the sound stay together
- const fr=()=>{if(done)return;const t=window.introT??(performance.now()-t0)/1000;draw_(t);if(t>stop)return fin();requestAnimationFrame(fr)};t0=performance.now();fr()})}
+ const fr=()=>{if(done)return;const t=window.introT??(performance.now()-t0)/1000;draw_(t);if(t>stop)return fin();requestAnimationFrame(fr)};
+ // the game is still loading behind this, so the clock and the sound wait for the second drawn frame
+ draw_(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(done)return;play();t0=performance.now();fr()}))})}
 if(introOn=introWhy()?1:0)introShow();
 // what Discord shows, in the version for computers
 if(window.desk){let was='';setInterval(()=>{const a=view==='title'?{d:'On the title screen',s:''}:tut?{d:'Learning to brew',s:''}:G?{d:`Night ${G.night}${G.night>NIGHTS?', endless':''}, brew ${G.rd+1} of 3`,s:`Best brew ${fmt(G.best||0)}`}:null,k=JSON.stringify(a);if(a&&k!==was){was=k;window.desk.act(a)}},5000)}
