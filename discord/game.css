@@ -385,6 +385,8 @@ body:has(#visit.on) :is(.toast,.said){left:50%;right:auto;top:4px;bottom:auto;tr
 #title h1 i.lit{filter:brightness(1.28)}#title h1 i.gd{filter:brightness(1.12) hue-rotate(38deg) saturate(1.35)}#title h1 i{transition:filter .16s steps(3)}
 .tun{position:fixed;z-index:60;translate:-50% 0;pointer-events:none;visibility:visible!important;background:#2a1226;color:#ffcf4d;padding:7px 16px 9px;font-size:calc(19px*var(--tz,1));white-space:nowrap;box-shadow:inset 0 0 0 2px #7a5aa8,0 0 0 3px var(--ink);animation:tun_ .3s steps(5)}@keyframes tun_{0%{opacity:0;margin-top:14px}}
 
+.bot{animation-name:botUp;transform-origin:50% 100%}@keyframes botUp{0%{transform:translateY(45%) scale(.3)}22%{transform:translateY(0) scale(1.08) rotate(-6deg)}34%{transform:none}78%{transform:none;opacity:1}100%{transform:translateY(-10%);opacity:0}}
+
 
 /* ---------- The computer version. 1rem is 16 dots on a 1600 wide window and grows with it ---------- */
 .dk{overflow:hidden;--fr:inset 0 0 0 .22rem #a5653a,inset 0 0 0 .34rem #d59a62,inset 0 0 0 .62rem #6b3a22,inset 0 0 0 .75rem #1a0a14,0 0 0 .2rem var(--ink),0 .55rem 0 .2rem #0007,0 1rem 1.6rem .3rem #0006}
