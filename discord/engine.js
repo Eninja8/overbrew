@@ -77,16 +77,16 @@ const CARD={
  stink:{n:'Stink bomb',f:'v',c:1,d:L=>`+${L} poison. At the very end of the brew it bursts: +${L}% mult for each poison you have`,fx:(x,i,L)=>x.po(L),end:(x,me,L)=>{if(x.lap===x.laps&&x.v)x.tm(1+.01*L*x.v)}},
  cobra:{n:'King cobra',f:'v',c:2,d:L=>`The first time each lap, ×${+(1+.5*L).toFixed(1)} poison. After that, +${2*L}`,fx:(x,i,L,c)=>{if(x.lapCnt[c.k]===1){const a=Math.ceil(x.v*.5*L);x.po(Math.max(2*L,a))}else x.po(2*L)}},
  widow:{n:'Black widow',f:'v',c:2,d:L=>`+${3*L} poison. At the end of every lap, poison counts ${s_(L,'extra time')}`,fx:(x,i,L)=>x.po(3*L),bite:1},
- // Frost likes it quiet. A quiet turn is when the spark lights a card and nothing else goes off.
- snow:{n:'Snowflake',f:'i',c:0,d:L=>`+${28*L} points when the ladle hits it, but only +${8*L} when another card does`,fx:(x,i,L)=>x.pt((x.dep?8:28)*L)},
+ // Frost likes it quiet. A quiet turn is when the spark lights a card and no more than one other card goes off.
+ snow:{n:'Snowflake',f:'i',c:0,d:L=>`+${30*L} points when the ladle hits it, but only +${15*L} when another card does`,fx:(x,i,L)=>x.pt((x.dep?15:30)*L)},
  frostb:{n:'Frostbite',f:'i',c:0,d:L=>`+${L} mult for each card that hasn't gone off yet this lap`,fx:(x,i,L,c)=>x.mu(L*x.ring.filter(j=>!x.lapCnt[x.G.loop[j].k]).length)},
  hail:{n:'Hailstone',f:'i',c:0,d:L=>`+${9*L} points for every lap still to go, counting this one`,fx:(x,i,L)=>x.pt(9*L*(x.laps-x.lap+1))},
- glacier:{n:'Glacier',f:'i',c:1,d:L=>`+${12*L} points, and +${7*L} more for each quiet turn so far`,fx:(x,i,L)=>x.pt(12*L+7*L*x.qt)},
- snowman:{n:'Snowman',f:'i',c:1,d:L=>`+${7*L} mult, but it melts: ${2*L} less each time it goes off in the same lap`,fx:(x,i,L,c)=>x.mu(Math.max(0,9-2*x.lapCnt[c.k])*L)},
- penguin:{n:'Penguin',f:'i',c:1,d:L=>`Huddles up: +${2*L} mult for each Frost card in an unbroken row with it`,fx:(x,i,L)=>{const r=x.ring,at=r.indexOf(i);let n=1;for(const s of[1,-1])for(let k=1;k<r.length&&n<r.length&&x.is(r[(at+s*k+r.length*2)%r.length],'i');k++)n++;x.mu(2*L*n)}},
+ glacier:{n:'Glacier',f:'i',c:1,d:L=>`+${12*L} points, and +${10*L} more for each quiet turn so far`,fx:(x,i,L)=>x.pt(12*L+10*L*x.qt)},
+ snowman:{n:'Snowman',f:'i',c:1,d:L=>`+${9*L} mult, but it melts: ${2*L} less each time it goes off in the same lap`,fx:(x,i,L,c)=>x.mu(Math.max(0,11-2*x.lapCnt[c.k])*L)},
+ penguin:{n:'Penguin',f:'i',c:1,d:L=>`Huddles up: +${3*L} mult for each Frost card in an unbroken row with it`,fx:(x,i,L)=>{const r=x.ring,at=r.indexOf(i);let n=1;for(const s of[1,-1])for(let k=1;k<r.length&&n<r.length&&x.is(r[(at+s*k+r.length*2)%r.length],'i');k++)n++;x.mu(3*L*n)}},
  sled:{n:'Sled',f:'i',c:1,d:L=>`+${6*L} points. The next card the ladle hits is ${L===1?'twice':L+1+' times'} as strong`,fx:(x,i,L)=>{x.pt(6*L);x.boost=Math.max(x.boost,L)}},
- aurora:{n:'Aurora',f:'i',c:2,d:L=>`×${+(1+.05*L).toFixed(2)} mult after every quiet turn`,fx:(x,i,L)=>x.say('Glows'),quiet:(x,me,L)=>x.tm(1+.05*L)},
- yeti:{n:'Yeti',f:'i',c:2,d:L=>`+${4*L} mult. If no card set off another all lap, ×${+(1+.5*L).toFixed(1)} mult at the end of it`,fx:(x,i,L)=>x.mu(4*L),end:(x,me,L)=>!x.lapDep&&x.tm(1+.5*L)},
+ aurora:{n:'Aurora',f:'i',c:2,d:L=>`×${+(1+.06*L).toFixed(2)} mult after every quiet turn`,fx:(x,i,L)=>x.say('Glows'),quiet:(x,me,L)=>x.tm(1+.06*L)},
+ yeti:{n:'Yeti',f:'i',c:2,d:L=>`+${4*L} mult. If most turns in a lap were quiet, ×${+(1+.5*L).toFixed(1)} mult at the end of it`,fx:(x,i,L)=>x.mu(4*L),end:(x,me,L)=>x.lapQt*2>x.ring.length&&x.tm(1+.5*L)},
  toast:{n:'Burnt toast',f:'e',c:0,d:L=>`+${4*L} mult, but it burns up a twentieth of your points`,fx:(x,i,L)=>{x.tp(.95);x.mu(4*L)}},
  volcano:{n:'Volcano',f:'e',c:2,d:L=>`+${3*L} mult. Erupts once, on the last lap: +${L} mult for every 50 points you have`,fx:(x,i,L,c)=>{if(x.lap===x.laps&&!x.once[c.k]){x.once[c.k]=1;x.say('Eruption!');x.mu(Math.floor(L*x.P/50))}else x.mu(3*L)}},
  jelly:{n:'Jellyfish',f:'t',c:1,d:L=>`+${7*L} points for each different card that has gone off this lap`,fx:(x,i,L)=>x.pt(7*L*Object.keys(x.lapCnt).length)},
@@ -96,7 +96,7 @@ const CARD={
  tarot:{n:'Tarot card',f:'m',c:1,d:L=>`Draws one of three each time: +${45*L} points, +${6*L} mult, or +${3*L} poison`,fx:(x,i,L)=>{const k=x.draw(3);k?k===1?x.mu(6*L):x.po(3*L):x.pt(45*L)}},
  grave:{n:'Gravestone',f:'m',c:1,d:L=>`+${2*L} mult, and +${2*L} more for each card you have sold or replaced this run, up to 8`,fx:(x,i,L)=>x.mu(2*L*(1+Math.min(8,x.G.sold||0)))},
  duck:{n:'Rubber duck',f:'w',c:0,d:L=>`+${7*L} points. Every 5th squeak gives +${12*L} mult. Counts as every family`,fx:(x,i,L,c)=>{x.pt(7*L);if(x.cnt[c.k]%5===0){x.say('Squeak!');x.mu(12*L)}}},
- eclipse:{n:'Eclipse',f:'m',c:2,d:L=>`+${5*L} mult. The first ${L===1?'time':L+' times'} each lap, sets off every other Moon card`,fx:(x,i,L,c)=>{x.mu(5*L);if(x.lapCnt[c.k]<=L)x.all('m').forEach(j=>j!==i&&x.go(j))}},
+ eclipse:{n:'Eclipse',f:'m',c:2,d:L=>`+${5*L} mult. The first time each lap, sets off every other Moon card`,fx:(x,i,L,c)=>{x.mu(5*L);if(x.lapCnt[c.k]===1)x.all('m').forEach(j=>j!==i&&x.go(j))}},
 };
 // Runes go on a card, up to 3, and the same rune can stack
 const RUNE={
@@ -127,7 +127,7 @@ const RUNE={
  venomr:{n:'Venom rune',c:0,d:'+1 poison'},
  late:{n:'Night rune',c:0,d:'+7 points times the lap you are on'},
  tag:{n:'Price tag',c:0,d:'This card sells for 6 more coins. The tag comes off for good when you sell it'},
- chill:{n:'Chill rune',c:0,d:'+5 mult when the ladle hits this card and nothing else goes off'},
+ chill:{n:'Chill rune',c:0,d:'+8 mult when the ladle hits this card and it is a quiet turn'},
  greed:{n:'Greed rune',c:1,d:'+1 mult for every 4 coins you hold'},
  lone:{n:'Lone rune',c:1,d:'Twice as strong if no other card in your loop is from its family'},
  heavy:{n:'Lead rune',c:1,d:'Twice as strong, but other cards can\'t set it off'},
@@ -191,14 +191,14 @@ const TRK={
  tiara:{n:'Tiara',c:2,d:N=>`Rare cards give ×${+(1+.08*N).toFixed(2)} mult when they go off`,on:(x,N,i)=>CARD[x.G.loop[i].id].c===2&&x.tm(1+.08*N)},
  cracker:{n:'Firecracker',c:2,d:N=>`At the start of the last lap, every card goes off${N>1?` ${N} times`:''}`,lap:(x,N)=>{if(x.lap===x.laps)for(let k=0;k<N;k++)x.ring.forEach(j=>x.go(j))}},
  chalice:{n:'Chalice',c:2,d:N=>`×${+(1+.2*N).toFixed(1)} points at the end of every lap`,end:(x,N)=>x.tp(1+.2*N)},
- doll:{n:'Rag doll',c:2,d:N=>`When your last candle would go out, this burns up instead${N>1?` (${N} left)`:''}`},
+ doll:{n:'Rag doll',c:2,max:1,d:N=>`When your last candle would go out, this burns up instead${N>1?` (${N} left)`:''}`},
  fang:{n:'Snake fang',c:0,d:N=>`Every brew starts with +${3*N} poison`,start:(x,N)=>x.po(3*N)},
  icecube:{n:'Ice cube',c:0,d:(N,t)=>`Every brew starts with +${N*(20-2*(t?.v||0))} mult. It melts a little after every brew, and is gone after ten`,start:(x,N,t)=>x.mu(N*(20-2*(t.v||0)))},
  chicken:{n:'Rubber chicken',c:0,d:N=>`Every lap, a 50% chance of +${12*N} mult. It honks`,lap:(x,N)=>{if(x.roll(.5)){x.say('Honk!');x.mu(12*N)}}},
  postcard:{n:'Postcards',c:0,d:N=>`Every brew starts with +${3*N} mult for each kind of stop you have made this run`,start:(x,N)=>x.mu(3*N*(x.G.been||[]).length)},
  tipjar:{n:'Tip jar',c:0,d:N=>`Beating a brew with a twist pays ${3*N} more coins`},
  antidote:{n:'Antidote',c:1,d:N=>`At the end of every lap, also +${6*N} points for each poison you have`,bite:(x,N)=>x.pt(6*N*x.v)},
- globe:{n:'Snow globe',c:1,d:N=>`Every quiet turn gives +${2*N} mult and +${12*N} points`,quiet:(x,N)=>{x.mu(2*N);x.pt(12*N)}},
+ globe:{n:'Snow globe',c:1,d:N=>`Every quiet turn gives +${3*N} mult and +${20*N} points`,quiet:(x,N)=>{x.mu(3*N);x.pt(20*N)}},
  metro:{n:'Metronome',c:1,d:N=>`If every card goes off exactly once in a lap, ×${+(1+.3*N).toFixed(1)} mult at the end of it`,end:(x,N)=>x.ring.length>2&&x.ring.every(j=>x.lapCnt[x.G.loop[j].k]===1)&&x.tm(1+.3*N)},
  umbrella:{n:'Umbrella',c:1,d:N=>`Cards that a boss is blocking still give +${3*N} mult`},
  spyglass:{n:'Spyglass',c:1,max:1,d:()=>'From the next night, you pick from three bosses, not two'},
@@ -271,8 +271,8 @@ const STOP={
  puller:{n:'Rune puller',pic:'puller',d:'Take a rune off one of your cards. It goes in your bag, ready to use again',w:.5,can:G=>runed(G).length>0,go:G=>{const l=runed(G);if(!l.length){G.coins+=4;return'None of your cards has a rune, so you get 4 coins.'}G.gift={k:'pull',t:'Which card should lose a rune?',ids:l.map(c=>c.k)}}},
  // stops with a catch
  swamp:{n:'Sticky swamp',pic:'swamp',good:'12 coins from the mud',bad:'Targets are 60% higher tonight',w:1.1,hz:1,go:G=>{G.coins+=12;tonight(G,{q:.6});return'You wade out with 12 coins and very wet socks.'}},
- idol:{n:'Cursed idol',pic:'idol',good:'Pick one of three great trinkets',bad:'Targets are doubled tonight',w:0.45,hz:1,go:G=>{tonight(G,{q:1});gift(G,'trs','The idol grins. Pick a trinket',()=>2)}},
- altar:{n:'Candle altar',pic:'altar',good:'Pick one of three great runes',bad:'It costs a candle, unless it is your last',w:0.45,hz:1,go:G=>{if(G.candles<2)return'The altar will not take your last candle.';G.candles--;gift(G,'runes','The altar takes a candle. Pick a rune',()=>2)}},
+ idol:{n:'Cursed idol',pic:'idol',good:G=>`Pick one of three ${ofR(G,TRK,2).length>2?'rare trinkets':'trinkets, uncommon or better'}`,bad:'Targets are doubled tonight',w:0.45,hz:1,go:G=>{tonight(G,{q:1});gift(G,'trs','The idol grins. Pick a trinket',()=>2)}},
+ altar:{n:'Candle altar',pic:'altar',good:G=>`Pick one of three ${ofR(G,RUNE,2).length>2?'rare runes':'runes, uncommon or better'}`,bad:'It costs a candle, unless it is your last',w:0.45,hz:1,go:G=>{if(G.candles<2)return'The altar will not take your last candle.';G.candles--;gift(G,'runes','The altar takes a candle. Pick a rune',()=>2)}},
  thorns:{n:'Thorny path',pic:'thorns',bad:'You lose 4 coins on the way through',good:'Nothing here, but look where it leads',w:1,hz:1,go:G=>{const n=Math.min(4,G.coins);G.coins-=n;return n?`Ouch. The thorns took ${s_(n,'coin')}.`:'Ouch. At least you had no coins to lose.'}},
  gremlin:{n:'Gremlin nest',pic:'gremlin',good:'They leave 14 coins behind',bad:'They break one of your trinkets',w:0.9,hz:1,can:G=>G.tr.length>0,go:G=>{if(!G.tr.length){return'The gremlins find nothing to break, and sulk.'}const t=pick(G.tr);if(--t.n<1)G.tr.splice(G.tr.indexOf(t),1);G.coins+=14;return`Crunch. There goes a ${TRK[t.id].n}. You find 14 coins.`}},
  meadow:{n:'Sleepy meadow',pic:'meadow',good:'Relights a candle, or 10 coins if they are all lit',bad:'You oversleep: one lap fewer tonight',w:0.9,hz:1,go:G=>{tonight(G,{laps:-1});if(G.candles<(G.maxc||3)){G.candles++;return'A lovely nap. One of your candles is lit again.'}G.coins+=10;return'A lovely nap. You wake up with 10 coins in your pocket.'}},
@@ -283,7 +283,7 @@ const homes=()=>{for(const k in HOME)STOP['v_'+k]??={n:VISIT[k].n,face:k,d:HOME[
 const runed=G=>mine(G).filter(c=>c.rn.length),runesIn=G=>[...new Set([...mine(G).flatMap(c=>c.rn),...(G.pouch||[])])].filter(k=>k!=='tag'),trksUp=G=>G.tr.filter(t=>!(TRK[t.id].max&&t.n>=TRK[t.id].max)).map(t=>t.id);
 // A twist changes one brew. Most stops have none.
 const TWIST={
- grudge:{n:'Grudge match',d:()=>'The target is doubled. Beat it to pick a good trinket',q:1,win:1,w:1},
+ grudge:{n:'Grudge match',d:()=>'The target is doubled. Beat it to pick one of three trinkets, uncommon or better',q:1,win:1,w:1},
  fest:{n:'Festival',d:f=>`${FAM[f]} cards are twice as strong`,good:1},
  drizzle:{n:'Drizzle',d:()=>'Potions need 2 fewer drops',need:-2,good:1},
  stars:{n:'Lucky stars',d:()=>'Every chance is 50% better',luck:.5,good:1},
@@ -297,14 +297,16 @@ const TWIST={
  slow:{n:'Cold start',d:()=>'The first lap pays nothing, and the rest pay half as much again',slow:1},
  dark:{n:'Blackout',d:()=>'Trinkets do nothing. Beat it for 9 extra coins',notrk:1,pay:9},
 };
-const PRIZE={runes:['Pick a rune','Pick one of three good runes'],trs:['Pick a trinket','Pick one of three good trinkets'],cards:['Pick a card','Pick one of three good cards'],coins:['12 coins','12 coins']};
+const PRIZE={runes:['Pick a rune','Pick one of three runes, uncommon or better'],trs:['Pick a trinket','Pick one of three trinkets, uncommon or better'],cards:['Pick a card','Pick one of three cards, uncommon or better'],coins:['12 coins','12 coins']};
 // ids that share a rarity roll, without repeats
 function gift(G,k,t,rr){const set=k==='runes'?RUNE:k==='trs'?TRK:CARD,ids=[];let g=0;while(ids.length<3&&g++<200){const p=ofR(G,set,rr(RND())).filter(i=>!ids.includes(i));if(p.length)ids.push(pick(p))}
  // not enough of that rarity unlocked yet: fill up with the next best
  for(const c of[1,0])while(ids.length<3){const p=ofR(G,set,c).filter(i=>!ids.includes(i));if(!p.length)break;ids.push(pick(p))}if(ids.length)G.gift={k,t,ids}}
+// the stops that can relight a candle, and how often each is the one that turns up
+const LIGHT={shrine:.45,meadow:.35,v_ghost:.2};
 function makeMap(G){G.map={n:G.night,at:[],rows:seeded(G,'map'+G.night,()=>{const free=!G.daily&&!G.goal,heavy=['grudge','steep','dark'];
  const all_=[];
- const stops=(r,N)=>{const used=[];let hz=0,vs=0;return Array.from({length:N},()=>{const p=Object.keys(STOP).filter(k=>{const S=STOP[k];return S.w&&!used.includes(k)&&!(S.hz&&hz>1)&&!(S.vis&&(vs>1||all_.includes(k)))&&!(k==='stall'&&r<2)&&!(k==='shrine'&&free&&G.candles>=(G.maxc||3))&&!(k==='altar'&&free&&G.candles<2)&&!(S.can&&(!free||!S.can(G)))});
+ const stops=(r,N)=>{const used=[];let hz=0,vs=0;return Array.from({length:N},()=>{const p=Object.keys(STOP).filter(k=>{const S=STOP[k];return S.w&&!LIGHT[k]&&!used.includes(k)&&!(S.hz&&hz>1)&&!(S.vis&&(vs>1||all_.includes(k)))&&!(k==='stall'&&r<2)&&!(k==='altar'&&free&&G.candles<2)&&!(S.can&&(!free||!S.can(G)))});
   const wt=k=>STOP[k].w*(all_.includes(k)?.45:1);let x=RND()*p.reduce((a,k)=>a+wt(k),0);const s=p.find(k=>(x-=wt(k))<0)||p[0];used.push(s);all_.push(s);if(STOP[s].hz)hz++;if(STOP[s].vis)vs++;return{s}})};
  const brews=(r,N)=>{const used=G.night===1&&r===2?heavy.slice():[];return Array.from({length:N},()=>{const n={w:1},x=RND(),p=Object.keys(TWIST).filter(k=>!used.includes(k));if(x<.6){n.t=x<.12&&!used.includes('grudge')?'grudge':pick(p.filter(k=>k!=='grudge'));used.push(n.t);if(n.t==='fest'){const own=free?[...new Set(mine(G).map(c=>CARD[c.id].f).filter(f=>f!=='w'))]:[];n.f=pick(own.length&&RND()<.6?own:FAMS)}}return n})};
  // a boss that switches off a family only turns up if you play that family
@@ -312,13 +314,16 @@ function makeMap(G){G.map={n:G.night,at:[],rows:seeded(G,'map'+G.night,()=>{cons
  const last=G.night===NIGHTS?[{b:'final',p:pr[0]}]:Array.from({length:trk(G,'spyglass')&&!G.daily?3:2},(_,i)=>({b:pool[i],p:pr[i],b2:G.heat>=7?pool[i+4]:undefined}));
  // Five lanes. Four walkers wander up them, never crossing, and only the spots they step on exist. So roads split and join, some spots have one way on, and no two nights look alike.
  const W=5,H=ROAD.length-1,B=last.length;let best=null,bs=1e9;
- for(let q=0;q<60&&bs>0;q++){const E=Array.from({length:H-1},()=>new Set()),on=Array.from({length:H},()=>new Set()),st=shuf([0,1,2,3,4]).slice(0,4);
+ for(let q=0;q<120&&bs>0;q++){const E=Array.from({length:H-1},()=>new Set()),on=Array.from({length:H},()=>new Set()),st=shuf([0,1,2,3,4]).slice(0,4);
   for(const s of st){let c=s;on[0].add(c);for(let r=0;r<H-1;r++){const o=shuf([-1,-1,0,0,1,1]).find(d=>c+d>=0&&c+d<W&&!(d&&E[r].has((c+d)+'>'+c)));const t=c+(o??0);E[r].add(c+'>'+t);on[r+1].add(t);c=t}}
-  const L=on.map(s=>[...s].sort((a,b)=>a-b)),go=L.map((a,r)=>a.map((c,i)=>{if(r<H-1)return L[r+1].map((t,j)=>E[r].has(c+'>'+t)?j:-1).filter(j=>j>=0);const f=a.length>1?i/(a.length-1):.5;return B===1?[0]:B===2?(f<.4?[0]:f>.6?[1]:[0,1]):f<.25?[0]:f>.75?[2]:f<.5?[0,1]:f>.5?[1,2]:[1]}));
+  const L=on.map(s=>[...s].sort((a,b)=>a-b)),go=L.map((a,r)=>a.map((c,i)=>{if(r<H-1)return L[r+1].map((t,j)=>E[r].has(c+'>'+t)?j:-1).filter(j=>j>=0);return B===1?[0]:B===2?[[0],[0],[0,1],[1],[1]][c]:[[0],[0,1],[1],[1,2],[2]][c]})),far=last.filter((_,b)=>!go[H-1].some(o=>o.includes(b))).length;
+  // the last spots lead to the boss above them, and only the middle lane gets a pick. Every boss needs a way in
   // how many real choices the luckiest and unluckiest walk gets
   let mn=L[H-1].map((_,i)=>go[H-1][i].length>1?1:0),av=mn.slice();for(let r=H-2;r>=0;r--){const k=go[r].map(o=>o.length>1?1:0);const m2=go[r].map((o,i)=>k[i]+Math.min(...o.map(t=>mn[t]))),a2=go[r].map((o,i)=>k[i]+o.reduce((a,t)=>a+av[t],0)/o.length);mn=m2;av=a2}
-  const A=av.reduce((a,b)=>a+b,0)/av.length,z=Math.max(0,1-Math.min(...mn))*2+Math.max(0,1.8-A)+Math.max(0,A-2.9)+L.filter(a=>a.length<3).length*.7;if(z<bs){bs=z;best={L,go}}}
+  const A=av.reduce((a,b)=>a+b,0)/av.length,z=Math.max(0,1-Math.min(...mn))*2+Math.max(0,1.8-A)+Math.max(0,A-2.9)+L.filter(a=>a.length<3).length*.7+far*4;if(z<bs){bs=z;best={L,go}}}
  const rows=ROAD.map((k,r)=>k==='boss'?last:k==='brew'?brews(r,best.L[r].length):stops(r,best.L[r].length));
+ // four nights in five, exactly one stop can relight a candle. It takes the place of another stop, never the market
+ if(RND()<.8){let x=RND();const k=Object.keys(LIGHT).find(k=>(x-=LIGHT[k])<0)||'shrine',at=shuf([1,3,5].flatMap(r=>rows[r].map((_,i)=>[r,i]))).filter(([r,i])=>rows[r][i].s!=='stall')[0];if(at)rows[at[0]][at[1]]={s:k}}
  best.L.forEach((a,r)=>a.forEach((c,i)=>{const o=rows[r][i];o.to=best.go[r][i];o.x=+(10+20*c+(RND()-.5)*5).toFixed(1);o.y=+((RND()-.5)*3).toFixed(1)}));
  return rows})}}
 // put someone who is already part way through a night on the right step
@@ -479,12 +484,12 @@ function run(G,fast){
  x.mu(gv(G,'mult')+(G.pot==='iron'?3:0));x.pt(gv(G,'points'));if(log.length)E.push({k:'gear',log,P,M});log=[];
  const order=R.rev?[...ring].reverse():ring;
  for(const a of T)if(!a.D.late)tr('start',a,a.t);for(const a of T)if(a.D.late)tr('start',a,a.t);
- for(x.lap=1;x.lap<=x.laps;x.lap++){x.lapN=0;x.lapCnt={};x.mile=0;x.wild=0;x.lapDep=0;x.hit={};x.shh=0;if(x.lap===x.laps&&gv(G,'last')){x.tm(1+gv(G,'last'));E.push({k:'gear',log,P,M});log=[]}E.push({k:'lap',lap:x.lap,laps:x.laps,log:[],P,M});
+ for(x.lap=1;x.lap<=x.laps;x.lap++){x.lapN=0;x.lapCnt={};x.mile=0;x.wild=0;x.lapDep=0;x.lapQt=0;x.hit={};x.shh=0;if(x.lap===x.laps&&gv(G,'last')){x.tm(1+gv(G,'last'));E.push({k:'gear',log,P,M});log=[]}E.push({k:'lap',lap:x.lap,laps:x.laps,log:[],P,M});
   for(const a of T)if(a.D.lap){x.src='t'+a.t.id;q=[];a.D.lap(x,a.t.n,a.t);put({k:'trk',id:a.t.id});const l=q;q=[];burst(ring.length?l:[])}
   for(const i of ring)for(let k=0;k<rn(i,'wake');k++)burst([i]);
   for(const i of order){E.push({k:'spark',i,log:[],P,M});const n0=x.n,k=1+rn(i,'echo')+(x.lap===x.laps?2*rn(i,'dusk'):0);x.mulS=1+x.boost;x.boost=0;burst(Array(k).fill(i));x.mulS=1;
-   // a quiet turn: the spark lit its card and nothing else went off
-   if(x.n-n0===k){x.qt++;if(rn(i,'chill')){x.mu(5*rn(i,'chill'));put({k:'aura',i})}for(const j of ring){const H=CARD[G.loop[j].id].quiet;if(H&&!off(j)){x.src='q'+G.loop[j].k;H(x,j,pw(j));put({k:'aura',i:j})}}for(const a of T)tr('quiet',a)}}
+   // a quiet turn: the spark lit its card and no more than one other went off
+   if(x.n-n0<=k+1){x.qt++;x.lapQt++;if(rn(i,'chill')){x.mu(8*rn(i,'chill'));put({k:'aura',i})}for(const j of ring){const H=CARD[G.loop[j].id].quiet;if(H&&!off(j)){x.src='q'+G.loop[j].k;H(x,j,pw(j));put({k:'aura',i:j})}}for(const a of T)tr('quiet',a)}}
   for(const i of ring)if(rn(i,'magnet')&&!off(i)&&!x.hit[G.loop[i].k])burst(Array(rn(i,'magnet')).fill(i));
   if(x.lap===x.laps)for(const w of ring)if(G.loop[w].id==='whirl'&&!off(w))for(let k=0;k<pw(w);k++)for(const i of [...ring].reverse()){E.push({k:'spark',i,log:[],P,M});burst([i])}
   for(const j of ring){const H=CARD[G.loop[j].id].end;if(H&&!off(j)){q=[];x.src='e'+G.loop[j].k;H(x,j,pw(j));const l=q;q=[];burst(l)}}
@@ -495,7 +500,7 @@ function run(G,fast){
  return{E,score,n:x.n,coin:x.coin,grow:x.grow,sprout:x.sprout,made:x.made,potions:x.potions,need,cap,om,step,cut:x.cut,overs:x.overs,longest:x.longest,laps:x.laps,poison:x.vmax,quiet:x.qt,sets:x.sets,cnt:x.cnt}}
 /* ---------- Visitors: between nights someone may knock. t: what they say, o: choices. can() greys one out, go() does it and returns what happened. ---------- */
 const spot=G=>[...Array(G.open).keys()].find(i=>!G.loop[i]),mine=G=>[...G.loop,...(G.bag||[])].filter(Boolean),ofR=(G,S,c)=>Object.keys(S).filter(k=>S[k].c===c&&open_(G,k)&&!(S[k].max&&trk(G,k)>=S[k].max));
-const giveT=(G,id)=>{const t=G.tr.find(t=>t.id===id);t?t.n++:G.tr.push({id,n:1})};
+const giveT=(G,id)=>{const t=G.tr.find(t=>t.id===id);if(t&&TRK[id].max&&t.n>=TRK[id].max)return;t?t.n++:G.tr.push({id,n:1})};
 const giveC=(G,id)=>{const own=mine(G).find(c=>c.id===id);if(own){own.n++;return'It stacked on yours'}const i=spot(G);if(i!=null){G.loop[i]=mk(G,id);return'It is in your loop'}const j=G.bag.indexOf(null);if(j>=0){G.bag[j]=mk(G,id);return'It is in your bag'}G.coins+=4;return'You had no room, so you sold it for 4 coins'};
 const VISIT={
  merchant:{n:'A traveling merchant',t:'Finest goods, barely cursed! One night only, my friend.',set:G=>({a:pick(ofR(G,TRK,2).length?ofR(G,TRK,2):ofR(G,TRK,1)),b:pick(ofR(G,CARD,2))}),
@@ -563,7 +568,7 @@ function brew(G){G.saved=0;const r=run(G),q=quota(G),win=r.score>=q;
  G.broke=[];for(const c of G.loop)if(c)c.rn=c.rn.filter((r,j)=>r!=='shatter'||seeded(G,`glass${G.tries}.${c.k}.${j}`,RND)>=1/6||(G.broke.push(CARD[c.id].n),false));
  for(const t of [...G.tr]){if(t.id==='icecube'&&(t.v=(t.v||0)+1)>9)G.tr=G.tr.filter(q=>q!==t);if(t.id==='egg'&&win)t.v=(t.v||0)+1}
  const prize=win&&G.rd===2?G.prize:null,grudge=win&&tw.win;
- if(win){G.done=(G.done||0)+1;G.tw=null;if(!G.goal)G.way=1;if(G.rd===2){G.boss2=G.prize=null;if(G.night===NIGHTS)G.phase='won';G.rd=0;G.night++;G.open=Math.min(SLOTS,G.open+1);newBoss(G);makeMap(G);if(G.phase!=='won'){if(prize==='coins')pay.push(['Boss prize',12]),G.coins+=12;else if(prize)seeded(G,'prize'+G.night,()=>gift(G,prize,PRIZE[prize][0],r=>r<.15?0:r<.72?1:2));}}else{G.rd++;if(!G.goal&&(!G.map||G.map.n!==G.night)){makeMap(G);standAt(G,G.rd)}}}
+ if(win){G.done=(G.done||0)+1;G.tw=null;if(!G.goal)G.way=1;if(G.rd===2){G.boss2=G.prize=null;if(G.night===NIGHTS)G.phase='won';G.rd=0;G.night++;G.open=Math.min(SLOTS,G.open+1);newBoss(G);makeMap(G);if(G.phase!=='won'){if(prize==='coins')pay.push(['Boss prize',12]),G.coins+=12;else if(prize)seeded(G,'prize'+G.night,()=>gift(G,prize,PRIZE[prize][0],r=>r<.72?1:2));}}else{G.rd++;if(!G.goal&&(!G.map||G.map.n!==G.night)){makeMap(G);standAt(G,G.rd)}}}
  if(grudge)seeded(G,'grudge'+G.night+G.rd,()=>gift(G,'trs','You won the grudge match. Pick a trinket',r=>r<.6?1:2));
  if(!win&&--G.candles<=0){const d=G.tr.find(t=>t.id==='doll');if(d){G.candles=1;G.saved=1;if(!--d.n)G.tr=G.tr.filter(t=>t!==d)}else G.phase='over'}
  if(G.phase!=='over'){G.roll=trk(G,'ticket')?0:2;stock(G)}
