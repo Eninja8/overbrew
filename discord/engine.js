@@ -419,8 +419,8 @@ const POTS_={
  gold:{n:'Golden cauldron',l:18,d:'Start with 8 more coins, and savings pay up to 10'},
  moon:{n:'Moon bowl',l:24,d:'One extra lap every brew, but targets are 3 times higher'},
 };
-/* ---------- The map. A night is a road of seven steps: stop, stop, brew, stop, brew, stop, boss. Roads are fixed, so where you turn matters. ---------- */
-const ROAD=['stop','stop','brew','stop','brew','stop','boss'];
+/* ---------- The map. A night is a road of nine steps: two stops and a brew, three times over, and the last brew is the boss. Roads are fixed, so where you turn matters. ---------- */
+const ROAD=['stop','stop','brew','stop','stop','brew','stop','stop','boss'];
 // What can be waiting at a stop. go() may leave a choice of gifts in G.gift.
 // something that lasts for the rest of the night. Several can add up.
 const tonight=(G,o)=>{const b=G.nite&&G.nite.n===G.night?{...G.nite}:{n:G.night};for(const k in o)b[k]=+((b[k]||0)+o[k]).toFixed(2);G.nite=b};
@@ -428,12 +428,12 @@ const tonight=(G,o)=>{const b=G.nite&&G.nite.n===G.night?{...G.nite}:{n:G.night}
 const STOP={
  road:{n:'Open road',pic:'boots',d:'Nothing here but a nice walk. Look where it leads',w:0},
  door:{n:'A lit door',pic:'lantern',d:'Somebody is home. Who knows who',w:0,go:G=>visit(G)},
- stall:{n:'Night market',pic:'purse',d:'The market opens for your next brew',w:2.6,go:G=>{G.shop.open=1}},
- forge:{n:'Forge',pic:'anvil',d:'Three of your cards, at random. Make one stronger',w:1.2,go:G=>{const l=shuf([...mine(G)]).slice(0,3);if(l.length)G.gift={k:'forge',t:'Which card should be stronger?',ids:l.map(c=>c.k)}}},
- library:{n:'Library',pic:'recipe',d:'Pick one of three runes, free',w:0.95,go:G=>gift(G,'runes','Pick a rune',r=>r<.55?0:r<.9?1:2)},
- attic:{n:'Attic',pic:'kite',d:'Pick one of three trinkets, free',w:1,go:G=>gift(G,'trs','Pick a trinket',r=>r<.65?0:r<.95?1:2)},
+ stall:{n:'Night market',pic:'purse',d:'The market opens for your next brew',w:1.9,go:G=>{G.shop.open=1}},
+ forge:{n:'Forge',pic:'anvil',d:'Three of your cards, at random. Make one stronger',w:.8,go:G=>{const l=shuf([...mine(G)]).slice(0,3);if(l.length)G.gift={k:'forge',t:'Which card should be stronger?',ids:l.map(c=>c.k)}}},
+ library:{n:'Library',pic:'recipe',d:'Pick one of three runes, free',w:.6,go:G=>gift(G,'runes','Pick a rune',r=>r<.55?0:r<.9?1:2)},
+ attic:{n:'Attic',pic:'kite',d:'Pick one of three trinkets, free',w:.6,go:G=>gift(G,'trs','Pick a trinket',r=>r<.65?0:r<.95?1:2)},
  grove:{n:'Grove',pic:'acorn',d:'Pick a family. Your next three card offers are all from it',w:2,go:G=>{const p=shuf(FAMS.filter(f=>Object.keys(CARD).filter(k=>CARD[k].f===f&&open_(G,k)).length>3)).slice(0,3);G.gift={k:'fam',t:'Which family do you want more of?',ids:p}}},
- vault:{n:'Old vault',pic:'pig',d:'5 coins, just lying there',w:2.6,go:G=>{G.coins+=5}},
+ vault:{n:'Old vault',pic:'pig',d:'5 coins, just lying there',w:3,go:G=>{G.coins+=5}},
  spring:{n:'Hot spring',pic:'whirl',d:'One extra lap in your next brew',w:1.2,go:G=>{G.tw={lap:(G.tw?.lap||0)+1}}},
  shrine:{n:'Shrine',pic:'candle',d:'Relights a candle, or 6 coins if they are all lit',w:0.8,go:G=>{if(G.candles<(G.maxc||3))G.candles++;else G.coins+=6}},
  carver:{n:'Rune carver',pic:'carver',d:'Pick one of your runes and get a second copy',w:0.8,can:G=>runesIn(G).length>1,go:G=>{const l=runesIn(G);if(!l.length){G.coins+=4;return'You have no runes to copy, so the carver gives you 4 coins.'}G.gift={k:'copyr',t:'Which rune should be copied?',ids:l}}},
@@ -444,15 +444,24 @@ const STOP={
  garden:{n:'Herb garden',pic:'can',d:'Pick one of three common cards, already 3 strong',w:.9,go:G=>{const l=shuf(ofR(G,CARD,0)).slice(0,3);G.gift={k:'herb',t:'Which one do you pick?',ids:l}}},
  // stops with a catch
  swamp:{n:'Sticky swamp',pic:'swamp',good:'12 coins from the mud',bad:'Targets are 60% higher tonight',w:1.1,hz:1,go:G=>{G.coins+=12;tonight(G,{q:.6});return'You wade out with 12 coins and very wet socks.'}},
- idol:{n:'Cursed idol',pic:'idol',good:G=>`Pick one of three ${ofR(G,TRK,2).length>2?'rare trinkets':'trinkets, uncommon or better'}`,bad:'Targets are doubled tonight',w:0.45,hz:1,go:G=>{tonight(G,{q:1});gift(G,'trs','The idol grins. Pick a trinket',()=>2)}},
- altar:{n:'Candle altar',pic:'altar',good:G=>`Pick one of three ${ofR(G,RUNE,2).length>2?'rare runes':'runes, uncommon or better'}`,bad:'It costs a candle, unless it is your last',w:0.45,hz:1,go:G=>{if(G.candles<2)return'The altar will not take your last candle.';G.candles--;gift(G,'runes','The altar takes a candle. Pick a rune',()=>2)}},
+ idol:{n:'Cursed idol',pic:'idol',good:G=>`Pick one of three ${ofR(G,TRK,2).length>2?'rare trinkets':'trinkets, uncommon or better'}`,bad:'Targets are doubled tonight',w:.3,hz:1,go:G=>{tonight(G,{q:1});gift(G,'trs','The idol grins. Pick a trinket',()=>2)}},
+ altar:{n:'Candle altar',pic:'altar',good:G=>`Pick one of three ${ofR(G,RUNE,2).length>2?'rare runes':'runes, uncommon or better'}`,bad:'It costs a candle, unless it is your last',w:.3,hz:1,go:G=>{if(G.candles<2)return'The altar will not take your last candle.';G.candles--;gift(G,'runes','The altar takes a candle. Pick a rune',()=>2)}},
  thorns:{n:'Thorny path',pic:'thorns',bad:'You lose 4 coins on the way through',good:'Nothing here, but look where it leads',w:1,hz:1,go:G=>{const n=Math.min(4,G.coins);G.coins-=n;return n?`Ouch. The thorns took ${s_(n,'coin')}.`:'Ouch. At least you had no coins to lose.'}},
  gremlin:{n:'Gremlin nest',pic:'gremlin',good:'They leave 14 coins behind',bad:'They break one of your trinkets',w:0.9,hz:1,can:G=>G.tr.length>0,go:G=>{if(!G.tr.length){return'The gremlins find nothing to break, and sulk.'}const t=pick(G.tr);if(--t.n<1)G.tr.splice(G.tr.indexOf(t),1);G.coins+=14;return`Crunch. There goes a ${TRK[t.id].n}. You find 14 coins.`}},
  meadow:{n:'Sleepy meadow',pic:'meadow',good:'Relights a candle, or 10 coins if they are all lit',bad:'You oversleep: one lap fewer tonight',w:0.9,hz:1,go:G=>{tonight(G,{laps:-1});if(G.candles<(G.maxc||3)){G.candles++;return'A lovely nap. One of your candles is lit again.'}G.coins+=10;return'A lovely nap. You wake up with 10 coins in your pocket.'}},
+ crows:{n:'Crow tree',pic:'raven',good:'Their nest has 12 coins in it',bad:'They steal a rune off one of your cards, at random',w:.8,hz:1,can:G=>runed(G).length>0,go:G=>{const l=runed(G);if(!l.length)return'The crows look you over. You have no runes on your cards, so they keep their coins.';const c=pick(l),r=c.rn.splice(Math.floor(RND()*c.rn.length),1)[0];G.coins+=12;return`Caw! They took the ${RUNE[r].n} off your ${CARD[c.id].n}. You find 12 coins in the nest.`}},
+ woods:{n:'Dark woods',pic:'ivy',good:'9 coins somebody dropped',bad:'Your chain limit is 10 lower tonight',w:.9,hz:1,go:G=>{G.coins+=9;tonight(G,{limit:-10});return'You find 9 coins between the roots. Your chain limit is 10 lower tonight.'}},
+ // trades: always something for something, and you can always say no
+ pact:{n:'Candle pact',pic:'bcandle',good:G=>`Pick one of three ${ofR(G,TRK,2).length>2?'rare trinkets':'trinkets, uncommon or better'}`,bad:'It costs one of your candles, never your last',w:.55,td:1,can:G=>G.candles>1,go:G=>trade(G,'pact')},
+ pawn:{n:'Pawn shop',pic:'scale',good:'You get one that is a rarity higher',bad:'Hand over one of your trinkets',w:.45,td:1,can:G=>pawnable(G).length>0,go:G=>trade(G,'pawn')},
+ toll:{n:'Toll bridge',pic:'bridge',good:'Make any one of your cards stronger',bad:G=>`The toll is ${tollOf(G)} coins`,w:.8,td:1,go:G=>trade(G,'toll')},
+ lender:{n:'Moneylender',pic:'purse',good:'12 coins, right now',bad:'Targets are 50% higher tonight',w:.9,td:1,go:G=>trade(G,'lender')},
+ glass:{n:'Hourglass',pic:'calendar',good:'Pick one of three runes, uncommon or better',bad:'It costs a lap: one fewer in every brew tonight',w:.8,td:1,go:G=>trade(G,'glass')},
 };
 // Everyone who used to turn up at random has a home on the map
 const HOME={merchant:'Sells a trinket and a card you can look at first',witch:'Can make a card stronger, or a lot stronger if you are lucky',rat:'Has something shiny to swap for coins',gambler:'Will bet you some or all of your coins',sage:'Gives you a rune, on a card he picks',ghost:'Can relight a candle for 8 coins, or bring you luck tonight',storm:'Two extra laps tonight, if you dare: targets go up too',taxman:'Wants money. You can pay, argue, or offer a drink',kitten:'Feed it and it may bring you a card',chest:'Probably treasure, possibly teeth',cook:'Trades one of your cards for a rare one',smith:'Raises your chain limit',rain:'Potions need fewer drops tonight, or 4 coins',necro:'Trades a rare Necro card for one of your candles, or buys a card from you',priest:'Can relight a candle, bless your pot tonight, or give you a Holy card',bard:'Pays you for the brews you have beaten, or adds a lap tonight'};
 const homes=()=>{for(const k in HOME)STOP['v_'+k]??={n:VISIT[k].n,face:k,d:HOME[k],w:{witch:.35,smith:.4,sage:.45,merchant:.5,chest:.5}[k]||.75,vis:1,go:G=>visit(G,k)}};
+const tollOf=G=>G.night>4?14:8,pawnable=G=>G.tr.filter(t=>TRK[t.id].c<2&&ofR(G,TRK,TRK[t.id].c+1).length);
 const runed=G=>mine(G).filter(c=>c.rn.length),runesIn=G=>[...new Set([...mine(G).flatMap(c=>c.rn),...(G.pouch||[])])].filter(k=>k!=='tag'),trksUp=G=>G.tr.filter(t=>!(TRK[t.id].max&&t.n>=TRK[t.id].max)).map(t=>t.id);
 // A twist changes one brew. Most stops have none.
 const TWIST={
@@ -481,30 +490,33 @@ function gift(G,k,t,rr){const set=k==='runes'?RUNE:k==='trs'?TRK:CARD,ids=[];let
  for(const c of[1,0])while(ids.length<3){const p=ofR(G,set,c).filter(i=>!ids.includes(i));if(!p.length)break;ids.push(pick(p))}if(ids.length)G.gift={k,t,ids}}
 // the stops that can relight a candle, and how often each is the one that turns up
 const LIGHT={shrine:.45,meadow:.35,v_ghost:.12,v_priest:.15};
+const MIX={fr:.36,td:.17,hz:.3,vis:.17},kindOf=k=>(S=>S.hz?'hz':S.td?'td':S.vis?'vis':'fr')(STOP[k]);
 function makeMap(G){G.map={n:G.night,at:[],rows:seeded(G,'map'+G.night,()=>{const free=!G.daily&&!G.goal,heavy=['grudge','steep','dark'];
  const all_=[];
- const stops=(r,N)=>{const used=[];let hz=0,vs=0;return Array.from({length:N},()=>{const p=Object.keys(STOP).filter(k=>{const S=STOP[k];return S.w&&!LIGHT[k]&&!used.includes(k)&&!(S.hz&&hz>1)&&!(S.vis&&(vs>1||all_.includes(k)))&&!(k==='stall'&&r<2)&&!(k==='altar'&&free&&G.candles<2)&&!(S.can&&(!free||!S.can(G)))});
-  const wt=k=>STOP[k].w*(all_.includes(k)?.45:1);let x=RND()*p.reduce((a,k)=>a+wt(k),0);const s=p.find(k=>(x-=wt(k))<0)||p[0];used.push(s);all_.push(s);if(STOP[s].hz)hz++;if(STOP[s].vis)vs++;return{s}})};
+ // first what kind of stop it is, then which one. So how many there are of each kind doesn't change how often it turns up
+ const pool_=(r,used,safe)=>Object.keys(STOP).filter(k=>{const S=STOP[k];return S.w&&!LIGHT[k]&&!used.includes(k)&&!(safe&&S.hz)&&!(S.vis&&all_.includes(k))&&!(k==='stall'&&r<2)&&!((k==='altar'||k==='pact')&&free&&G.candles<2)&&!(S.can&&k!=='pact'&&(!free||!S.can(G)))}),
+  roll=(r,used,safe)=>{const p=pool_(r,used,safe),K=Object.keys(MIX).filter(f=>p.some(k=>kindOf(k)===f)&&used.filter(k=>kindOf(k)===f).length<(f==='fr'?9:2));let x=RND()*K.reduce((a,f)=>a+MIX[f],0);const f=K.find(f=>(x-=MIX[f])<0)||K[0],q=p.filter(k=>kindOf(k)===f),wt=k=>STOP[k].w*(all_.includes(k)?.3:1);x=RND()*q.reduce((a,k)=>a+wt(k),0);const s=q.find(k=>(x-=wt(k))<0)||q[0];used.push(s);all_.push(s);return s};
+ const stops=(r,N)=>{const used=[];return Array.from({length:N},()=>({s:roll(r,used)}))};
  const brews=(r,N)=>{const used=G.night===1&&r===2?heavy.slice():[];return Array.from({length:N},()=>{const n={w:1},x=RND(),p=Object.keys(TWIST).filter(k=>!used.includes(k));if(x<.6){n.t=x<.12&&!used.includes('grudge')?'grudge':pick(p.filter(k=>k!=='grudge'));used.push(n.t);if(n.t==='fest'){const own=free?[...new Set(mine(G).map(c=>CARD[c.id].f).filter(f=>f!=='w'))]:[];n.f=pick(own.length&&RND()<.6?own:FAMS)}}return n})};
  // a boss that switches off a family only turns up if you play that family
  const fam=f=>!free||mine(G).some(c=>CARD[c.id].f===f),pool=shuf(Object.keys(BOSS).filter(k=>k!==G.boss&&(!BOSS[k].no||fam(BOSS[k].no))&&(!BOSS[k].own||fam(BOSS[k].own)))),pr=shuf(Object.keys(PRIZE));
  const last=G.night===NIGHTS?[{b:'final',p:pr[0]}]:Array.from({length:trk(G,'spyglass')&&!G.daily?3:2},(_,i)=>({b:pool[i],p:pr[i],b2:G.heat>=7?pool[i+4]:undefined}));
- // Five lanes. Four walkers wander up them, never crossing, and only the spots they step on exist. So roads split and join, some spots have one way on, and no two nights look alike.
- const W=5,H=ROAD.length-1,B=last.length;let best=null,bs=1e9;
- for(let q=0;q<120&&bs>0;q++){const E=Array.from({length:H-1},()=>new Set()),on=Array.from({length:H},()=>new Set()),st=shuf([0,1,2,3,4]).slice(0,4);
-  for(const s of st){let c=s;on[0].add(c);for(let r=0;r<H-1;r++){const o=shuf([-1,-1,0,0,1,1]).find(d=>c+d>=0&&c+d<W&&!(d&&E[r].has((c+d)+'>'+c)));const t=c+(o??0);E[r].add(c+'>'+t);on[r+1].add(t);c=t}}
-  const L=on.map(s=>[...s].sort((a,b)=>a-b)),go=L.map((a,r)=>a.map((c,i)=>{if(r<H-1)return L[r+1].map((t,j)=>E[r].has(c+'>'+t)?j:-1).filter(j=>j>=0);return B===1?[0]:B===2?[[0],[0],[0,1],[1],[1]][c]:[[0],[0,1],[1],[1,2],[2]][c]})),far=last.filter((_,b)=>!go[H-1].some(o=>o.includes(b))).length;
-  // the last spots lead to the boss above them, and only the middle lane gets a pick. Every boss needs a way in
-  // how many real choices the luckiest and unluckiest walk gets
-  let mn=L[H-1].map((_,i)=>go[H-1][i].length>1?1:0),av=mn.slice();for(let r=H-2;r>=0;r--){const k=go[r].map(o=>o.length>1?1:0);const m2=go[r].map((o,i)=>k[i]+Math.min(...o.map(t=>mn[t]))),a2=go[r].map((o,i)=>k[i]+o.reduce((a,t)=>a+av[t],0)/o.length);mn=m2;av=a2}
-  const A=av.reduce((a,b)=>a+b,0)/av.length,z=Math.max(0,1-Math.min(...mn))*2+Math.max(0,1.8-A)+Math.max(0,A-2.9)+L.filter(a=>a.length<3).length*.7+far*4;if(z<bs){bs=z;best={L,go}}}
- const rows=ROAD.map((k,r)=>k==='boss'?last:k==='brew'?brews(r,best.L[r].length):stops(r,best.L[r].length));
+ // Five lanes. Brews always stand in the same three, stops in any three or four. Between two rows the roads never cross, every spot has a way in and a way out, and spots close to each other are joined more often
+ const H=ROAD.length,B=last.length,near=(a,b)=>Math.exp(-Math.abs(a-b)*.9),lanes=k=>k==='boss'?B===1?[2]:B===2?[1,3]:[0,2,4]:k==='brew'?[0,2,4]:shuf([0,1,2,3,4]).slice(0,RND()<.5?3:4).sort((a,b)=>a-b);let best=null,bs=1e9;
+ for(let q=0;q<80&&bs>0;q++){const L=ROAD.map(lanes),go=L.slice(0,-1).map((A,r)=>{const Z=L[r+1],to=A.map(()=>[]);let i=0,j=0;to[0].push(0);while(i<A.length-1||j<Z.length-1){const o=[[1,0],[0,1],[1,1]].filter(([a,b])=>i+a<A.length&&j+b<Z.length),w=o.map(([a,b])=>near(A[i+a],Z[j+b])*(a&&b?1.1:1));let x=RND()*w.reduce((a,b)=>a+b,0),k=w.findIndex(v=>(x-=v)<0);if(k<0)k=0;i+=o[k][0];j+=o[k][1];to[i].push(j)}return to});
+  // how many real choices the luckiest and unluckiest walk gets, and how far the roads stretch
+  let mn=L[H-1].map(()=>0),av=mn.slice();for(let r=H-2;r>=0;r--){const m2=go[r].map(o=>(o.length>1?1:0)+Math.min(...o.map(t=>mn[t]))),a2=go[r].map(o=>(o.length>1?1:0)+o.reduce((a,t)=>a+av[t],0)/o.length);mn=m2;av=a2}
+  const A=av.reduce((a,b)=>a+b,0)/av.length,far=go.reduce((s,g,r)=>s+g.reduce((a,o,i)=>a+o.filter(t=>Math.abs(L[r][i]-L[r+1][t])>2).length,0),0),z=Math.max(0,2-Math.min(...mn))*2+Math.max(0,3-A)+Math.max(0,A-4.6)+far*1.5;if(z<bs){bs=z;best={L,go}}}
+ const rows=ROAD.map((k,r)=>k==='boss'?last:k==='brew'?brews(r,3):stops(r,best.L[r].length));
  // four nights in five, exactly one stop can relight a candle. It takes the place of another stop, never the market
- if(RND()<.8){let x=RND();const k=Object.keys(LIGHT).find(k=>(x-=LIGHT[k])<0)||'shrine',at=shuf([1,3,5].flatMap(r=>rows[r].map((_,i)=>[r,i]))).filter(([r,i])=>rows[r][i].s!=='stall')[0];if(at)rows[at[0]][at[1]]={s:k}}
- best.L.forEach((a,r)=>a.forEach((c,i)=>{const o=rows[r][i];o.to=best.go[r][i];o.x=+(10+20*c+(RND()-.5)*5).toFixed(1);o.y=+((RND()-.5)*3).toFixed(1)}));
+ if(RND()<.8){let x=RND();const k=Object.keys(LIGHT).find(k=>(x-=LIGHT[k])<0)||'shrine',at=shuf([1,3,4,6,7].flatMap(r=>rows[r].map((_,i)=>[r,i]))).filter(([r,i])=>rows[r][i].s!=='stall')[0];if(at)rows[at[0]][at[1]]={s:k}}
+ // wherever you stand, at least one way on is not a hazard. First try the same stops in another order, and only then take a hazard out
+ ROAD.forEach((k,r)=>{if(k!=='stop')return;const W=r?best.go[r-1]:[[...rows[r].keys()]],hz=n=>STOP[n.s].hz,ok=l=>W.every(c=>c.some(i=>!hz(l[i])));
+  for(let q=0;!ok(rows[r]);q++){if(q<24)rows[r]=shuf([...rows[r]]);else{const l=rows[r],n=pick(l.filter(hz));if(n.s==='meadow')n.s='shrine';else n.s=roll(r,l.map(o=>o.s),1)}}});
+ best.L.forEach((a,r)=>a.forEach((c,i)=>{const o=rows[r][i],s=ROAD[r]==='stop';if(r<H-1)o.to=best.go[r][i];o.x=+(10+20*c+(s?(RND()-.5)*5:0)).toFixed(1);o.y=s?+((RND()-.5)*3).toFixed(1):0}));
  return rows})}}
 // put someone who is already part way through a night on the right step
-function standAt(G,brews){const m=G.map;m.at=[];let c=pick([...m.rows[0].keys()]);for(let r=0;r<=[-1,2,4,6][brews];r++){m.at.push(c);c=m.rows[r].to?m.rows[r].to[0]:0;if(m.rows[r][m.at[r]].to)c=pick(m.rows[r][m.at[r]].to)}}
+function standAt(G,brews){const m=G.map;m.at=[];let c=pick([...m.rows[0].keys()]);for(let r=0;r<=(brews?m.rows.flatMap((l,i)=>l[0].s?[]:[i])[brews-1]:-1);r++){m.at.push(c);c=m.rows[r].to?m.rows[r].to[0]:0;if(m.rows[r][m.at[r]].to)c=pick(m.rows[r][m.at[r]].to)}}
 // which spots of the next row can be reached from here
 const reach=(G,r=G.map.at.length)=>{const m=G.map;if(!m.rows[r])return[];const all=[...m.rows[r].keys()];return!r||trk(G,'boots')?all:m.rows[r-1][m.at[r-1]].to};
 function travel(G,c){const m=G.map,r=m.at.length;if(!G.way||G.gift||G.ev||G.full||!reach(G).includes(c))return false;const n=m.rows[r][c],lap=G.tw?.lap;m.at.push(c);
@@ -513,7 +525,7 @@ function travel(G,c){const m=G.map,r=m.at.length;if(!G.way||G.gift||G.ev||G.full
  else{G.been=[...new Set([...(G.been||[]),n.s])];if(STOP[n.s].hz)G.roads=(G.roads||0)+1;const g=STOP[n.s].go;delete G.heard;if(g)seeded(G,`stop${G.night}.${r}.${c}`,()=>{const t=g(G);if(typeof t==='string')G.heard=t})}
  return true}
 // take gift number i. Returns what to say.
-function take(G,i){const g=G.gift,id=g&&g.ids[i];if(id==null)return'';G.gift=null;
+function take(G,i){const g=G.gift,id=g&&g.ids[i];if(id==null||g.k==='trade'&&!tradeOk(G,id))return'';G.gift=null;if(g.k==='trade')return swap_(G,id);
  if(g.k==='forge'){const c=mine(G).find(c=>c.k===id),n=G.night>4?2:1;c.n+=n;return`Your ${CARD[c.id].n} is now ${c.n} strong.`}
  if(g.k==='fam'){G.lean={f:id,n:3};if(!G.shop.picked)seeded(G,`lean${G.night}.${G.rd}`,()=>{G.shop.cards=some(G,CARD,trk(G,'net')?4:3)});return`${FAM[id]} it is.`}
  if(g.k==='copyr'){G.pouch=[...(G.pouch||[]),id];return`A second ${RUNE[id].n} is in your bag.`}
@@ -706,6 +718,23 @@ const spot=G=>[...Array(G.open).keys()].find(i=>!G.loop[i]),mine=G=>[...G.loop,.
 const giveT=(G,id)=>{const t=G.tr.find(t=>t.id===id);if(t&&TRK[id].max&&t.n>=TRK[id].max)return;t?t.n++:G.tr.push({id,n:1})};
 const giveC=(G,id,x=0)=>{const own=mine(G).find(c=>c.id===id);if(own){own.n+=1+x;return'It stacked on yours'}const nw=()=>{const c=mk(G,id);c.n=1+x;return c},i=spot(G);if(i!=null){G.loop[i]=nw();return'It is in your loop'}const j=G.bag.indexOf(null);if(j>=0){G.bag[j]=nw();return'It is in your bag'}G.full={id,n:1+x};return'You had to make room for it'},
  noRoom=(G,id)=>spot(G)==null&&!G.bag.includes(null)&&!mine(G).some(c=>c.id===id);
+// The trades. Every choice is a little note of what it is: w which trade, p what you get, a or c what you give
+const some3=l=>shuf([...l]).slice(0,3),upTo=(G,S)=>{const l=some3(ofR(G,S,2));return l.length>2?l:[...l,...some3(ofR(G,S,1))].slice(0,3)},
+ TRADE={
+ pact:['One of your candles for one of these, or nothing at all.',G=>upTo(G,TRK).map(p=>({w:'pact',p}))],
+ pawn:['Hand over one of yours and get something a rarity higher, or keep what you have.',G=>{const got=[];return some3(pawnable(G)).map(t=>{const l=ofR(G,TRK,TRK[t.id].c+1),q=l.filter(k=>!got.includes(k)),p=pick(q.length?q:l);got.push(p);return{w:'pawn',a:t.id,p}})}],
+ toll:['Pay the toll to make one of your cards stronger, or take the long way round for free.',G=>mine(G).map(c=>({w:'toll',c:c.k,$:tollOf(G)}))],
+ lender:['12 coins right now, and a harder night. Or nothing at all.',()=>[{w:'lender'}]],
+ glass:['One lap of your time for one of these runes, or nothing at all.',G=>{const a=[];for(const c of[0,1,2]){const l=ofR(G,RUNE,RND()<.85?1:2).filter(k=>!a.includes(k)),q=l.length?l:[...ofR(G,RUNE,1),...ofR(G,RUNE,2)].filter(k=>!a.includes(k));if(q.length)a.push(pick(q))}return a.map(p=>({w:'glass',p}))}]},
+ trade=(G,k)=>{G.gift={k:'trade',t:TRADE[k][0],ids:[{no:1},...TRADE[k][1](G)]}},
+ // is it still there, and can you pay for it
+ tradeHas=(G,x)=>x.w==='toll'?mine(G).some(c=>c.k===x.c):x.w==='pawn'?trk(G,x.a)>0:true,tradeOk=(G,x)=>tradeHas(G,x)&&(x.w==='toll'?G.coins>=x.$:x.w==='pact'?G.candles>1:true);
+function swap_(G,x){if(x.no)return'You say no and walk on. Nothing changes.';
+ if(x.w==='pact'){G.candles--;giveT(G,x.p);return`You gave a candle. The ${TRK[x.p].n} is on your shelf.`}
+ if(x.w==='pawn'){const t=G.tr.find(t=>t.id===x.a);if(--t.n<1)G.tr.splice(G.tr.indexOf(t),1);giveT(G,x.p);return`You gave your ${TRK[x.a].n}. The ${TRK[x.p].n} is on your shelf.`}
+ if(x.w==='toll'){const c=mine(G).find(c=>c.k===x.c);G.coins-=x.$;c.n++;return`You paid ${x.$} coins. Your ${CARD[c.id].n} is now ${c.n} strong.`}
+ if(x.w==='lender'){G.coins+=12;tonight(G,{q:.5});return'You got 12 coins. Targets are 50% higher tonight.'}
+ tonight(G,{laps:-1});G.pouch=[...(G.pouch||[]),x.p];return`The ${RUNE[x.p].n} is in your bag. Your brews have one lap fewer tonight.`}
 const VISIT={
  merchant:{n:'A traveling merchant',t:'Finest goods, barely cursed! One night only, my friend.',set:G=>({a:pick(ofR(G,TRK,2).length?ofR(G,TRK,2):ofR(G,TRK,1)),b:pick(ofR(G,CARD,2))}),
   o:[{l:(G,d)=>`Buy the ${TRK[d.a].n} for 8 coins`,s:(G,d)=>TRK[d.a].d(trk(G,d.a)+1),pic:d=>d.a,can:G=>G.coins>=8,go:(G,d)=>{G.coins-=8;giveT(G,d.a);return`The ${TRK[d.a].n} is on your shelf.`}},
