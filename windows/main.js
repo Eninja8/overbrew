@@ -28,7 +28,7 @@ app.whenReady().then(() => {
     if (u.host !== HOST || !f.startsWith(GAME + path.sep)) return new Response('', { status: 404 });
     return net.fetch(pathToFileURL(f).toString()).then(x => new Response(x.body, { headers: { 'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : f.endsWith('.png') ? 'image/png' : 'text/plain', 'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src overbrew: data: blob:; font-src data:; media-src data: blob:; connect-src https://hmyxmlsbsqekskvldhiw.supabase.co; base-uri 'none'; form-action 'none'" } })).catch(() => new Response('', { status: 404 }));
   });
-  session.defaultSession.setPermissionRequestHandler((w, p, ok) => ok(['fullscreen', 'clipboard-sanitized-write'].includes(p)));
+  session.defaultSession.setPermissionRequestHandler((w, p, ok, d) => ok(p === 'media' ? d.mediaTypes?.length === 1 && d.mediaTypes[0] === 'audio' : ['fullscreen', 'clipboard-sanitized-write'].includes(p)));
   const c = readJson(CONF) || {};
   win = new BrowserWindow({ width: Math.max(960, c.w || 1440), height: Math.max(560, c.h || 860), minWidth: 960, minHeight: 560, fullscreen: c.full ?? !TEST, show: false, backgroundColor: '#160a1c', autoHideMenuBar: true, title: 'Overbrew', icon: path.join(__dirname, 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, devTools: !app.isPackaged } });
