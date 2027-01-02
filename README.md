@@ -1,6 +1,6 @@
 # Overbrew
 
-A pixel art roguelike deckbuilder about potions. Build a loop of cards, press Brew and watch them set each other off.
+A pixel art roguelike deckbuilder about potions. Build a loop of cards, press Brew and watch them activate each other.
 
 **Install it**
 
