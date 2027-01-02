@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Overbrew",
  "short_name": "Overbrew",
- "description": "Build a loop of cards, brew potions and set off huge chain reactions.",
+ "description": "Build a loop of cards, make potions and set off huge chain reactions.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

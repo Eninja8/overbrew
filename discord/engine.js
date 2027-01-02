@@ -17,7 +17,7 @@ const CARD={
  cinder:{n:'Cinder',f:'e',c:0,d:L=>`+${12*L} points`,fx:(x,i,L)=>x.pt(12*L)},
  chilli:{n:'Chilli',f:'e',c:0,d:L=>`+${2*L} mult`,fx:(x,i,L)=>x.mu(2*L)},
  firesalt:{n:'Fire salt',f:'e',c:1,d:L=>`+${L} mult for each Ember card in your loop`,fx:(x,i,L)=>x.mu(L*x.all('e').length)},
- keg:{n:'Powder keg',f:'e',c:1,d:L=>`+${10*L} points. Every 3rd time, it blows: sets off the cards on both sides${times(L)}`,fx:(x,i,L,c)=>{x.pt(10*L);if(x.cnt[c.k]%3===0)for(let k=0;k<L;k++){x.go(x.prev(i));x.go(x.next(i))}}},
+ keg:{n:'Powder keg',f:'e',c:1,d:L=>`+${10*L} points. Every 3rd time, it blows: sets off the cards beside it${times(L)}`,fx:(x,i,L,c)=>{x.pt(10*L);if(x.cnt[c.k]%3===0)for(let k=0;k<L;k++){x.go(x.prev(i));x.go(x.next(i))}}},
  scale:{n:'Dragon scale',f:'e',c:2,d:L=>`×${+(1+.15*L).toFixed(2)} mult`,fx:(x,i,L)=>x.tm(1+.15*L)},
  phoenix:{n:'Phoenix',f:'e',c:2,d:L=>`+${5*L} mult. The first time each lap, sets off every other Ember card`,fx:(x,i,L,c)=>{x.mu(5*L);if(x.lapCnt[c.k]===1)x.all('e').forEach(j=>j!==i&&x.go(j))}},
  dew:{n:'Dew',f:'t',c:0,d:L=>`+${6*L} points, and ${4*L} more each time it goes off this brew`,fx:(x,i,L,c)=>x.pt(6*L+4*L*(x.cnt[c.k]-1))},
@@ -44,7 +44,7 @@ const CARD={
  lava:{n:'Lava stone',f:'e',c:2,d:L=>`+${2*L} points for each mult you have`,fx:(x,i,L)=>x.pt(Math.floor(2*L*x.M))},
  comet:{n:'Comet',f:'e',c:2,d:L=>`+${4*L} mult. Also goes off by itself after every 6th reaction`,fx:(x,i,L)=>x.mu(4*L),hear:(x,me,L,i)=>i!==me&&x.n%6===0&&x.go(me)},
  shell:{n:'Seashell',f:'t',c:0,d:L=>`+${8*L} points, times its place in the chain`,fx:(x,i,L)=>x.pt(8*L*x.chain)},
- ice:{n:'Ice shard',f:'t',c:1,d:L=>`+${10*L} points. The first time each lap, it cracks: sets off the cards on both sides${times(L)}`,fx:(x,i,L,c)=>{x.pt(10*L);if(x.lapCnt[c.k]===1)for(let k=0;k<L;k++){x.go(x.prev(i));x.go(x.next(i))}}},
+ ice:{n:'Ice shard',f:'t',c:1,d:L=>`+${10*L} points. The first time each lap, it cracks: sets off the cards beside it${times(L)}`,fx:(x,i,L,c)=>{x.pt(10*L);if(x.lapCnt[c.k]===1)for(let k=0;k<L;k++){x.go(x.prev(i));x.go(x.next(i))}}},
  rain:{n:'Rain cloud',f:'t',c:1,d:L=>`+${5*L} points, and +${10*L} more whenever any other Tide card goes off`,fx:(x,i,L)=>x.pt(5*L),hear:(x,me,L,i)=>i!==me&&x.is(i,'t')&&x.pt(10*L)},
  coral:{n:'Coral',f:'t',c:1,d:(L,c)=>`+${(10+(c?.b||0))*L} points. Grows by 6 for good after every brew`,fx:(x,i,L,c)=>{x.pt((10+(c.b||0))*L);x.grow[c.k]=6}},
  eel:{n:'Electric eel',f:'t',c:1,d:L=>`+${2*L} mult. Zaps over one card and sets off the one after${times(L)}`,fx:(x,i,L)=>{x.mu(2*L);const a=x.next(i),b=a==null?null:x.next(a);if(b!==i)for(let k=0;k<L;k++)x.go(b)}},
@@ -63,7 +63,7 @@ const CARD={
  moonstone:{n:'Moonstone',f:'m',c:2,d:L=>`×${(1+.02*L).toFixed(2)} mult, and stronger the later it is in a chain`,fx:(x,i,L)=>x.tm(1+.02*L*x.chain)},
  bubble:{n:'Soap bubble',f:'t',c:1,d:L=>`+${12*L} points. Raises your chain limit by ${8*L}`,fx:(x,i,L)=>x.pt(12*L)},
  flip:{n:'Trick coin',f:'e',c:1,d:L=>`50% chance of +${8*L} mult, otherwise +${L}`,fx:(x,i,L)=>x.roll(.5)?x.mu(8*L):x.mu(L)},
- wish:{n:'Wishbone',f:'m',c:1,d:L=>`+${2*L} mult. 35% chance to set off the cards on both sides${times(L)}`,fx:(x,i,L)=>{x.mu(2*L);if(x.roll(.35)){x.say('Wish!');for(let k=0;k<L;k++){x.go(x.prev(i));x.go(x.next(i))}}}},
+ wish:{n:'Wishbone',f:'m',c:1,d:L=>`+${2*L} mult. 35% chance to set off the cards beside it${times(L)}`,fx:(x,i,L)=>{x.mu(2*L);if(x.roll(.35)){x.say('Wish!');for(let k=0;k<L;k++){x.go(x.prev(i));x.go(x.next(i))}}}},
  rabbit:{n:'Rabbit',f:'r',c:1,d:L=>`+${12*L} points. While it's in your loop, every chance is ${15*L}% better`,fx:(x,i,L)=>x.pt(12*L)},
  flask:{n:'Leaky flask',f:'w',c:1,d:L=>`+${10*L} points, and drips ${s_(2*L,'extra drop')} into the pot. Counts as every family`,fx:(x,i,L)=>{x.pt(10*L);x.more+=2*L}},
  slime:{n:'Slime',f:'w',c:1,d:L=>`+${5*L} points and +${L} mult for each family in your loop. Counts as every family`,fx:(x,i,L)=>{const n=FAMS.filter(f=>x.ring.some(j=>j!==i&&x.is(j,f))).length;x.pt(5*L*n);x.mu(L*n)}},
@@ -92,10 +92,10 @@ const CARD={
  jelly:{n:'Jellyfish',f:'t',c:1,d:L=>`+${7*L} points for each different card that has gone off this lap`,fx:(x,i,L)=>x.pt(7*L*Object.keys(x.lapCnt).length)},
  crab:{n:'Crab',f:'t',c:1,d:L=>`+${8*L} points. Shuffles sideways and sets off whichever card beside it has gone off less this lap`,fx:(x,i,L)=>{x.pt(8*L);const a=x.prev(i),b=x.next(i),n=j=>x.lapCnt[x.G.loop[j].k]||0;if(a!=null)x.go(n(b)<=n(a)?b:a)}},
  turnip:{n:'Turnip',f:'r',c:0,d:L=>`+${8*L} points for its place in the loop. In the 5th space, that is +${40*L}`,fx:(x,i,L)=>x.pt(8*L*(i+1))},
- fairy:{n:'Fairy ring',f:'r',c:2,d:L=>`+${15*L} points, or ×${+(1+.2*L).toFixed(1)} points if the cards on both sides share a family`,fx:(x,i,L)=>{const a=x.prev(i),b=x.next(i);if(a!=null&&a!==b&&FAMS.some(f=>x.is(a,f)&&x.is(b,f)))x.tp(1+.2*L);else x.pt(15*L)}},
+ fairy:{n:'Fairy ring',f:'r',c:2,d:L=>`+${15*L} points, or ×${+(1+.2*L).toFixed(1)} points if the cards beside it are from the same family`,fx:(x,i,L)=>{const a=x.prev(i),b=x.next(i);if(a!=null&&a!==b&&FAMS.some(f=>x.is(a,f)&&x.is(b,f)))x.tp(1+.2*L);else x.pt(15*L)}},
  tarot:{n:'Tarot card',f:'m',c:1,d:L=>`Draws one of three each time: +${45*L} points, +${6*L} mult, or +${3*L} poison`,fx:(x,i,L)=>{const k=x.draw(3);k?k===1?x.mu(6*L):x.po(3*L):x.pt(45*L)}},
  grave:{n:'Gravestone',f:'m',c:1,d:L=>`+${2*L} mult, and +${2*L} more for each card you have sold or replaced this run, up to 8`,fx:(x,i,L)=>x.mu(2*L*(1+Math.min(8,x.G.sold||0)))},
- duck:{n:'Rubber duck',f:'w',c:0,d:L=>`+${7*L} points. Every 5th squeak gives +${12*L} mult. Counts as every family`,fx:(x,i,L,c)=>{x.pt(7*L);if(x.cnt[c.k]%5===0){x.say('Squeak!');x.mu(12*L)}}},
+ duck:{n:'Rubber duck',f:'w',c:0,d:L=>`+${7*L} points. Every 5th time, it gives +${12*L} mult. Counts as every family`,fx:(x,i,L,c)=>{x.pt(7*L);if(x.cnt[c.k]%5===0){x.say('Squeak!');x.mu(12*L)}}},
  eclipse:{n:'Eclipse',f:'m',c:2,d:L=>`+${5*L} mult. The first time each lap, sets off every other Moon card`,fx:(x,i,L,c)=>{x.mu(5*L);if(x.lapCnt[c.k]===1)x.all('m').forEach(j=>j!==i&&x.go(j))}},
  // ---- Ember burns hotter the longer Ember cards go off in a row. x.heat is that streak
  torch:{n:'Torch',f:'e',c:0,d:L=>`+${2*L} mult for every Ember card in a row so far, up to 8`,fx:(x,i,L)=>x.mu(2*L*Math.min(8,x.heat))},
@@ -116,7 +116,7 @@ const CARD={
  truffle:{n:'Truffle',f:'r',c:1,d:L=>`+${12*L} points. 25% chance to dig up +${60*L} more and a coin, up to 3 coins each brew`,fx:(x,i,L,c)=>{x.pt(12*L);if(x.roll(.25)){x.pt(60*L);if((x.once[c.k]=(x.once[c.k]||0)+1)<4){x.coin++;x.say('coin')}}}},
  tree:{n:'World tree',f:'r',c:2,d:L=>`×${+(1+.02*L).toFixed(2)} points for every level on your strongest card, up to 10`,fx:(x,i,L)=>x.tp(1+.02*L*Math.min(10,Math.max(...x.ring.map(j=>x.G.loop[j].n))))},
  // ---- Moon is tricks: copies, luck and the last lap
- twin:{n:'Twin moons',f:'m',c:0,d:L=>`+${2*L} mult, or +${7*L} if the cards on both sides share a family`,fx:(x,i,L)=>{const a=x.prev(i),b=x.next(i);x.mu((a!=null&&a!==b&&FAMS.some(f=>x.is(a,f)&&x.is(b,f))?7:2)*L)}},
+ twin:{n:'Twin moons',f:'m',c:0,d:L=>`+${2*L} mult, or +${7*L} if the cards beside it are from the same family`,fx:(x,i,L)=>{const a=x.prev(i),b=x.next(i);x.mu((a!=null&&a!==b&&FAMS.some(f=>x.is(a,f)&&x.is(b,f))?7:2)*L)}},
  thirteen:{n:'Unlucky thirteen',f:'m',c:0,d:L=>`+${L} mult. Every 13th reaction in your loop gives +${13*L}`,fx:(x,i,L)=>x.mu(L),hear:(x,me,L)=>x.n%13===0&&x.mu(13*L)},
  masq:{n:'Masquerade',f:'m',c:1,d:L=>`Copies a random card in your loop${times(L)}${higher(L)}`,fx:(x,i,L,c)=>{const l=x.ring.filter(j=>j!==i&&!COPIES.includes(x.G.loop[j].id));if(l.length){const o=x.G.loop[l[x.draw(l.length)]];x.say(CARD[o.id].n);CARD[o.id].fx(x,i,asLevel(o,L),c)}}},
  clock:{n:'Midnight clock',f:'m',c:1,d:L=>`+${2*L} mult. When the last lap starts, every Moon card goes off${times(L)}`,fx:(x,i,L)=>x.mu(2*L),dawn:(x,me,L)=>{if(x.lap===x.laps)for(let k=0;k<Math.min(3,L);k++)x.all('m').forEach(j=>x.go(j))}},
@@ -136,9 +136,9 @@ const CARD={
  hydra:{n:'Hydra',f:'v',c:2,d:L=>`+${2*L} poison, and twice as much each time it goes off in the same lap, up to +${32*L}`,fx:(x,i,L,c)=>x.po(2*L*2**Math.min(4,x.lapCnt[c.k]-1))},
  basil:{n:'Basilisk',f:'v',c:2,d:L=>`+${3*L} poison. Every brew starts with ${Math.min(60,15*L)}% of the poison your last one ended with`,fx:(x,i,L)=>x.po(3*L),born:(x,me,L)=>x.po(Math.floor((x.G.lastV||0)*Math.min(.6,.15*L)))},
  // ---- Frost takes its time
- icicle:{n:'Icicle',f:'i',c:0,d:L=>`+${2*L} mult, or +${10*L} if the turn before this one was quiet`,fx:(x,i,L)=>x.mu((x.lastQ?10:2)*L)},
+ icicle:{n:'Icicle',f:'i',c:0,d:L=>`+${2*L} mult, or +${10*L} if the last turn was quiet`,fx:(x,i,L)=>x.mu((x.lastQ?10:2)*L)},
  cocoa:{n:'Hot cocoa',f:'i',c:0,d:L=>`+${15*L} points. On the first lap, +${10*L} mult too`,fx:(x,i,L)=>{x.pt(15*L);if(x.lap===1)x.mu(10*L)}},
- pond:{n:'Ice skate',f:'i',c:0,d:L=>`+${4*L} points for each turn the ladle has taken this brew`,fx:(x,i,L)=>x.pt(4*L*x.turns)},
+ pond:{n:'Ice skate',f:'i',c:0,d:L=>`+${4*L} points for each turn of the ladle so far this brew`,fx:(x,i,L)=>x.pt(4*L*x.turns)},
  mitten:{n:'Warm mittens',f:'i',c:1,d:L=>`+${5*L} mult. Other cards can't set off the cards beside it`,fx:(x,i,L)=>x.mu(5*L)},
  fisher:{n:'Frozen fish',f:'i',c:1,d:L=>`+${10*L} points. Every 4th quiet turn gives +${80*L} points, and a coin up to 3 each brew`,fx:(x,i,L)=>x.pt(10*L),quiet:(x,me,L)=>{if(x.qt%4===0){x.pt(80*L);if(x.qt<=12){x.coin++;x.say('coin')}}}},
  igloo:{n:'Earmuffs',f:'i',c:1,d:L=>`+${6*L} mult. Muffles your first ${L===1?'loud turn':L+' loud turns'} each lap, so ${L===1?'it counts':'they count'} as quiet`,fx:(x,i,L)=>x.mu(6*L),calm:1},
@@ -165,7 +165,7 @@ const CARD={
  ribs:{n:'Ribcage',f:'n',c:1,d:L=>`+${20*L} points. Raises ${s_(2*L,'skeleton')} the first time each lap`,fx:(x,i,L,c)=>{x.pt(20*L);if(x.lapCnt[c.k]===1)x.raise(2*L)}},
  knife:{n:'Ritual knife',f:'n',c:1,d:L=>`The first time it goes off, sacrifices the card after it for ×${+(1.5+.3*L).toFixed(1)} mult. Then +${4*L} mult`,fx:(x,i,L,c)=>{if(!x.once[c.k]&&x.sac(x.next(i),i)){x.once[c.k]=1;x.tm(1.5+.3*L)}else x.mu(4*L)}},
  vfang:{n:'Vampire fang',f:'n',c:1,d:L=>`Drinks a tenth of your points, and gives +${L} mult for every 12 it drank, up to +${20*L}`,fx:(x,i,L)=>{const u=x.P*.1;x.tp(.9);x.mu(L*Math.min(20,Math.floor(u/12)))}},
- cdoll:{n:'Curse doll',f:'n',c:1,d:L=>`+${9*L} mult. The card across from it is cursed, and goes off half as strong`,fx:(x,i,L)=>x.mu(9*L),curse:1},
+ cdoll:{n:'Curse doll',f:'n',c:1,d:L=>`+${9*L} mult. The card opposite is cursed, and goes off half as strong`,fx:(x,i,L)=>x.mu(9*L),curse:1},
  zombie:{n:'Zombie hand',f:'n',c:1,d:L=>`+${4*L} mult. When the last lap starts, pulls every sacrificed card back into the loop`,fx:(x,i,L)=>x.mu(4*L),dawn:(x,me,L)=>{if(x.lap===x.laps)x.back(0)}},
  shovel:{n:'Shovel',f:'n',c:1,d:L=>`+${10*L} points. The first time each lap, digs up a card you sold this run and uses it${times(L)}`,fx:(x,i,L,c)=>{x.pt(10*L);const g=(x.G.tomb||[]).filter(t=>CARD[t[0]]&&!COPIES.includes(t[0]));if(x.lapCnt[c.k]===1&&g.length){const t=g[x.draw(g.length)];x.say(CARD[t[0]].n);CARD[t[0]].fx(x,i,asLevel({id:t[0],n:t[1]},L),c)}}},
  coffin:{n:'Coffin',f:'n',c:1,d:L=>`The first time it goes off, it sacrifices itself and raises ${s_(3*L,'skeleton')}`,fx:(x,i,L)=>{if(x.sac(i,i))x.raise(3*L);else x.mu(2*L)}},
@@ -184,21 +184,21 @@ const CARD={
  dove:{n:'Dove',f:'h',c:0,d:L=>`+${2*L} mult. Blesses a random card`,fx:(x,i,L)=>{x.mu(2*L);x.bless(x.ring[x.draw(x.ring.length)],1)}},
  pilgrim:{n:'Pilgrim\'s shell',f:'h',c:0,d:L=>`+${10*L} points, and +${6*L} more for each kind of stop you have made this run`,fx:(x,i,L)=>x.pt(10*L+6*L*(x.G.been||[]).length)},
  hbell:{n:'Chapel bell',f:'h',c:1,d:L=>`+${15*L} points. The first time each lap, blesses every Holy card`,fx:(x,i,L,c)=>{x.pt(15*L);if(x.lapCnt[c.k]===1)x.all('h').forEach(j=>x.bless(j,1))}},
- wing:{n:'Angel wing',f:'h',c:1,d:L=>`+${4*L} mult. When blessed, blesses the cards on both sides`,fx:(x,i,L)=>{x.mu(4*L);if(x.holy){x.bless(x.prev(i),1);x.bless(x.next(i),1)}}},
- hammer:{n:'Silver hammer',f:'h',c:1,d:L=>`+${3*L} mult. Smites with the blessings on both sides: +${12*L} mult for each`,fx:(x,i,L)=>{x.mu(3*L);const n=x.smite(x.prev(i))+(x.ring.length>2?x.smite(x.next(i)):0);if(n){x.say('Smite!');x.mu(12*L*n)}}},
+ wing:{n:'Angel wing',f:'h',c:1,d:L=>`+${4*L} mult. When blessed, blesses the cards beside it`,fx:(x,i,L)=>{x.mu(4*L);if(x.holy){x.bless(x.prev(i),1);x.bless(x.next(i),1)}}},
+ hammer:{n:'Silver hammer',f:'h',c:1,d:L=>`+${3*L} mult. Smites with the blessings on the cards beside it: +${12*L} mult for each`,fx:(x,i,L)=>{x.mu(3*L);const n=x.smite(x.prev(i))+(x.ring.length>2?x.smite(x.next(i)):0);if(n){x.say('Smite!');x.mu(12*L*n)}}},
  halo:{n:'Halo',f:'h',c:1,d:L=>`+${5*L} mult. While it is in your loop, every blessing lasts for one more use`,fx:(x,i,L)=>x.mu(5*L),halo:1},
  hymn:{n:'Hymn book',f:'h',c:1,d:L=>`+${2*L} mult. Every 3rd blessing used gives +${14*L} mult`,fx:(x,i,L)=>x.mu(2*L),used:(x,me,L)=>x.used%3===0&&x.mu(14*L)},
  stained:{n:'Stained glass',f:'h',c:1,d:L=>`+${15*L} points for each family in your loop`,fx:(x,i,L)=>x.pt(15*L*FAMS.filter(f=>x.ring.some(j=>x.is(j,f))).length)},
  choirb:{n:'Choir',f:'h',c:1,d:L=>`+${3*L} mult for each different Holy card that has gone off this lap`,fx:(x,i,L)=>x.mu(3*L*x.all('h').filter(j=>x.lapCnt[x.G.loop[j].k]).length)},
- aegis:{n:'Aegis',f:'h',c:1,d:L=>`+${5*L} mult. Bosses can't switch off this card or the ones beside it`,fx:(x,i,L)=>x.mu(5*L)},
+ aegis:{n:'Aegis',f:'h',c:1,d:L=>`+${5*L} mult. Bosses can't block this card or the ones beside it`,fx:(x,i,L)=>x.mu(5*L)},
  angel:{n:'Guardian angel',f:'h',c:2,d:L=>`+${7*L} mult. Once a night, a brew that reaches ${Math.max(50,85-5*L)}% of its target still counts`,fx:(x,i,L)=>x.mu(7*L)},
  sunb:{n:'Sunburst',f:'h',c:2,d:L=>`+${4*L} mult. The first time each lap, smites with every blessing in your loop: ×${+(1+.06*L).toFixed(2)} mult, and that much more for each, up to 24`,fx:(x,i,L,c)=>{x.mu(4*L);if(x.lapCnt[c.k]===1){let n=0;for(const j of x.ring)n+=x.smite(j);if(n){x.say('Smite!');x.tm(1+.06*L*Math.min(24,n))}}}},
- relic:{n:'Saint\'s relic',f:'h',c:2,d:L=>`+${8*L} mult. Beat a boss with ${Math.max(1.5,3-.5*L)} times its target and a candle lights up again`,fx:(x,i,L)=>x.mu(8*L)},
+ relic:{n:'Saint\'s relic',f:'h',c:2,d:L=>`+${8*L} mult. Beat a boss with ${Math.max(1.5,3-.5*L)} times its target and it relights a candle`,fx:(x,i,L)=>x.mu(8*L)},
  judge:{n:'Judgment',f:'h',c:2,d:L=>`+${5*L} mult. At the end of every lap, every blessed card goes off${times(Math.min(3,L))}`,fx:(x,i,L)=>x.mu(5*L),end:(x,me,L)=>{for(let k=0;k<Math.min(3,L);k++)x.ring.filter(j=>x.bl[j]>k).forEach(j=>x.go(j))}},
 };
 // Runes go on a card, up to 3, and the same rune can stack
 const RUNE={
- echo:{n:'Echo rune',c:0,d:'Goes off one extra time when the ladle passes'},
+ echo:{n:'Echo rune',c:0,d:'Goes off one extra time when the ladle hits it'},
  edge:{n:'Edge rune',c:0,d:'+1 mult'},
  weight:{n:'Weight rune',c:0,d:'+10 points'},
  link:{n:'Link rune',c:1,pr:1,d:'40% chance to set off the next card. Two on one card make it 70%, three 95%'},
@@ -214,9 +214,9 @@ const RUNE={
  drip:{n:'Drip rune',c:0,d:'Drips one extra drop into the pot'},
  surge:{n:'Surge rune',c:0,d:'+4 mult the first time this card goes off each lap'},
  deep:{n:'Deep rune',c:0,d:'+2 points for each reaction so far this lap'},
- beacon:{n:'Beacon rune',c:0,d:'The cards on both sides give +8 points when they go off'},
- iron:{n:'Iron rune',c:0,d:'Bosses can\'t switch this card off. Also +6 points'},
- dusk:{n:'Dusk rune',c:0,d:'On the last lap, goes off 2 extra times when the ladle passes'},
+ beacon:{n:'Beacon rune',c:0,d:'The cards beside it give +8 points when they go off'},
+ iron:{n:'Iron rune',c:0,d:'Bosses can\'t block this card. Also +6 points'},
+ dusk:{n:'Dusk rune',c:0,d:'On the last lap, goes off 2 extra times when the ladle hits it'},
  tower:{n:'Tower rune',c:1,d:'+1 mult for each card stacked here'},
  bridge:{n:'Bridge rune',c:1,d:'The first time each lap, sets off the card opposite'},
  sprout:{n:'Sprout rune',c:1,d:'+1 point, and grows by 1 for good each time'},
@@ -241,7 +241,7 @@ const RUNE={
  blessr:{n:'Bless rune',c:0,d:'This card starts every lap blessed'},
  vow:{n:'Vow rune',c:0,d:'+1 mult for each candle you still have lit'},
  pairr:{n:'Twin rune',c:1,d:'+4 mult if the next card is from the same family'},
- patchr:{n:'Patch rune',c:1,d:'+30 points if the cards on both sides are from different families'},
+ patchr:{n:'Patch rune',c:1,d:'+30 points if the cards beside it are from different families'},
  toxic:{n:'Toxic rune',c:1,d:'+1 poison, and +1 more for every 15 poison you have'},
  soulr:{n:'Soul rune',c:1,pr:3,d:'30% chance to raise a skeleton. Two on one card make it 55%, three 80%'},
  smiter:{n:'Smite rune',c:1,d:'When this card uses a blessing, +12 mult'},
@@ -265,17 +265,17 @@ const TRK={
  ball:{n:'Crystal ball',c:1,d:N=>`The last lap starts with ×${1+.5*N} mult`,lap:(x,N)=>x.lap===x.laps&&x.tm(1+.5*N)},
  pig:{n:'Piggy jar',c:0,d:N=>`+${2*N} coins after every brew`},
  scales:{n:'Coin scales',c:1,d:N=>`Every brew starts with +${2*N} mult for each 3 coins you hold`,start:(x,N)=>x.mu(2*N*Math.floor(x.G.coins/3))},
- teeth:{n:'Jar of teeth',c:1,d:(N,t)=>`Brews start with +${N*(2+(t?.v||0))} mult. Gains ${2*N} more after every brew`,start:(x,N,t)=>x.mu(N*(2+(t.v||0)))},
+ teeth:{n:'Jar of teeth',c:1,d:(N,t)=>`Every brew starts with +${N*(2+(t?.v||0))} mult. Gains ${2*N} more after every brew`,start:(x,N,t)=>x.mu(N*(2+(t.v||0)))},
  vials:{n:'Twin vials',c:1,d:N=>`Cards with a rune give +${N} mult and +${6*N} points when they go off`,on:(x,N,i)=>{if(x.G.loop[i].rn.length){x.mu(N);x.pt(6*N)}}},
  thin:{n:'Plain flask',c:0,d:N=>`Cards with no rune give +${10*N} points when they go off`,on:(x,N,i)=>{if(!x.G.loop[i].rn.length)x.pt(10*N)}},
- broom:{n:'Old broom',c:1,d:N=>`Each lap gives +${6*N} mult for every empty space in your loop`,lap:(x,N)=>x.mu(6*N*(x.G.open-x.ring.length))},
+ broom:{n:'Old broom',c:1,d:N=>`Every lap starts with +${6*N} mult for every empty space in your loop`,lap:(x,N)=>x.mu(6*N*(x.G.open-x.ring.length))},
  prism:{n:'Prism',c:1,d:N=>`Every lap, ×${+(1+.25*N).toFixed(2)} mult if you have four or more families`,lap:(x,N)=>FAMS.filter(f=>x.all(f).length).length>3&&x.tm(1+.25*N)},
  spoon:{n:'Gold spoon',c:2,d:N=>`Overbrewing gives ×${2+N} mult, and happens every ${Math.max(12,CAP-6*N)} reactions in a chain`},
  compass:{n:'Compass',c:0,d:N=>`Every lap starts with +${3*N} mult`,lap:(x,N)=>x.mu(3*N)},
  lantern:{n:'Lantern',c:0,d:N=>`Every lap starts with +${35*N} points`,lap:(x,N)=>x.pt(35*N)},
  feather:{n:'Goose feather',c:0,d:N=>`Common cards give +${10*N} points when they go off`,on:(x,N,i)=>CARD[x.G.loop[i].id].c===0&&x.pt(10*N)},
  purse:{n:'Old purse',c:0,max:2,d:N=>`Everything in the market costs ${s_(N,'coin')} less`},
- ticket:{n:'Market pass',c:0,max:1,d:()=>'Your first restock after every brew is free'},
+ ticket:{n:'Market pass',c:0,max:1,d:()=>'Your first reroll after every brew is free'},
  sock:{n:'Lucky sock',c:0,d:N=>`Every 3rd potion in a brew earns ${s_(N,'coin')}`,pot:(x,N)=>{if(x.potions%3===0&&x.potions<=30){x.coin+=N;x.say('coin')}}},
  net:{n:'Fishing net',c:1,max:1,d:()=>'You get four free cards to choose from, not three'},
  penny:{n:'Lucky penny',c:0,d:N=>`Every chance is ${20*N}% better, so a 40% chance becomes ${40+8*N}%`},
@@ -291,7 +291,7 @@ const TRK={
  cork:{n:'Champagne cork',c:0,d:N=>`Every potion also gives +${3*N} mult`,pot:(x,N)=>x.mu(3*N)},
  funnel:{n:'Funnel',c:1,d:N=>`Cards set off by another card drip ${s_(N,'extra drop')}`,on:(x,N,i,dep)=>{if(dep>0)x.more+=N}},
  recipe:{n:'Family recipe',c:1,d:N=>`Potions start ${N===1?'one step':N+' steps'} stronger`},
- label:{n:'Blank label',c:2,max:1,d:()=>'A Strange brew also counts as a Dragonfire, a Deep tonic and a Moonshine'},
+ label:{n:'Blank label',c:2,max:1,d:()=>'A Strange mix also counts as a Dragonfire, a Deep tonic and a Moonshine'},
  quill:{n:'Quill',c:1,d:N=>`Stacked cards give +${2*N} mult when they go off`,on:(x,N,i)=>x.G.loop[i].n>1&&x.mu(2*N)},
  dice:{n:'Loaded dice',c:1,d:N=>`Every 6th reaction makes that card go off${N>1?` ${N} more times`:' again'}`,on:(x,N,i)=>{if(x.n%6===0)for(let k=0;k<N;k++)x.go(i)}},
  skull:{n:'Tiny skull',c:1,d:N=>`Every brew starts with +${12*N} mult for each candle you have lost`,start:(x,N)=>x.mu(12*N*(3-x.G.candles))},
@@ -326,7 +326,7 @@ const TRK={
  // ---- one shelf of new trinkets for each family
  ember:{n:'Live coal',c:0,d:N=>`The first Ember card to go off each lap gives +${9*N} mult`,on:(x,N,i)=>{if(x.is(i,'e')&&!x.lapO.coal){x.lapO.coal=1;x.mu(9*N)}}},
  matchbox:{n:'Matchbox',c:0,d:N=>`Every lap starts with +${N} mult for each Ember card in your loop`,lap:(x,N)=>x.mu(N*x.all('e').length)},
- hotplate:{n:'Hot plate',c:1,d:N=>`Your Ember streak starts every lap at ${3*N}, not 0`,lap:(x,N)=>{x.heat=Math.max(x.heat,3*N)}},
+ hotplate:{n:'Hot plate',c:1,d:N=>`Your count of Ember cards in a row starts every lap at ${3*N}, not 0`,lap:(x,N)=>{x.heat=Math.max(x.heat,3*N)}},
  furnace:{n:'Furnace',c:2,d:N=>`When 8 Ember cards go off in a row, ×${+(1+.15*N).toFixed(2)} mult, and again every 8 after that`,on:(x,N,i)=>x.heat>0&&x.heat%8===0&&x.is(i,'e')&&x.tm(1+.15*N)},
  conch:{n:'Conch',c:0,d:N=>`The 3rd card in every chain gives +${30*N} points`,on:(x,N)=>x.chain===3&&x.pt(30*N)},
  sail:{n:'Patched sail',c:1,d:N=>`At the end of every lap, +${N} mult for each card in your longest chain`,end:(x,N)=>x.mu(N*x.longest)},
@@ -363,7 +363,7 @@ const TRK={
  choirr:{n:'Choir robe',c:1,max:2,d:N=>`Blessed cards are ${N+2} times as strong, not twice`},
  font:{n:'Stone font',c:1,d:N=>`Whenever a card is blessed, +${15*N} points`,blessed:(x,N)=>x.pt(15*N)},
  gchal:{n:'Golden grail',c:2,max:1,d:()=>'Every potion blesses every card in your loop',pot:x=>x.ring.forEach(j=>x.bless(j,1))},
- staff:{n:'Pilgrim\'s staff',c:2,max:1,d:()=>'Beating a boss lights one of your candles again'},
+ staff:{n:'Pilgrim\'s staff',c:2,max:1,d:()=>'Beating a boss relights a candle'},
  // ---- and some that work with anything
  tophat:{n:'Top hat',c:0,d:N=>`Your first and last cards give +${5*N} mult when they go off`,on:(x,N,i)=>(i===x.ring[0]||i===x.ring.at(-1))&&x.mu(5*N)},
  bucket:{n:'Tin bucket',c:0,d:N=>`Uncommon cards give +${12*N} points when they go off`,on:(x,N,i)=>CARD[x.G.loop[i].id].c===1&&x.pt(12*N)},
@@ -371,7 +371,7 @@ const TRK={
  nest:{n:'Bird nest',c:0,d:N=>`Every brew starts with +${N} mult for every 3 reactions in your last one, up to +${30*N}`,start:(x,N)=>x.mu(N*Math.min(30,Math.floor((x.G.lastN||0)/3)))},
  gears:{n:'Gearbox',c:1,d:N=>`Every lap starts with +${4*N} mult, times the lap you're on`,lap:(x,N)=>x.mu(4*N*x.lap)},
  scroll:{n:'Old scroll',c:1,d:N=>`Cards with three runes give ×${+(1+.06*N).toFixed(2)} mult when they go off`,on:(x,N,i)=>x.G.loop[i].rn.length>2&&x.tm(1+.06*N)},
- barbell:{n:'Barbell',c:1,d:N=>`Cards that are 4 strong or more give ×${+(1+.05*N).toFixed(2)} mult when they go off`,on:(x,N,i)=>x.G.loop[i].n>3&&x.tm(1+.05*N)},
+ barbell:{n:'Barbell',c:1,d:N=>`Cards at level 4 or more give ×${+(1+.05*N).toFixed(2)} mult when they go off`,on:(x,N,i)=>x.G.loop[i].n>3&&x.tm(1+.05*N)},
  passport:{n:'Passport',c:1,d:N=>`The first time each family goes off in a lap, +${7*N} mult`,on:(x,N,i)=>{const f=CARD[x.G.loop[i].id].f;if(x.famL[f]===1)x.mu(7*N)}},
  comb:{n:'Honeycomb',c:1,d:N=>`If every card in your loop is from one family, every lap starts with ×${+(1+.35*N).toFixed(2)} mult`,lap:(x,N)=>x.ring.length>2&&FAMS.some(f=>x.ring.every(j=>x.is(j,f)))&&x.tm(1+.35*N)},
  medal:{n:'Medal',c:2,d:N=>`At the end of every lap, your strongest card goes off ${s_(2*N,'more time')}`,end:(x,N)=>{const l=x.ring.filter(j=>!x.dead[j]);if(l.length){const b=l.reduce((a,j)=>x.G.loop[j].n>x.G.loop[a].n?j:a);for(let k=0;k<2*N;k++)x.go(b)}}},
@@ -388,7 +388,7 @@ const POT={
  i:{n:'Frostwine',pic:'pi',when:'Half or more Frost',d:K=>`+${25*K} points, and the next card the ladle hits is twice as strong`,up:'+25 points more each time you make it in one brew',fx:(x,K)=>{x.pt(25*K);x.boost=Math.max(x.boost,1)}},
  n:{n:'Grave wine',pic:'pn',when:'Half or more Necro',d:K=>`Raises ${s_(K,'skeleton')}, and +${2*K} mult`,up:'One more skeleton each time you make it in one brew',fx:(x,K)=>{x.raise(K);x.mu(2*K)}},
  h:{n:'Sacred wine',pic:'ph',when:'Half or more Holy',d:K=>`Blesses ${s_(K+1,'random card')}`,up:'One more card each time you make it in one brew',fx:(x,K)=>{for(let k=0;k<Math.min(12,K+1);k++)x.bless(x.ring[x.draw(x.ring.length)],1)}},
- w:{n:'Strange brew',pic:'pw',when:'A real mix, with no family at half',d:K=>`+${2*K} mult and +${25*K} points`,up:'Stronger each time you make it in one brew',fx:(x,K)=>{x.mu(2*K);x.pt(25*K)}},
+ w:{n:'Strange mix',pic:'pw',when:'A real mix, with no family at half',d:K=>`+${2*K} mult and +${25*K} points`,up:'Stronger each time you make it in one brew',fx:(x,K)=>{x.mu(2*K);x.pt(25*K)}},
 };
 const BOSS={
  cold:{n:'The Frost Widow',d:'Ember cards do nothing',no:'e'},dry:{n:'The Dust Baron',d:'Tide cards do nothing',no:'t'},
@@ -397,7 +397,7 @@ const BOSS={
  blank:{n:'The Rubbing Monk',d:'Runes do nothing',norune:1},thief:{n:'The Pickpocket',d:'Trinkets do nothing',notrk:1},
  weak:{n:'The Teetotaller',d:'Added mult is halved',half:1},clog:{n:'The Plumber',d:'Your first card does nothing',clog:1},
  apoth:{n:'The Apothecary',d:'Venom cards do nothing',no:'v'},stove:{n:'The Stove Queen',d:'Frost cards do nothing',no:'i'},
- libr:{n:'The Librarian',d:'Only the first 15 reactions of each lap count',lapcap:15},contra:{n:'The Contrarian',d:'The ladle stirs backwards, and the last lap pays half',rev:1,lasthalf:1},
+ libr:{n:'The Librarian',d:'Only the first 15 reactions of each lap count',lapcap:15},contra:{n:'The Contrarian',d:'The ladle goes backwards, and the last lap pays half',rev:1,lasthalf:1},
  miser:{n:'The Miser',d:'Added points are halved',halfp:1},well:{n:'The Dry Well',d:'The pot makes no potions',nopot:1},
  paladin:{n:'The Paladin',d:'Necro cards do nothing',no:'n'},fallen:{n:'The Fallen Angel',d:'Holy cards do nothing',no:'h'},
  gravek:{n:'The Gravekeeper',d:'You can have only 3 skeletons',sk:3,own:'n'},heretic:{n:'The Heretic',d:'Cards can\'t be blessed on the first two laps',nobl:1,own:'h'},
@@ -432,16 +432,16 @@ const STOP={
  forge:{n:'Forge',pic:'anvil',d:'Three of your cards, at random. Make one stronger',w:.8,go:G=>{const l=shuf([...mine(G)]).slice(0,3);if(l.length)G.gift={k:'forge',t:'Which card should be stronger?',ids:l.map(c=>c.k)}}},
  library:{n:'Library',pic:'recipe',d:'Pick one of three runes, free',w:.6,go:G=>gift(G,'runes','Pick a rune',r=>r<.55?0:r<.9?1:2)},
  attic:{n:'Attic',pic:'kite',d:'Pick one of three trinkets, free',w:.6,go:G=>gift(G,'trs','Pick a trinket',r=>r<.65?0:r<.95?1:2)},
- grove:{n:'Grove',pic:'acorn',d:'Pick a family. Your next three card offers are all from it',w:2,go:G=>{const p=shuf(FAMS.filter(f=>Object.keys(CARD).filter(k=>CARD[k].f===f&&open_(G,k)).length>3)).slice(0,3);G.gift={k:'fam',t:'Which family do you want more of?',ids:p}}},
+ grove:{n:'Grove',pic:'acorn',d:'Pick a family. Your next three free card picks are all from it',w:2,go:G=>{const p=shuf(FAMS.filter(f=>Object.keys(CARD).filter(k=>CARD[k].f===f&&open_(G,k)).length>3)).slice(0,3);G.gift={k:'fam',t:'Which family do you want more of?',ids:p}}},
  vault:{n:'Old vault',pic:'pig',d:'5 coins, just lying there',w:3,go:G=>{G.coins+=5}},
  spring:{n:'Hot spring',pic:'whirl',d:'One extra lap in your next brew',w:1.2,go:G=>{G.tw={lap:(G.tw?.lap||0)+1}}},
  shrine:{n:'Shrine',pic:'candle',d:'Relights a candle, or 6 coins if they are all lit',w:0.8,go:G=>{if(G.candles<(G.maxc||3))G.candles++;else G.coins+=6}},
  carver:{n:'Rune carver',pic:'carver',d:'Pick one of your runes and get a second copy',w:0.8,can:G=>runesIn(G).length>1,go:G=>{const l=runesIn(G);if(!l.length){G.coins+=4;return'You have no runes to copy, so the carver gives you 4 coins.'}G.gift={k:'copyr',t:'Which rune should be copied?',ids:l}}},
  polisher:{n:'Trinket polisher',pic:'polisher',d:'Three of your trinkets, at random. Make one stronger',w:0.65,can:G=>trksUp(G).length>1,go:G=>{const l=shuf([...trksUp(G)]).slice(0,3);if(!l.length){G.coins+=4;return'You have no trinket to polish, so you get 4 coins.'}G.gift={k:'polish',t:'Which trinket should be stronger?',ids:l}}},
  puller:{n:'Rune puller',pic:'puller',d:'Take a rune off one of your cards. It goes in your bag, ready to use again',w:.5,can:G=>runed(G).length>0,go:G=>{const l=runed(G);if(!l.length){G.coins+=4;return'None of your cards has a rune, so you get 4 coins.'}G.gift={k:'pull',t:'Which card should lose a rune?',ids:l.map(c=>c.k)}}},
- graveyard:{n:'Graveyard',pic:'grave',d:'Dig up one of the cards you sold this run, one level stronger',w:.8,can:G=>(G.tomb||[]).length>0,go:G=>{const l=[...new Set((G.tomb||[]).map(t=>t[0]))].filter(k=>CARD[k]);if(!l.length){G.coins+=4;return'Nobody is buried here, but you find 4 coins.'}G.gift={k:'dig',t:'Which card do you dig up?',ids:shuf(l).slice(0,3)}}},
- chapel:{n:'Chapel',pic:'hbell',d:'Every card starts your next brew with a blessing',w:1,go:G=>{G.pray=1}},
- garden:{n:'Herb garden',pic:'can',d:'Pick one of three common cards, already 3 strong',w:.9,go:G=>{const l=shuf(ofR(G,CARD,0)).slice(0,3);G.gift={k:'herb',t:'Which one do you pick?',ids:l}}},
+ graveyard:{n:'Graveyard',pic:'grave',d:'Dig up one of the cards you sold this run, one level higher',w:.8,can:G=>(G.tomb||[]).length>0,go:G=>{const l=[...new Set((G.tomb||[]).map(t=>t[0]))].filter(k=>CARD[k]);if(!l.length){G.coins+=4;return'Nobody is buried here, but you find 4 coins.'}G.gift={k:'dig',t:'Which card do you dig up?',ids:shuf(l).slice(0,3)}}},
+ chapel:{n:'Chapel',pic:'hbell',d:'Every card starts your next brew blessed',w:1,go:G=>{G.pray=1}},
+ garden:{n:'Herb garden',pic:'can',d:'Pick one of three common cards, already level 3',w:.9,go:G=>{const l=shuf(ofR(G,CARD,0)).slice(0,3);G.gift={k:'herb',t:'Which one do you pick?',ids:l}}},
  // stops with a catch
  swamp:{n:'Sticky swamp',pic:'swamp',good:'12 coins from the mud',bad:'Targets are 60% higher tonight',w:1.1,hz:1,go:G=>{G.coins+=12;tonight(G,{q:.6});return'You wade out with 12 coins and very wet socks.'}},
  idol:{n:'Cursed idol',pic:'idol',good:G=>`Pick one of three ${ofR(G,TRK,2).length>2?'rare trinkets':'trinkets, uncommon or better'}`,bad:'Targets are doubled tonight',w:.3,hz:1,go:G=>{tonight(G,{q:1});gift(G,'trs','The idol grins. Pick a trinket',()=>2)}},
@@ -459,7 +459,7 @@ const STOP={
  glass:{n:'Hourglass',pic:'calendar',good:'Pick one of three runes, uncommon or better',bad:'It costs a lap: one fewer in every brew tonight',w:.8,td:1,go:G=>trade(G,'glass')},
 };
 // Everyone who used to turn up at random has a home on the map
-const HOME={merchant:'Sells a trinket and a card you can look at first',witch:'Can make a card stronger, or a lot stronger if you are lucky',rat:'Has something shiny to swap for coins',gambler:'Will bet you some or all of your coins',sage:'Gives you a rune, on a card he picks',ghost:'Can relight a candle for 8 coins, or bring you luck tonight',storm:'Two extra laps tonight, if you dare: targets go up too',taxman:'Wants money. You can pay, argue, or offer a drink',kitten:'Feed it and it may bring you a card',chest:'Probably treasure, possibly teeth',cook:'Trades one of your cards for a rare one',smith:'Raises your chain limit',rain:'Potions need fewer drops tonight, or 4 coins',necro:'Trades a rare Necro card for one of your candles, or buys a card from you',priest:'Can relight a candle, bless your pot tonight, or give you a Holy card',bard:'Pays you for the brews you have beaten, or adds a lap tonight'};
+const HOME={merchant:'Sells a trinket and a card you can look at first',witch:'Can make a card stronger, or a lot stronger if you are lucky',rat:'Has something shiny to swap for coins',gambler:'Will bet you some or all of your coins',sage:'Gives you a rune, on a card he picks',ghost:'Can relight a candle for 8 coins, or bring you luck tonight',storm:'Two extra laps tonight, if you dare: targets go up too',taxman:'Wants money. You can pay, argue, or offer a drink',kitten:'Feed it and it may bring you a card',chest:'Probably treasure, possibly teeth',cook:'Trades one of your cards for a rare one',smith:'Raises your chain limit',rain:'Potions need fewer drops tonight, or 4 coins',necro:'Trades a rare Necro card for one of your candles, or buys a card from you',priest:'Can relight a candle, bless your cards tonight, or give you a Holy card',bard:'Pays you for the brews you have beaten, or adds a lap tonight'};
 const homes=()=>{for(const k in HOME)STOP['v_'+k]??={n:VISIT[k].n,face:k,d:HOME[k],w:{witch:.35,smith:.4,sage:.45,merchant:.5,chest:.5}[k]||.75,vis:1,go:G=>visit(G,k)}};
 const tollOf=G=>G.night>4?14:8,pawnable=G=>G.tr.filter(t=>TRK[t.id].c<2&&ofR(G,TRK,TRK[t.id].c+1).length);
 const runed=G=>mine(G).filter(c=>c.rn.length),runesIn=G=>[...new Set([...mine(G).flatMap(c=>c.rn),...(G.pouch||[])])].filter(k=>k!=='tag'),trksUp=G=>G.tr.filter(t=>!(TRK[t.id].max&&t.n>=TRK[t.id].max)).map(t=>t.id);
@@ -470,7 +470,7 @@ const TWIST={
  drizzle:{n:'Drizzle',d:()=>'Potions need 2 fewer drops',need:-2,good:1},
  stars:{n:'Lucky stars',d:()=>'Every chance is 50% better',luck:.5,good:1},
  fog:{n:'Thick fog',d:()=>'Chains stop after 6 cards, but cards the ladle hits are twice as strong',cap:6,spark:2},
- gale:{n:'Strong wind',d:()=>'The ladle stirs backwards, with one extra lap',rev:1,laps:1},
+ gale:{n:'Strong wind',d:()=>'The ladle goes backwards, with one extra lap',rev:1,laps:1},
  rush:{n:'Rush hour',d:()=>'One lap fewer, but every lap pays double',laps:-1,lapx:2},
  long:{n:'Long evening',d:()=>'Two extra laps, but added mult is halved',laps:2,half:1},
  hush:{n:'Quiet night',d:()=>'Runes do nothing, but the target is 40% lower',norune:1,q:-.4},
@@ -524,15 +524,15 @@ function travel(G,c){const m=G.map,r=m.at.length;if(!G.way||G.gift||G.ev||G.full
  return true}
 // take gift number i. Returns what to say.
 function take(G,i){const g=G.gift,id=g&&g.ids[i];if(id==null||g.k==='trade'&&!tradeOk(G,id))return'';G.gift=null;if(g.k==='trade')return swap_(G,id);
- if(g.k==='forge'){const c=mine(G).find(c=>c.k===id),n=G.night>4?2:1;c.n+=n;return`Your ${CARD[c.id].n} is now ${c.n} strong.`}
+ if(g.k==='forge'){const c=mine(G).find(c=>c.k===id),n=G.night>4?2:1;c.n+=n;return`Your ${CARD[c.id].n} is now level ${c.n}.`}
  if(g.k==='fam'){G.lean={f:id,n:3};if(!G.shop.picked)seeded(G,`lean${G.night}.${G.rd}`,()=>{G.shop.cards=some(G,CARD,trk(G,'net')?4:3)});return`${FAM[id]} it is.`}
  if(g.k==='copyr'){G.pouch=[...(G.pouch||[]),id];return`A second ${RUNE[id].n} is in your bag.`}
  // first the card, then which of its runes
  if(g.k==='pull'){const c=mine(G).find(c=>c.k===id),l=[...new Set(c.rn)];G.gift={k:'pull2',c:c.k,t:`Which rune comes off your ${CARD[c.id].n}?`,ids:l};return l.length>1?'':take(G,0)}
  if(g.k==='pull2'){const c=mine(G).find(c=>c.k===g.c);c.rn.splice(c.rn.indexOf(id),1);G.pouch=[...(G.pouch||[]),id];return`The ${RUNE[id].n} is off your ${CARD[c.id].n} and in your bag.`}
- if(g.k==='dig'){const t=(G.tomb||[]).filter(t=>t[0]===id).sort((a,b)=>b[1]-a[1])[0],n=(t?t[1]:1)+1;G.tomb=(G.tomb||[]).filter(q=>q!==t);const w=giveC(G,id,n-1);return`${CARD[id].n} is back, ${n} strong. ${w}.`}
- if(g.k==='herb'){const w=giveC(G,id,2);return`You picked ${CARD[id].n}, 3 strong. ${w}.`}
- if(g.k==='polish'){giveT(G,id);return`Your ${TRK[id].n} is now ${trk(G,id)} strong.`}
+ if(g.k==='dig'){const t=(G.tomb||[]).filter(t=>t[0]===id).sort((a,b)=>b[1]-a[1])[0],n=(t?t[1]:1)+1;G.tomb=(G.tomb||[]).filter(q=>q!==t);const w=giveC(G,id,n-1);return`${CARD[id].n} is back at level ${n}. ${w}.`}
+ if(g.k==='herb'){const w=giveC(G,id,2);return`You picked ${CARD[id].n}, level 3. ${w}.`}
+ if(g.k==='polish'){giveT(G,id);return`Your ${TRK[id].n} is now level ${trk(G,id)}.`}
  if(g.k==='runes'){G.pouch=[...(G.pouch||[]),id];return`The ${RUNE[id].n} is in your bag.`}
  if(g.k==='trs'){giveT(G,id);return`The ${TRK[id].n} is on your shelf.`}
  return`You took ${CARD[id].n}. ${giveC(G,id)}.`}
@@ -730,7 +730,7 @@ const some3=l=>shuf([...l]).slice(0,3),upTo=(G,S)=>{const l=some3(ofR(G,S,2));re
 function swap_(G,x){if(x.no)return'You say no and walk on. Nothing changes.';
  if(x.w==='pact'){G.candles--;giveT(G,x.p);return`You gave a candle. The ${TRK[x.p].n} is on your shelf.`}
  if(x.w==='pawn'){const t=G.tr.find(t=>t.id===x.a);if(--t.n<1)G.tr.splice(G.tr.indexOf(t),1);giveT(G,x.p);return`You gave your ${TRK[x.a].n}. The ${TRK[x.p].n} is on your shelf.`}
- if(x.w==='toll'){const c=mine(G).find(c=>c.k===x.c);G.coins-=x.$;c.n++;return`You paid ${x.$} coins. Your ${CARD[c.id].n} is now ${c.n} strong.`}
+ if(x.w==='toll'){const c=mine(G).find(c=>c.k===x.c);G.coins-=x.$;c.n++;return`You paid ${x.$} coins. Your ${CARD[c.id].n} is now level ${c.n}.`}
  if(x.w==='lender'){G.coins+=12;tonight(G,{q:.5});return'You got 12 coins. Targets are 50% higher tonight.'}
  tonight(G,{laps:-1});G.pouch=[...(G.pouch||[]),x.p];return`The ${RUNE[x.p].n} is in your bag. Your brews have one lap fewer tonight.`}
 const VISIT={
@@ -739,13 +739,13 @@ const VISIT={
      {l:(G,d)=>`Buy the ${CARD[d.b].n} card for 7 coins`,s:(G,d)=>CARD[d.b].d(1),pic:d=>d.b,can:G=>G.coins>=7,go:(G,d)=>{G.coins-=7;return`You bought ${CARD[d.b].n}. ${giveC(G,d.b)}.`}},
      {l:()=>'Just looking',s:()=>'Keep your coins',go:()=>'"Your loss!" He is gone before you blink.'}]},
  witch:{n:'A wandering witch',t:'I can make one of your cards stronger. It might tickle.',set:G=>({i:pick(mine(G)).k}),
-  o:[{l:(G,d)=>`Let her work on your ${CARD[mine(G).find(c=>c.k===d.i)?.id||'frog'].n}`,s:()=>'It gets one stronger',up:1,go:(G,d)=>{const c=mine(G).find(c=>c.k===d.i)||mine(G)[0];c.n++;return`Your ${CARD[c.id].n} is now ${c.n} strong.`}},
-     {l:()=>'Ask her to try harder',s:()=>'Half the time it gets three stronger. The other half, nothing',up:3,go:(G,d)=>{const c=mine(G).find(c=>c.k===d.i)||mine(G)[0];if(RND()<.5){c.n+=3;return`It worked! Your ${CARD[c.id].n} is now ${c.n} strong.`}return'There was a loud pop, a funny smell, and nothing else.'}}]},
+  o:[{l:(G,d)=>`Let her work on your ${CARD[mine(G).find(c=>c.k===d.i)?.id||'frog'].n}`,s:()=>'It goes up a level',up:1,go:(G,d)=>{const c=mine(G).find(c=>c.k===d.i)||mine(G)[0];c.n++;return`Your ${CARD[c.id].n} is now level ${c.n}.`}},
+     {l:()=>'Ask her to try harder',s:()=>'Half the time it goes up three levels. The other half, nothing',up:3,go:(G,d)=>{const c=mine(G).find(c=>c.k===d.i)||mine(G)[0];if(RND()<.5){c.n+=3;return`It worked! Your ${CARD[c.id].n} is now level ${c.n}.`}return'There was a loud pop, a funny smell, and nothing else.'}}]},
  rat:{n:'A very large rat',t:'Squeak. (It would like to come in. It has brought something shiny.)',set:G=>({a:pick(ofR(G,TRK,0))}),
   o:[{l:(G,d)=>`Swap 3 coins of cheese for its ${TRK[d.a].n}`,s:(G,d)=>TRK[d.a].d(trk(G,d.a)+1),pic:d=>d.a,can:G=>G.coins>=3,go:(G,d)=>{G.coins-=3;giveT(G,d.a);return`The ${TRK[d.a].n} is yours. The rat looks smug.`}},
      {l:()=>'Shoo it away',s:()=>'It drops 2 coins as it runs',go:G=>{G.coins+=2;return'You found 2 coins on the floor.'}}]},
  gambler:{n:'A masked gambler',t:'Heads you win, tails I do. What could be fairer?',set:()=>({}),
-  o:[{l:G=>`Bet half your coins (${Math.floor(G.coins/2)})`,s:()=>'An even chance to win that much, or lose it',can:G=>G.coins>=2,go:G=>{const b=Math.floor(G.coins/2);if(RND()<.5){G.coins+=b;return`Heads! You win ${b} coins.`}G.coins-=b;return`Tails. You lose ${b} coins.`}},
+  o:[{l:G=>`Bet half your coins (${Math.floor(G.coins/2)})`,s:()=>'Half the time you win that much, half the time you lose it',can:G=>G.coins>=2,go:G=>{const b=Math.floor(G.coins/2);if(RND()<.5){G.coins+=b;return`Heads! You win ${b} coins.`}G.coins-=b;return`Tails. You lose ${b} coins.`}},
      {l:G=>`Bet it all (${G.coins})`,s:()=>'One time in three, you triple it',can:G=>G.coins>=2,go:G=>{if(RND()<1/3){const b=G.coins*2;G.coins+=b;return`Unbelievable. You win ${b} coins!`}G.coins=0;return'The gambler tips their hat and leaves with everything.'}},
      {l:()=>'Walk away',s:()=>'The only sure thing',go:()=>'"Smart," they say. You can hear the grin.'}]},
  sage:{n:'An old alchemist',t:'I carved these runes in my youth. My eyes are gone now. Would you carry one for me?',set:G=>({a:pick(ofR(G,RUNE,1)),b:pick(ofR(G,RUNE,2))}),
@@ -767,7 +767,7 @@ const VISIT={
   o:[{l:()=>'Open it',s:G=>G.candles>1?'Probably treasure. Possibly not. It could cost you a candle':'Probably treasure. Possibly not',go:(G,d)=>{if(RND()<.65){giveT(G,d.a);return`Inside was a ${TRK[d.a].n}!`}if(G.candles>1){G.candles--;return'It was full of wind. One of your candles blew out.'}G.coins=Math.max(0,G.coins-5);return'It bit you, and ate some of your coins.'}},
      {l:()=>'Sell it unopened',s:()=>'5 coins, no questions asked',go:G=>{G.coins+=5;return'Somebody else can find out.'}}]},
  cook:{n:'A hungry cook',t:'My soup is boring. Lend me a card and I will send you back something better.',set:G=>{const l=G.loop.filter(Boolean),c=pick(l);return{i:c.k,b:pick(ofR(G,CARD,2).filter(k=>k!==c.id))}},
-  o:[{l:(G,d)=>`Trade your ${CARD[G.loop.find(c=>c&&c.k===d.i)?.id||'frog'].n} for a ${CARD[d.b].n}`,s:(G,d)=>CARD[d.b].d(1)+'. Runes stay on',sw:1,pic:d=>d.b,can:(G,d)=>G.loop.some(c=>c&&c.k===d.i),go:(G,d)=>{const i=G.loop.findIndex(c=>c&&c.k===d.i),o=G.loop[i],c=mk(G,d.b);c.rn=o.rn;c.n=Math.max(1,Math.ceil(o.n/2));G.loop[i]=c;return`${CARD[d.b].n} took its place in your loop${c.n>1?`, ${c.n} strong`:''}.`}},
+  o:[{l:(G,d)=>`Trade your ${CARD[G.loop.find(c=>c&&c.k===d.i)?.id||'frog'].n} for a ${CARD[d.b].n}`,s:(G,d)=>CARD[d.b].d(1)+'. Runes stay on',sw:1,pic:d=>d.b,can:(G,d)=>G.loop.some(c=>c&&c.k===d.i),go:(G,d)=>{const i=G.loop.findIndex(c=>c&&c.k===d.i),o=G.loop[i],c=mk(G,d.b);c.rn=o.rn;c.n=Math.max(1,Math.ceil(o.n/2));G.loop[i]=c;return`${CARD[d.b].n} took its place in your loop${c.n>1?`, level ${c.n}`:''}.`}},
      {l:()=>'Keep your cards',s:()=>'He leaves you a tip of 3 coins',go:G=>{G.coins+=3;return'You have 3 more coins.'}}]},
  smith:{n:'The potsmith',t:'That pot of yours is holding you back. Let me have a go at it.',set:()=>({}),
   o:[{l:()=>'Widen it for 6 coins',s:()=>'Your chain limit is 12 higher for the rest of this run',can:G=>G.coins>=6,go:G=>{G.coins-=6;G.lim=(G.lim||0)+12;return'Clang, clang. Your chain limit is 12 higher.'}},
@@ -776,12 +776,12 @@ const VISIT={
   o:[{l:()=>'Be my guest',s:()=>'Potions need 2 fewer drops tonight',go:G=>{tonight(G,{need:2});return'The pot is nearly full already. Potions need fewer drops tonight.'}},
      {l:()=>'Offer a towel',s:()=>'You get 4 coins',go:G=>{G.coins+=4;return'Dry at last. You are 4 coins richer.'}}]},
  necro:{n:'A polite necromancer',t:'Good evening. I deal in the recently departed. Have you anything dying to meet me?',set:G=>{const l=mine(G).filter(c=>c.n===1),p=ofR(G,CARD,2).filter(k=>CARD[k].f==='n');return{i:pick(l.length?l:mine(G)).k,b:pick(p.length?p:ofR(G,CARD,1).filter(k=>CARD[k].f==='n'))}},
-  o:[{l:(G,d)=>`Give him a candle for a ${CARD[d.b].n}, 2 strong`,s:(G,d)=>CARD[d.b].d(2),pic:d=>d.b,can:G=>G.candles>1,go:(G,d)=>{G.candles--;const w=giveC(G,d.b,1);return`He pockets the flame. ${CARD[d.b].n} is yours. ${w}.`}},
+  o:[{l:(G,d)=>`Give him a candle for a level 2 ${CARD[d.b].n}`,s:(G,d)=>CARD[d.b].d(2),pic:d=>d.b,can:G=>G.candles>1,go:(G,d)=>{G.candles--;const w=giveC(G,d.b,1);return`He pockets the flame. ${CARD[d.b].n} is yours. ${w}.`}},
      {l:(G,d)=>`Let him bury your ${CARD[mine(G).find(c=>c.k===d.i)?.id||'frog'].n} for 9 coins`,s:()=>'The card is gone, but it counts as sold, so Necro cards can use it',can:(G,d)=>G.loop.filter(Boolean).length>3&&mine(G).some(c=>c.k===d.i),go:(G,d)=>{const c=mine(G).find(c=>c.k===d.i),i=G.loop.indexOf(c);if(i>=0)G.loop[i]=null;else G.bag[G.bag.indexOf(c)]=null;G.pouch=[...(G.pouch||[]),...c.rn.filter(r=>r!=='tag')];G.sold=(G.sold||0)+1;G.tomb=[...(G.tomb||[]),[c.id,c.n]].slice(-12);G.coins+=9;return`A short, tasteful ceremony. You have 9 more coins.`}},
      {l:()=>'Wish him a good night',s:()=>'He tips you 2 coins for your manners',go:G=>{G.coins+=2;return'"Until we meet again," he says. He sounds sure of it.'}}]},
  priest:{n:'A holy sister',t:'I saw your light from the road. Shall we make it a little brighter?',set:G=>({a:pick(ofR(G,CARD,1).filter(k=>CARD[k].f==='h'))}),
   o:[{l:()=>'Light a candle with her for 6 coins',s:G=>G.candles<(G.maxc||3)?'Relights one of your candles':'All your candles are lit, so nothing to relight',can:G=>G.candles<(G.maxc||3)&&G.coins>=6,go:G=>{G.coins-=6;G.candles++;return'One of your candles burns again, a little taller than before.'}},
-     {l:()=>'Ask her to bless the pot',s:()=>'Every card starts every brew blessed, tonight only',go:G=>{tonight(G,{pray:1});return'She hums something old. Your cards are blessed tonight.'}},
+     {l:()=>'Ask her to bless your cards',s:()=>'Every card starts every brew blessed, tonight only',go:G=>{tonight(G,{pray:1});return'She hums something old. Your cards are blessed tonight.'}},
      {l:(G,d)=>`Accept her ${CARD[d.a].n}`,s:(G,d)=>CARD[d.a].d(1),pic:d=>d.a,go:(G,d)=>`She presses ${CARD[d.a].n} into your hands. ${giveC(G,d.a)}.`}]},
  bard:{n:'A bard with one song',t:'I will sing of your greatest brew! It only has the one verse, mind.',set:()=>({}),
   o:[{l:G=>'Listen to the end',s:G=>`Earn a coin for every 2 brews you have beaten (${Math.floor((G.done||0)/2)})`,go:G=>{const c=Math.floor((G.done||0)/2);G.coins+=c;return`The crowd throws ${s_(c,'coin')}. Most of them at you.`}},
@@ -849,25 +849,25 @@ const ACH={
  cold:{n:'The cold shoulder',d:'Take 15 quiet turns in one brew',pic:'glacier',t:c=>c.r.quiet>=15},
  toxic:{n:'Do not drink',d:'Reach 150 poison',pic:'viper',t:c=>c.r.poison>=150},
  pure:{n:'Purist',d:'Beat a boss with five or more cards, all from one family',pic:'candle',t:c=>c.win&&c.g.rd===2&&c.L.length>=5&&famsOf(c).size===1&&!c.L.some(x=>CARD[x.id].f==='w')},
- six:{n:'Family reunion',d:'Light a loop with all six families in it',pic:'prism',t:c=>famsOf(c).size>=6},
+ six:{n:'Family reunion',d:'Brew with six families in your loop at once',pic:'prism',t:c=>famsOf(c).size>=6},
  solo:{n:'One-card wonder',d:'From night 2 on, beat a brew with a single card',pic:'thin',t:c=>c.win&&c.g.night>=2&&c.L.length===1},
  noTr:{n:'No frills',d:'Beat a brew on night 4 or later with no trinkets',pic:'broom',t:c=>c.win&&c.g.night>=4&&!c.g.tr.length},
- big:{n:'Big friendly giant',d:'Stack one card 8 strong',pic:'scale',t:c=>c.L.some(x=>x.n>=8)},
+ big:{n:'Big friendly giant',d:'Get one card to level 8',pic:'scale',t:c=>c.L.some(x=>x.n>=8)},
  dressed:{n:'Overdressed',d:'Put three of the same rune on one card',pic:'crown',t:c=>c.L.some(x=>x.rn.length===3&&new Set(x.rn).size===1)},
  rich:{n:'Dragon behavior',d:'Hold 40 coins at once',pic:'scales',t:c=>c.G.coins>=40},
  brave:{n:'Thrill seeker',d:'Beat 5 brews with a twist in one run',pic:'vane',t:c=>(c.G.twb||0)>=5},
- walk:{n:'The scenic route',d:'Stop at 10 places with a catch in one run',pic:'thorns',t:c=>(c.G.roads||0)>=10},
+ walk:{n:'The scenic route',d:'Stop at 10 hazards in one run',pic:'thorns',t:c=>(c.G.roads||0)>=10},
  people:{n:'People person',d:'Meet 5 visitors in one run',pic:'cookie',t:c=>(c.G.met||[]).length>=5},
  grudge:{n:'It was personal',d:'Win a grudge match',pic:'anvil',t:c=>c.win&&c.g.tw?.k==='grudge'&&c.g.rd<2},
  candle1:{n:'By candlelight',d:'Beat a boss on your last candle',pic:'match',t:c=>c.win&&c.g.rd===2&&c.g.candles===1},
  close:{n:'Call it skill',d:'Beat a target with less than 3% to spare',pic:'feather',t:c=>c.win&&c.r.score<c.q*1.03},
  ouch:{n:'So close it hurts',d:'Miss a target by less than 3%',pic:'grave',t:c=>!c.win&&c.r.score>=c.q*.97},
  zero:{n:'It was unplugged',d:'Score exactly zero',pic:'kettle',t:c=>c.r.score===0},
- zoo:{n:'Unlicensed zoo',d:'Light a loop with 5 different animals in it',pic:'penguin',t:c=>new Set(ids_(c).filter(i=>ZOO.includes(i))).size>=5},
- quack:{n:'Quack',d:'Squeak a Rubber duck 25 times in one brew',pic:'duck',t:c=>c.L.some(x=>x.id==='duck'&&c.r.cnt[x.k]>=25)},
- brekky:{n:'Breakfast of champions',d:'Light a loop with Burnt toast, Honey and a Golden apple',pic:'toast',t:c=>['toast','honey','apple'].every(i=>ids_(c).includes(i))},
- frogs:{n:'Frog choir',d:'Stack a Frog leg 5 strong. Where are you getting these legs?',pic:'frog',t:c=>c.L.some(x=>x.id==='frog'&&x.n>=5)},
- mirror:{n:'Tacocat',d:'Light a loop of five or more cards whose names read the same both ways round',pic:'mirror',t:c=>{const a=ids_(c);return a.length>=5&&a.join()===[...a].reverse().join()}},
+ zoo:{n:'Unlicensed zoo',d:'Brew with 5 different animals in your loop',pic:'penguin',t:c=>new Set(ids_(c).filter(i=>ZOO.includes(i))).size>=5},
+ quack:{n:'Quack',d:'Make a Rubber duck go off 25 times in one brew',pic:'duck',t:c=>c.L.some(x=>x.id==='duck'&&c.r.cnt[x.k]>=25)},
+ brekky:{n:'Breakfast of champions',d:'Brew with Burnt toast, Honey and a Golden apple in your loop',pic:'toast',t:c=>['toast','honey','apple'].every(i=>ids_(c).includes(i))},
+ frogs:{n:'Frog choir',d:'Get a Frog leg to level 5. Where are you getting these legs?',pic:'frog',t:c=>c.L.some(x=>x.id==='frog'&&x.n>=5)},
+ mirror:{n:'Tacocat',d:'Brew with a loop of five or more cards whose names read the same both ways round',pic:'mirror',t:c=>{const a=ids_(c);return a.length>=5&&a.join()===[...a].reverse().join()}},
  lucky7:{n:'Lucky sevens',d:'Make exactly 77 reactions in one brew',pic:'clover',t:c=>c.r.n===77},
  doll:{n:'Not today',d:'Be saved by a Rag doll',pic:'doll',t:c=>!!c.G.saved},
  honk:{n:'Honk',d:'Own three Rubber chickens at once. Why',pic:'chicken',t:c=>c.g.tr.some(t=>t.id==='chicken'&&t.n>=3)},
