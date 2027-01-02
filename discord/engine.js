@@ -138,7 +138,7 @@ const CARD={
  // ---- Frost takes its time
  icicle:{n:'Icicle',f:'i',c:0,d:L=>`+${2*L} mult, or +${10*L} if the turn before this one was quiet`,fx:(x,i,L)=>x.mu((x.lastQ?10:2)*L)},
  cocoa:{n:'Hot cocoa',f:'i',c:0,d:L=>`+${15*L} points. On the first lap, +${10*L} mult too`,fx:(x,i,L)=>{x.pt(15*L);if(x.lap===1)x.mu(10*L)}},
- pond:{n:'Frozen pond',f:'i',c:0,d:L=>`+${4*L} points for each turn the ladle has taken this brew`,fx:(x,i,L)=>x.pt(4*L*x.turns)},
+ pond:{n:'Ice skate',f:'i',c:0,d:L=>`+${4*L} points for each turn the ladle has taken this brew`,fx:(x,i,L)=>x.pt(4*L*x.turns)},
  mitten:{n:'Warm mittens',f:'i',c:1,d:L=>`+${5*L} mult. Other cards can't set off the cards beside it`,fx:(x,i,L)=>x.mu(5*L)},
  fisher:{n:'Ice fishing',f:'i',c:1,d:L=>`+${10*L} points. Every 4th quiet turn lands a catch: +${80*L} points, and a coin up to 3 each brew`,fx:(x,i,L)=>x.pt(10*L),quiet:(x,me,L)=>{if(x.qt%4===0){x.pt(80*L);if(x.qt<=12){x.coin++;x.say('coin')}}}},
  igloo:{n:'Igloo',f:'i',c:1,d:L=>`+${6*L} mult. Shelters your first ${L===1?'loud turn':L+' loud turns'} each lap, so ${L===1?'it counts':'they count'} as quiet`,fx:(x,i,L)=>x.mu(6*L),calm:1},
