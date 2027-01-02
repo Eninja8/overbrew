@@ -105,7 +105,7 @@ const CARD={
  salam:{n:'Salamander',f:'e',c:2,d:L=>`×${+(1+.03*L).toFixed(2)} mult, and that much more for every Ember card in a row, up to 8`,fx:(x,i,L)=>x.tm(1+.03*L*(1+Math.min(8,x.heat)))},
  // ---- Tide wants one long chain
  drift:{n:'Driftwood',f:'t',c:0,d:L=>`+${5*L} points for each card in the longest chain of this brew`,fx:(x,i,L)=>x.pt(5*L*x.longest)},
- pool:{n:'Tide pool',f:'t',c:0,d:L=>`+${6*L} points, or +${26*L} when another card sets it off`,fx:(x,i,L)=>x.pt((x.dep?26:6)*L)},
+ pool:{n:'Starfish',f:'t',c:0,d:L=>`+${6*L} points, or +${26*L} when another card sets it off`,fx:(x,i,L)=>x.pt((x.dep?26:6)*L)},
  anchor:{n:'Anchor',f:'t',c:1,d:L=>`+${L} mult for each card in the chain so far`,fx:(x,i,L)=>x.mu(L*x.chain)},
  geyser:{n:'Geyser',f:'t',c:1,d:L=>`+${8*L} points. Every 12th reaction of a lap, it erupts for +${130*L}`,fx:(x,i,L)=>x.pt(8*L),hear:(x,me,L)=>x.lapN%12===0&&x.pt(130*L)},
  trident:{n:'Trident',f:'t',c:2,d:L=>`+${15*L} points. The first ${L===1?'time':L+' times'} each lap, sets off the next three cards`,fx:(x,i,L,c)=>{x.pt(15*L);if(x.lapCnt[c.k]<=L){let j=i;for(let k=0;k<3;k++){j=x.next(j);if(j==null||j===i)break;x.go(j)}}}},
@@ -149,7 +149,7 @@ const CARD={
  avalan:{n:'Avalanche',f:'i',c:2,d:L=>`+${5*L} mult. Comes down once, on the last lap: ×${+(1+.03*L).toFixed(2)} mult for every quiet turn so far, up to 50`,fx:(x,i,L,c)=>{x.mu(5*L);if(x.lap===x.laps&&!x.once[c.k]){x.once[c.k]=1;x.say('Avalanche!');x.tm(1+.03*L*Math.min(50,x.qt))}}},
  // ---- Wild ties a mixed loop together
  dough:{n:'Sourdough',f:'w',c:0,d:L=>`+${8*L} points for each family that has gone off this lap. Counts as every family`,fx:(x,i,L)=>x.pt(8*L*Object.keys(x.famL).length)},
- parrot:{n:'Parrot',f:'w',c:1,d:L=>`Repeats the points and mult the last card added${times(L)}. Counts as every family`,fx:(x,i,L)=>{const g=x.gave;if(g){x.pt(g[0]*L);x.mu(g[1]*L)}}},
+ parrot:{n:'Parrot',f:'w',c:1,d:L=>`Adds the same points and mult as the card that went off just before it${times(L)}. Counts as every family`,fx:(x,i,L)=>{const g=x.gave;if(g){x.pt(g[0]*L);x.mu(g[1]*L)}}},
  patch:{n:'Patchwork',f:'w',c:1,d:L=>`+${10*L} points, or +${10*L} points and +${6*L} mult if the cards beside it are from different families. Counts as every family`,fx:(x,i,L)=>{x.pt(10*L);const a=x.prev(i),b=x.next(i);if(a!=null&&a!==b&&CARD[x.G.loop[a].id].f!==CARD[x.G.loop[b].id].f)x.mu(6*L)}},
  skey:{n:'Skeleton key',f:'w',c:1,d:L=>`+${3*L} mult. The first time each lap, sets off one card from every family. Counts as every family`,fx:(x,i,L,c)=>{x.mu(3*L);if(x.lapCnt[c.k]===1)for(const f of FAMS){const j=x.ring.find(j=>j!==i&&CARD[x.G.loop[j].id].f===f);if(j!=null)x.go(j)}}},
  rainbow:{n:'Rainbow',f:'w',c:2,d:L=>`×${+(1+.04*L).toFixed(2)} mult for every family in your loop. Counts as every family`,fx:(x,i,L)=>x.tm(1+.04*L*FAMS.filter(f=>x.ring.some(j=>CARD[x.G.loop[j].id].f===f)).length)},
@@ -507,7 +507,7 @@ function makeMap(G){G.map={n:G.night,at:[],rows:seeded(G,'map'+G.night,()=>{cons
 function standAt(G,brews){const m=G.map;m.at=[];let c=pick([...m.rows[0].keys()]);for(let r=0;r<=[-1,2,4,6][brews];r++){m.at.push(c);c=m.rows[r].to?m.rows[r].to[0]:0;if(m.rows[r][m.at[r]].to)c=pick(m.rows[r][m.at[r]].to)}}
 // which spots of the next row can be reached from here
 const reach=(G,r=G.map.at.length)=>{const m=G.map;if(!m.rows[r])return[];const all=[...m.rows[r].keys()];return!r||trk(G,'boots')?all:m.rows[r-1][m.at[r-1]].to};
-function travel(G,c){const m=G.map,r=m.at.length;if(!G.way||G.gift||G.ev||!reach(G).includes(c))return false;const n=m.rows[r][c],lap=G.tw?.lap;m.at.push(c);
+function travel(G,c){const m=G.map,r=m.at.length;if(!G.way||G.gift||G.ev||G.full||!reach(G).includes(c))return false;const n=m.rows[r][c],lap=G.tw?.lap;m.at.push(c);
  if(n.b){G.way=0;G.tw=null;if(n.b!=='final')G.boss=n.b;G.boss2=n.b2;G.prize=n.p;if(lap)G.nite={...(G.nite&&G.nite.n===G.night?G.nite:{}),n:G.night,laps:(nite(G,'laps')||0)+lap}}
  else if(n.w){G.way=0;G.tw=n.t||lap?{k:n.t,f:n.f,lap}:null}
  else{G.been=[...new Set([...(G.been||[]),n.s])];if(STOP[n.s].hz)G.roads=(G.roads||0)+1;const g=STOP[n.s].go;delete G.heard;if(g)seeded(G,`stop${G.night}.${r}.${c}`,()=>{const t=g(G);if(typeof t==='string')G.heard=t})}
@@ -520,8 +520,8 @@ function take(G,i){const g=G.gift,id=g&&g.ids[i];if(id==null)return'';G.gift=nul
  // first the card, then which of its runes
  if(g.k==='pull'){const c=mine(G).find(c=>c.k===id),l=[...new Set(c.rn)];G.gift={k:'pull2',c:c.k,t:`Which rune comes off your ${CARD[c.id].n}?`,ids:l};return l.length>1?'':take(G,0)}
  if(g.k==='pull2'){const c=mine(G).find(c=>c.k===g.c);c.rn.splice(c.rn.indexOf(id),1);G.pouch=[...(G.pouch||[]),id];return`The ${RUNE[id].n} is off your ${CARD[c.id].n} and in your bag.`}
- if(g.k==='dig'){const t=(G.tomb||[]).filter(t=>t[0]===id).sort((a,b)=>b[1]-a[1])[0],n=(t?t[1]:1)+1;G.tomb=(G.tomb||[]).filter(q=>q!==t);const w=giveC(G,id),c=mine(G).find(c=>c.id===id);if(c)c.n+=n-1;return`${CARD[id].n} is back, ${n} strong. ${w}.`}
- if(g.k==='herb'){const w=giveC(G,id),c=mine(G).find(c=>c.id===id);if(c)c.n+=2;return`You picked ${CARD[id].n}, 3 strong. ${w}.`}
+ if(g.k==='dig'){const t=(G.tomb||[]).filter(t=>t[0]===id).sort((a,b)=>b[1]-a[1])[0],n=(t?t[1]:1)+1;G.tomb=(G.tomb||[]).filter(q=>q!==t);const w=giveC(G,id,n-1);return`${CARD[id].n} is back, ${n} strong. ${w}.`}
+ if(g.k==='herb'){const w=giveC(G,id,2);return`You picked ${CARD[id].n}, 3 strong. ${w}.`}
  if(g.k==='polish'){giveT(G,id);return`Your ${TRK[id].n} is now ${trk(G,id)} strong.`}
  if(g.k==='runes'){G.pouch=[...(G.pouch||[]),id];return`The ${RUNE[id].n} is in your bag.`}
  if(g.k==='trs'){giveT(G,id);return`The ${TRK[id].n} is on your shelf.`}
@@ -543,10 +543,10 @@ const MOD={
 };
 const newMeta=()=>({v:1,xp:0,gl:10,pot:'iron',parts:Object.fromEntries(Object.keys(PART).map(k=>[k,{r:0,m:[null,null]}])),offer:null});
 const gearOf=M=>{const g={};for(const k in PART){const p=M.parts[k];g[PART[k].k]=(g[PART[k].k]||0)+PART[k].base[p.r];for(const m of p.m)if(m)g[m.k]=+((g[m.k]||0)+MOD[m.k].v*m.l).toFixed(2)}return g};
-const upCost=m=>3+2*m.l,fillCost=5,rollCost=p=>6+4*p.m.filter(m=>m&&m.pin).length,scrapV=p=>4+4*p.r,findCost=18;
+const upCost=m=>3+2*m.l,fillCost=5,rollCost=p=>6+4*p.m.filter(m=>m&&m.pin).length,scrapV=p=>4+4*p.r,findCost=18,pickCost=30;
 const rollMod=p=>{const have=p.m.filter(Boolean).map(m=>m.k);return{k:pick(Object.keys(MOD).filter(k=>!have.includes(k))),l:1+(RND()<.3)+(RND()<.1)}};
 // A found part comes with some modifiers. One in four can take over the ones you already have.
-function findPart(night){const k=pick(Object.keys(PART)),x=RND()*10+night,rk=x<6?1:x<12?2:3,p={r:rk,m:Array(ROOM[rk]).fill(null)};for(let i=0;i<rk;i++)p.m[i]=rollMod(p);return{k,p,keep:RND()<.25}}
+function findPart(night,want){const k=want||pick(Object.keys(PART)),x=RND()*10+night,rk=x<6?1:x<12?2:3,p={r:rk,m:Array(ROOM[rk]).fill(null)};for(let i=0;i<rk;i++)p.m[i]=rollMod(p);return{k,p,keep:RND()<.25}}
 function takePart(M){const o=M.offer;if(!o)return;if(o.keep){const old=M.parts[o.k].m.filter(Boolean),m=Array(ROOM[o.p.r]).fill(null);old.slice(0,m.length).forEach((x,i)=>m[i]=x);for(const x of o.p.m.filter(Boolean)){const j=m.indexOf(null);if(j>=0&&!m.some(y=>y&&y.k===x.k))m[j]=x}o.p.m=m}M.parts[o.k]=o.p;M.offer=null}
 // Pay out what a run has earned since it was last paid. Returns what changed, for the end screen.
 function payRun(M,G){const x=runXp(G),g=runGl(G),dx=x-(G.px||0),dg=g-(G.pg||0),a=levelOf(M.xp);if(dx<=0)return null;G.px=x;G.pg=g;M.xp+=dx;M.gl+=dg;const b=levelOf(M.xp);let bonus=0;for(let l=a.l+1;l<=b.l;l++)bonus+=l<PACKS.length?5:20;M.gl+=bonus;
@@ -613,14 +613,14 @@ function run(G,fast){
  let gp=0,gm=0,pot=[],P=0,M=1,log=[],q=[],score=0;
  const x={G,ring,v:0,vmax:0,qt:0,heat:0,lapO:{},famL:{},turns:0,qs:0,lastQ:0,lastI:null,gave:null,sk:0,rl:0,sacs:0,dead:{},bl:{},holy:0,used:0,hal:{},
   // skeletons: at the end of every lap each one gives +8 points and +2 mult, and sets off a card, starting from your first
-  raise(n){const m=Math.min(R.sk??99,12*(1+(R.notrk?0:trk(G,'bcrown'))))-x.sk;n=Math.max(0,Math.min(n,m));if(!n)return;x.sk+=n;x.rl+=n;x.say(n===1?'Skeleton!':n+' skeletons!');for(const a of T)if(a.D.rise)for(let k=0;k<n;k++)a.D.rise(x,a.t.n)},
+  ev:[],who:null,  raise(n){const m=Math.min(R.sk??99,12*(1+(R.notrk?0:trk(G,'bcrown'))))-x.sk;n=Math.max(0,Math.min(n,m));if(!n)return;x.sk+=n;x.rl+=n;x.say(n===1?'Skeleton!':n+' skeletons!');for(const a of T)if(a.D.rise)for(let k=0;k<n;k++)a.D.rise(x,a.t.n)},
   // a sacrificed card does nothing for the rest of the brew. The last one standing is safe
-  sac(j){if(j==null||x.dead[j]||ring.filter(i=>!x.dead[i]).length<2)return 0;x.dead[j]=1;x.sacs++;x.say(CARD[G.loop[j].id].n+' is gone');for(const i of ring){const H=CARD[G.loop[i].id].sac;if(H&&!off(i)&&!x.dead[i])H(x,i,pw(i))}for(const a of T)if(a.D.sac)a.D.sac(x,a.t.n);return 1},
+  sac(j,by){if(j==null||x.dead[j]||ring.filter(i=>!x.dead[i]).length<2)return 0;x.dead[j]=1;x.ev.push({k:'sac',i:j,by});x.sacs++;x.say(CARD[G.loop[j].id].n+' is gone');for(const i of ring){const H=CARD[G.loop[i].id].sac;if(H&&!off(i)&&!x.dead[i])H(x,i,pw(i))}for(const a of T)if(a.D.sac)a.D.sac(x,a.t.n);return 1},
   ndead:()=>Object.keys(x.dead).length,back(n){const l=Object.keys(x.dead).map(Number);x.dead={};if(l.length)x.say('They rise!');for(const j of l)for(let k=0;k<n;k++)x.go(j)},
   // blessings: up to 3 wait on a card, and each makes it twice as strong once
-  bless(j,n){if(j==null||x.dead[j]||R.nobl&&x.lap<3)return;const b=Math.min(3,(x.bl[j]||0)+n);if(b===(x.bl[j]||0))return;x.bl[j]=b;x.say('Blessed');for(const a of T)if(a.D.blessed)a.D.blessed(x,a.t.n)},
+  bless(j,n){if(j==null||x.dead[j]||R.nobl&&x.lap<3)return;const b=Math.min(3,(x.bl[j]||0)+n);if(b===(x.bl[j]||0))return;x.bl[j]=b;x.ev.push({k:'bls',i:j,by:x.who,n:b});x.say('Blessed');for(const a of T)if(a.D.blessed)a.D.blessed(x,a.t.n)},
   spend(j,n){x.bl[j]-=n;for(let k=0;k<n;k++){x.used++;for(const i of ring){const H=CARD[G.loop[i].id].used;if(H&&!off(i)&&!x.dead[i])H(x,i,pw(i))}for(const a of T)if(a.D.used)a.D.used(x,a.t.n)}},
-  smite(j){const n=j==null?0:x.bl[j]||0;if(n)x.spend(j,n);return n},
+  smite(j){const n=j==null?0:x.bl[j]||0;if(n){x.ev.push({k:'smt',i:x.who??j,from:j,n});x.spend(j,n)}return n},
   dep:0,boost:0,lapDep:0,sets:0,mulS:1,by:{},hit:{},
   po(n){if(n){x.v=Math.min(1e9,x.v+n);x.vmax=Math.max(x.vmax,x.v);log.push(['v',n])}},draw:n=>Math.floor(rnd()*n),get P(){return P},more:0,full:0,cut:0,mile:0,
   // how many times a chance comes up. Past 100% it is certain, and the rest can hit twice.
@@ -635,7 +635,7 @@ function run(G,fast){
   is:(i,f)=>{const F=CARD[G.loop[i].id].f;return F===f||F==='w'||rn(i,'wild')>0},all:f=>ring.filter(i=>x.is(i,f))};
  const put=o=>{if(log.length||(o.k!=='trk'&&o.k!=='aura'))E.push({...o,log,P,M,V:x.v});log=[];mark()};
  // tells the screen who is blessed, who is silent and how many skeletons there are
- const mark=()=>{if(fast)return;const g=x.sk+'|'+Object.keys(x.dead)+'|'+Object.entries(x.bl);if(g===(x.sig??'0||'))return;x.sig=g;E.push({k:'st',sk:x.sk,d:Object.keys(x.dead).map(Number),b:{...x.bl},log:[],P,M})};
+ const mark=()=>{if(fast){x.ev.length=0;return}for(const e of x.ev.splice(0))E.push({...e,log:[],P,M});const g=x.sk+'|'+Object.keys(x.dead)+'|'+Object.entries(x.bl);if(g===(x.sig??'0||'))return;x.sig=g;E.push({k:'st',sk:x.sk,d:Object.keys(x.dead).map(Number),b:{...x.bl},log:[],P,M})};
  function drip(f,n){if(R.nopot)return;while(n-->0&&x.potions<400){pot.push(f);if(pot.length>=need){
    const c={e:0,t:0,r:0,m:0,v:0,i:0,n:0,h:0};pot.forEach(k=>k!=='w'&&c[k]++);const w=pot.length-FAMS.reduce((a,k)=>a+c[k],0),top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
    const t=c[top]&&(c[top]+w)*2>=need?top:'w',plus=R.notrk?0:trk(G,'recipe');pot=[];x.potions++;
@@ -655,7 +655,7 @@ function run(G,fast){
   if(dep){x.sets++;x.lapDep++;x.hit[c.k]=1}
   x.chain++;x.n++;x.lapN++;x.cnt[c.k]=(x.cnt[c.k]||0)+1;x.lapCnt[c.k]=(x.lapCnt[c.k]||0)+1;x.longest=Math.max(x.longest,x.chain);
   const old=q;q=[];x.more=0;
-  x.heat=D.f==='e'||x.is(i,'e')?x.heat+1:0;x.famL[D.f]=(x.famL[D.f]||0)+1;x.holy=x.bl[i]>0?1:0;gp=gm=0;x.dep=dep;x.src='c'+c.k;
+  x.heat=D.f==='e'||x.is(i,'e')?x.heat+1:0;x.famL[D.f]=(x.famL[D.f]||0)+1;x.holy=x.bl[i]>0?1:0;gp=gm=0;x.who=i;x.dep=dep;x.src='c'+c.k;
   const bs=x.holy?2+robe:1;D.fx(x,i,pw(i)*(cursed.has(i)?.5:1)*bs*(dep?1:x.mulS*(R.spark||1)),c);
   if(x.holy){x.src='b'+c.k;if(halo&&!x.hal[i])x.hal[i]=1;else{x.hal[i]=0;x.spend(i,1)}if(rn(i,'smiter'))x.mu(12*rn(i,'smiter'))}
   if(D.f!=='w'||c.id!=='parrot')x.gave=[gp,gm];x.lastI=i;
@@ -704,7 +704,8 @@ function run(G,fast){
 /* ---------- Visitors: between nights someone may knock. t: what they say, o: choices. can() greys one out, go() does it and returns what happened. ---------- */
 const spot=G=>[...Array(G.open).keys()].find(i=>!G.loop[i]),mine=G=>[...G.loop,...(G.bag||[])].filter(Boolean),ofR=(G,S,c)=>Object.keys(S).filter(k=>S[k].c===c&&open_(G,k)&&!(S[k].max&&trk(G,k)>=S[k].max));
 const giveT=(G,id)=>{const t=G.tr.find(t=>t.id===id);if(t&&TRK[id].max&&t.n>=TRK[id].max)return;t?t.n++:G.tr.push({id,n:1})};
-const giveC=(G,id)=>{const own=mine(G).find(c=>c.id===id);if(own){own.n++;return'It stacked on yours'}const i=spot(G);if(i!=null){G.loop[i]=mk(G,id);return'It is in your loop'}const j=G.bag.indexOf(null);if(j>=0){G.bag[j]=mk(G,id);return'It is in your bag'}G.coins+=4;return'You had no room, so you sold it for 4 coins'};
+const giveC=(G,id,x=0)=>{const own=mine(G).find(c=>c.id===id);if(own){own.n+=1+x;return'It stacked on yours'}const nw=()=>{const c=mk(G,id);c.n=1+x;return c},i=spot(G);if(i!=null){G.loop[i]=nw();return'It is in your loop'}const j=G.bag.indexOf(null);if(j>=0){G.bag[j]=nw();return'It is in your bag'}G.full={id,n:1+x};return'You had to make room for it'},
+ noRoom=(G,id)=>spot(G)==null&&!G.bag.includes(null)&&!mine(G).some(c=>c.id===id);
 const VISIT={
  merchant:{n:'A traveling merchant',t:'Finest goods, barely cursed! One night only, my friend.',set:G=>({a:pick(ofR(G,TRK,2).length?ofR(G,TRK,2):ofR(G,TRK,1)),b:pick(ofR(G,CARD,2))}),
   o:[{l:(G,d)=>`Buy the ${TRK[d.a].n} for 8 coins`,s:(G,d)=>TRK[d.a].d(trk(G,d.a)+1),pic:d=>d.a,can:G=>G.coins>=8,go:(G,d)=>{G.coins-=8;giveT(G,d.a);return`The ${TRK[d.a].n} is on your shelf.`}},
@@ -748,7 +749,7 @@ const VISIT={
   o:[{l:()=>'Be my guest',s:()=>'Potions need 2 fewer drops tonight',go:G=>{tonight(G,{need:2});return'The pot is nearly full already. Potions need fewer drops tonight.'}},
      {l:()=>'Offer a towel',s:()=>'You get 4 coins',go:G=>{G.coins+=4;return'Dry at last. You are 4 coins richer.'}}]},
  necro:{n:'A polite necromancer',t:'Good evening. I deal in the recently departed. Have you anything dying to meet me?',set:G=>{const l=mine(G).filter(c=>c.n===1),p=ofR(G,CARD,2).filter(k=>CARD[k].f==='n');return{i:pick(l.length?l:mine(G)).k,b:pick(p.length?p:ofR(G,CARD,1).filter(k=>CARD[k].f==='n'))}},
-  o:[{l:(G,d)=>`Give him a candle for a ${CARD[d.b].n}, 2 strong`,s:(G,d)=>CARD[d.b].d(2),pic:d=>d.b,can:G=>G.candles>1,go:(G,d)=>{G.candles--;const w=giveC(G,d.b),c=mine(G).find(c=>c.id===d.b);if(c)c.n++;return`He pockets the flame. ${CARD[d.b].n} is yours. ${w}.`}},
+  o:[{l:(G,d)=>`Give him a candle for a ${CARD[d.b].n}, 2 strong`,s:(G,d)=>CARD[d.b].d(2),pic:d=>d.b,can:G=>G.candles>1,go:(G,d)=>{G.candles--;const w=giveC(G,d.b,1);return`He pockets the flame. ${CARD[d.b].n} is yours. ${w}.`}},
      {l:(G,d)=>`Let him bury your ${CARD[mine(G).find(c=>c.k===d.i)?.id||'frog'].n} for 9 coins`,s:()=>'The card is gone, but it counts as sold, so Necro cards can use it',can:(G,d)=>G.loop.filter(Boolean).length>3&&mine(G).some(c=>c.k===d.i),go:(G,d)=>{const c=mine(G).find(c=>c.k===d.i),i=G.loop.indexOf(c);if(i>=0)G.loop[i]=null;else G.bag[G.bag.indexOf(c)]=null;G.pouch=[...(G.pouch||[]),...c.rn.filter(r=>r!=='tag')];G.sold=(G.sold||0)+1;G.tomb=[...(G.tomb||[]),[c.id,c.n]].slice(-12);G.coins+=9;return`A short, tasteful ceremony. You have 9 more coins.`}},
      {l:()=>'Wish him a good night',s:()=>'He tips you 2 coins for your manners',go:G=>{G.coins+=2;return'"Until we meet again," he says. He sounds sure of it.'}}]},
  priest:{n:'A holy sister',t:'I saw your light from the road. Shall we make it a little brighter?',set:G=>({a:pick(ofR(G,CARD,1).filter(k=>CARD[k].f==='h'))}),
