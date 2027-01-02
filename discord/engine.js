@@ -501,19 +501,17 @@ function makeMap(G){G.map={n:G.night,at:[],rows:seeded(G,'map'+G.night,()=>{cons
  // a boss that switches off a family only turns up if you play that family
  const fam=f=>!free||mine(G).some(c=>CARD[c.id].f===f),pool=shuf(Object.keys(BOSS).filter(k=>k!==G.boss&&(!BOSS[k].no||fam(BOSS[k].no))&&(!BOSS[k].own||fam(BOSS[k].own)))),pr=shuf(Object.keys(PRIZE));
  const last=G.night===NIGHTS?[{b:'final',p:pr[0]}]:Array.from({length:trk(G,'spyglass')&&!G.daily?3:2},(_,i)=>({b:pool[i],p:pr[i],b2:G.heat>=7?pool[i+4]:undefined}));
- // Five lanes. Brews always stand in the same three, stops in any three or four. Between two rows the roads never cross, every spot has a way in and a way out, and spots close to each other are joined more often
- const H=ROAD.length,B=last.length,near=(a,b)=>Math.exp(-Math.abs(a-b)*.9),lanes=k=>k==='boss'?B===1?[2]:B===2?[1,3]:[0,2,4]:k==='brew'?[0,2,4]:shuf([0,1,2,3,4]).slice(0,RND()<.5?3:4).sort((a,b)=>a-b);let best=null,bs=1e9;
- for(let q=0;q<80&&bs>0;q++){const L=ROAD.map(lanes),go=L.slice(0,-1).map((A,r)=>{const Z=L[r+1],to=A.map(()=>[]);let i=0,j=0;to[0].push(0);while(i<A.length-1||j<Z.length-1){const o=[[1,0],[0,1],[1,1]].filter(([a,b])=>i+a<A.length&&j+b<Z.length),w=o.map(([a,b])=>near(A[i+a],Z[j+b])*(a&&b?1.1:1));let x=RND()*w.reduce((a,b)=>a+b,0),k=w.findIndex(v=>(x-=v)<0);if(k<0)k=0;i+=o[k][0];j+=o[k][1];to[i].push(j)}return to});
-  // how many real choices the luckiest and unluckiest walk gets, and how far the roads stretch
-  let mn=L[H-1].map(()=>0),av=mn.slice();for(let r=H-2;r>=0;r--){const m2=go[r].map(o=>(o.length>1?1:0)+Math.min(...o.map(t=>mn[t]))),a2=go[r].map(o=>(o.length>1?1:0)+o.reduce((a,t)=>a+av[t],0)/o.length);mn=m2;av=a2}
-  const A=av.reduce((a,b)=>a+b,0)/av.length,far=go.reduce((s,g,r)=>s+g.reduce((a,o,i)=>a+o.filter(t=>Math.abs(L[r][i]-L[r+1][t])>2).length,0),0),z=Math.max(0,2-Math.min(...mn))*2+Math.max(0,3-A)+Math.max(0,A-4.6)+far*1.5;if(z<bs){bs=z;best={L,go}}}
+ // Straight rows. A brew always forks in two, and after that every road stays its own road until the next brew, so picking one means something
+ const H=ROAD.length,B=last.length,s0=RND()<.5?3:4,wide=ROAD.map((k,r)=>k==='boss'?B:k==='brew'?3:r?r===1&&s0===3&&RND()<.5?3:4:s0),lane={1:[2],2:[1,3],3:[0,2,4],4:[0,1.33,2.67,4]},
+  join=(a,z)=>a===z?[...Array(a)].map((_,i)=>[i]):z===1?Array.from({length:a},()=>[0]):a===3&&z===4?[[0],[1,2],[3]]:z===3?[[0],[1],[1],[2]]:a===3?[[0],[0,1],[1]]:[[0],[0],[1],[1]],
+  best={L:wide.map(w=>lane[w]),go:wide.slice(0,-1).map((w,r)=>ROAD[r]==='brew'?[[0,1],[1,2],[2,3]]:join(w,wide[r+1]))};
  const rows=ROAD.map((k,r)=>k==='boss'?last:k==='brew'?brews(r,3):stops(r,best.L[r].length));
  // four nights in five, exactly one stop can relight a candle. It takes the place of another stop, never the market
  if(RND()<.8){let x=RND();const k=Object.keys(LIGHT).find(k=>(x-=LIGHT[k])<0)||'shrine',at=shuf([1,3,4,6,7].flatMap(r=>rows[r].map((_,i)=>[r,i]))).filter(([r,i])=>rows[r][i].s!=='stall')[0];if(at)rows[at[0]][at[1]]={s:k}}
- // wherever you stand, at least one way on is not a hazard. First try the same stops in another order, and only then take a hazard out
- ROAD.forEach((k,r)=>{if(k!=='stop')return;const W=r?best.go[r-1]:[[...rows[r].keys()]],hz=n=>STOP[n.s].hz,ok=l=>W.every(c=>c.some(i=>!hz(l[i])));
-  for(let q=0;!ok(rows[r]);q++){if(q<24)rows[r]=shuf([...rows[r]]);else{const l=rows[r],n=pick(l.filter(hz));if(n.s==='meadow')n.s='shrine';else n.s=roll(r,l.map(o=>o.s),1)}}});
- best.L.forEach((a,r)=>a.forEach((c,i)=>{const o=rows[r][i],s=ROAD[r]==='stop';if(r<H-1)o.to=best.go[r][i];o.x=+(10+20*c+(s?(RND()-.5)*5:0)).toFixed(1);o.y=s?+((RND()-.5)*3).toFixed(1):0}));
+ // at every fork at least one road has no hazard on it, all the way to the next brew, and no road has two in a row. First try the same stops in another order, and only then take a hazard out
+ [0,3,6].forEach(r=>{const W=r?best.go[r-1]:[[...rows[r].keys()]],hz=n=>STOP[n.s].hz,ok=()=>rows[r].every((n,i)=>!hz(n)||best.go[r][i].every(j=>!hz(rows[r+1][j])))&&W.every(c=>c.some(i=>!hz(rows[r][i])&&best.go[r][i].some(j=>!hz(rows[r+1][j]))));
+  for(let q=0;!ok();q++){if(q<24){rows[r]=shuf([...rows[r]]);rows[r+1]=shuf([...rows[r+1]])}else{const R=rows[r].some(hz)&&RND()<.5||!rows[r+1].some(hz)?r:r+1,l=rows[R],n=pick(l.filter(hz));if(n.s==='meadow')n.s='shrine';else n.s=roll(R,l.map(o=>o.s),1)}}});
+ best.L.forEach((a,r)=>a.forEach((c,i)=>{const o=rows[r][i],_=0;if(r<H-1)o.to=best.go[r][i];o.x=+(10+20*c).toFixed(1);o.y=0}));
  return rows})}}
 // put someone who is already part way through a night on the right step
 function standAt(G,brews){const m=G.map;m.at=[];let c=pick([...m.rows[0].keys()]);for(let r=0;r<=(brews?m.rows.flatMap((l,i)=>l[0].s?[]:[i])[brews-1]:-1);r++){m.at.push(c);c=m.rows[r].to?m.rows[r].to[0]:0;if(m.rows[r][m.at[r]].to)c=pick(m.rows[r][m.at[r]].to)}}
