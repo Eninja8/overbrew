@@ -107,7 +107,7 @@ const CARD={
  drift:{n:'Driftwood',f:'t',c:0,d:L=>`+${5*L} points for each card in the longest chain of this brew`,fx:(x,i,L)=>x.pt(5*L*x.longest)},
  pool:{n:'Starfish',f:'t',c:0,d:L=>`+${6*L} points, or +${26*L} when another card sets it off`,fx:(x,i,L)=>x.pt((x.dep?26:6)*L)},
  anchor:{n:'Anchor',f:'t',c:1,d:L=>`+${L} mult for each card in the chain so far`,fx:(x,i,L)=>x.mu(L*x.chain)},
- geyser:{n:'Geyser',f:'t',c:1,d:L=>`+${8*L} points. Every 12th reaction of a lap, it erupts for +${130*L}`,fx:(x,i,L)=>x.pt(8*L),hear:(x,me,L)=>x.lapN%12===0&&x.pt(130*L)},
+ geyser:{n:'Sea sponge',f:'t',c:1,d:L=>`+${8*L} points. Soaks up reactions, and every 12th one of a lap squeezes out +${130*L} more`,fx:(x,i,L)=>x.pt(8*L),hear:(x,me,L)=>x.lapN%12===0&&x.pt(130*L)},
  trident:{n:'Trident',f:'t',c:2,d:L=>`+${15*L} points. The first ${L===1?'time':L+' times'} each lap, sets off the next three cards`,fx:(x,i,L,c)=>{x.pt(15*L);if(x.lapCnt[c.k]<=L){let j=i;for(let k=0;k<3;k++){j=x.next(j);if(j==null||j===i)break;x.go(j)}}}},
  // ---- Root is patient. It gets better for good
  bean:{n:'Magic bean',f:'r',c:0,d:(L,c)=>`+${14*L} points. Grows a level by itself after every 4 brews${c?.age?` (${4-c.age%4} to go)`:''}`,fx:(x,i,L)=>x.pt(14*L),ripe:4},
